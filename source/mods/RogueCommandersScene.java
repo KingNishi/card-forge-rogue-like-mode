@@ -2379,7 +2379,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  private static boolean menuShown;private boolean mainMenu,naming,namingNew;
  static boolean hasProgress(Profile p){return p.runs>0||p.run!=null||!p.general.isEmpty()||!p.achievements.isEmpty()||p.progressionPoints>0;}
  /** shown in the main menu; bump with every release and add an entry to _mods/release/PATCH-NOTES.md */
- static final String GAME_VERSION="0.2.12.7";
+ static final String GAME_VERSION="0.2.12.14";
  static final String ITCH_PAGE="https://kingnishi.itch.io/card-force-rogue-lite-mode";
  private static volatile String latestVersion;private static boolean updateAsked;
  /** once per game start: ask itch.io (public build API, no account) which version the windows channel has; silent offline */
@@ -2427,8 +2427,8 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   if(hasProgress(p)||p.playerName!=null){bh=20;gap=5;}   // six buttons: a bit tighter so Exit stays on screen
   if(hasProgress(p)||p.playerName!=null){Btn cont=button(p.run!=null?"Continue run":"Continue",bx,y,bw,bh,()->{if(p.playerName==null){naming=true;namingNew=false;rebuild();return;}mainMenu=false;rebuild();});cont.gold=true;y-=bh+gap;}
   Btn ng=button("New Game",bx,y,bw,bh,()->{naming=true;namingNew=true;rebuild();});ng.gold=!hasProgress(p)&&p.playerName==null;y-=bh+gap;
-  button("1v1 Online Mode",bx,y,bw,bh,()->{forge.adventure.util.RogueLan.vsAi=false;openLan();});y-=bh+gap;
-  button("1v1 vs AI",bx,y,bw,bh,()->{forge.adventure.util.RogueLan.vsAi=true;openLan();});y-=bh+gap;   // own deck vs AI, bracket 2-5 (user 2026-11-15)   // play a friend in the same network (user 2026-11-14)
+  button("Online Mode",bx,y,bw,bh,()->{forge.adventure.util.RogueLan.vsAi=false;openLan();});y-=bh+gap;
+  button("Singleplayer",bx,y,bw,bh,()->{forge.adventure.util.RogueLan.vsAi=true;openLan();});y-=bh+gap;   // own deck vs AI, bracket 2-5 (user 2026-11-15)   // play a friend in the same network (user 2026-11-14)
   button("Settings",bx,y,bw,bh,this::openDisplay);y-=bh+gap;
   button("Exit",bx,y,bw,bh,()->confirm("Quit Rogue Commanders?","Your progress is saved.","Quit","Stay",()->Gdx.app.exit()));
  }
@@ -2682,8 +2682,8 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   background(profile().selected,.72f);
   boolean ai=forge.adventure.util.RogueLan.vsAi;
   int np=forge.adventure.util.RogueLan.players;
-  if(ai)title(np>2?"Commander vs AI ("+np+" "+forge.adventure.util.RogueLan.t("Spieler","players")+")":"1v1 vs AI",forge.adventure.util.RogueLan.t(np>2?"Dein Commander-Deck gegen "+(np-1)+" KI-Gegner - eigene Decks oder Zufallsdecks":"Dein Commander-Deck gegen die KI - eigenes Deck für die KI oder ein Zufallsdeck",np>2?"Your Commander deck against "+(np-1)+" AI opponents - own decks or random ones":"Your Commander deck against the AI - paste a deck for the AI or play a random one"));else
-  title("1v1 Online Mode",forge.adventure.util.RogueLan.online?forge.adventure.util.RogueLan.t("Dein Commander-Deck gegen einen Freund übers Internet","Your Commander deck against a friend over the internet"):forge.adventure.util.RogueLan.t("Dein Commander-Deck gegen einen Freund im selben Netzwerk","Your Commander deck against a friend in the same network"));
+  if(ai)title(np>2?"Singleplayer ("+np+" "+forge.adventure.util.RogueLan.t("Spieler","players")+")":"Singleplayer",forge.adventure.util.RogueLan.t(np>2?"Dein Commander-Deck gegen "+(np-1)+" KI-Gegner - eigene Decks oder Zufallsdecks":"Dein Commander-Deck gegen die KI - eigenes Deck für die KI oder ein Zufallsdeck",np>2?"Your Commander deck against "+(np-1)+" AI opponents - own decks or random ones":"Your Commander deck against the AI - paste a deck for the AI or play a random one"));else
+  title("Online Mode",forge.adventure.util.RogueLan.online?forge.adventure.util.RogueLan.t("Dein Commander-Deck gegen einen Freund übers Internet","Your Commander deck against a friend over the internet"):forge.adventure.util.RogueLan.t("Dein Commander-Deck gegen einen Freund im selben Netzwerk","Your Commander deck against a friend in the same network"));
   float W=W(),H=H(),fw=Math.min(430,W-30),fx=(W-fw)/2,lw=74,ix=fx+lw,iw=fw-lw;
   boolean busy=forge.adventure.util.RogueLan.busy(),after=forge.adventure.util.RogueLan.state==forge.adventure.util.RogueLan.State.AFTER;
   float y0=H-66;
@@ -2753,6 +2753,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
      int n=forge.adventure.util.RogueLan.killStale();toast(forge.adventure.util.RogueLan.t(n+" alte Instanz(en) beendet.",n+" old instance(s) closed."));
      if(ai)forge.adventure.util.RogueLan.startAi();else forge.adventure.util.RogueLan.start();});kill.gold=true;}}
   if(after)button(forge.adventure.util.RogueLan.t("Verlassen","Leave"),sx+sw+8,sy+3,60,18,()->{forge.adventure.util.RogueLan.stop();rebuild();});
+  if(forge.adventure.util.RogueLan.canReconnect()){Btn rc=button("Reconnect",sx-112,sy,104,24,()->{forge.adventure.util.RogueLan.reconnect();rebuild();});rc.gold=true;}   // back into the running match (user 2026-11-29)
   if(forge.adventure.util.RogueLan.canStartNow()){Btn now=button(forge.adventure.util.RogueLan.t("JETZT STARTEN","START NOW"),sx+sw+8,sy,96,24,()->{forge.adventure.util.RogueLan.startNow();rebuild();});now.gold=true;}   // free seats -> AI
   if(!ai){Btn mode=button(forge.adventure.util.RogueLan.online?forge.adventure.util.RogueLan.t("Modus: Online","Mode: Online"):forge.adventure.util.RogueLan.t("Modus: LAN","Mode: LAN"),W-138,H-30,126,20,()->{if(forge.adventure.util.RogueLan.busy()){toast(forge.adventure.util.RogueLan.t("Erst Abbrechen, dann den Modus wechseln.","Cancel first, then switch the mode."));return;}forge.adventure.util.RogueLan.online=!forge.adventure.util.RogueLan.online;forge.adventure.util.RogueLan.save();rebuild();});mode.gold=forge.adventure.util.RogueLan.online;}   // LAN / internet (user 2026-11-15)
   {Btn lang=button(forge.adventure.util.RogueLan.english?"Language: English":"Sprache: Deutsch",W-138,ai?H-30:10,126,20,()->{if(forge.adventure.util.RogueLan.busy()){toast(forge.adventure.util.RogueLan.t("Erst Abbrechen, dann die Sprache wechseln.","Cancel first, then switch the language."));return;}forge.adventure.util.RogueLan.english=!forge.adventure.util.RogueLan.english;forge.adventure.util.RogueLan.save();rebuild();});lang.gold=forge.adventure.util.RogueLan.english;}   // game language (user 2026-11-15)

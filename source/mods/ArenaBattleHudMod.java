@@ -26,12 +26,13 @@ public final class ArenaBattleHudMod {
   float sh=forge.Forge.getScreenHeight();
   // smaller screens (1080p): zone tabs and portraits down to 80 % so the board keeps room; 1440+ unchanged (user 2026-10-16)
   float res=Math.max(.8f,Math.min(1,.8f+.2f*(sh-1080)/360));
-  float sw=multi()?forge.Forge.getScreenWidth()*.72f:w;   // 3-4 players: a quadrant is half the screen - controls only a bit smaller
+  float sw=multi()?forge.Forge.getScreenWidth()*.52f:w;   // 3-4 players: zone icons etc. smaller (user 2026-11-29 "diese icons sind auch zu gross")   // 3-4 players: a quadrant is half the screen - controls only a bit smaller
   float scale=res*Math.max(.6f,Math.min(1.6f,Math.min(sw/1600,sh/900f))),band=BAND*scale,life=LIFE*scale;
   // portraits at most 15 % of the screen height: at 1080p they were 19 % (user 2026-10-18 "zu gross in 1900er Aufloesung");
   // 4K stays as it was (~15.5 %). Everything else keeps the layout scale (uiScale), only the portrait shrinks.
   float avatar=Math.min(AVATAR*BIG*scale,Math.max(sh*.15f,AVATAR*BIG*scale*.7f));uiScale=scale;
-  if(multi()){avatar=Math.min(avatar,w*.2f);if(!bottom)avatar=Math.max(16*scale,Math.min(avatar,h-life-10*scale-(h>band+120*scale?34*scale:0)));}   // quadrants: portrait + life (+ log) fit in
+  if(multi()){avatar=Math.min(avatar*.6f,w*.13f);   // 3-4 players: a quadrant is half the height - portrait about half the 1v1 size (user 2026-11-29 "die bilder sind viel zu gross")
+   if(!bottom)avatar=Math.max(16*scale,Math.min(avatar,h-life-10*scale-(h>band+120*scale?34*scale:0)));}   // quadrants: portrait + life (+ log) fit in
   float gap=bottom?promptGap():0;   // the transparent prompt bar lies over the bottom of the board
   // The hand gets the room of the old menu bar and phase strips: about a quarter of the screen height, bigger cards.
   float display=selected?Math.min(h*(multi()?.46f:.5f),Math.max(70,(multi()?Math.max(w,forge.Forge.getScreenWidth()*.6f):w)*.123f*handScale())):0;
@@ -53,6 +54,8 @@ public final class ArenaBattleHudMod {
   if(multi()&&!bottom&&!LOW.contains(p)){float ay=Math.max(l.bandY()+l.bandHeight()+4*scale,h-l.avatarSize()-LIFE*scale-40*scale);
    l=new Layout(l.avatarX(),ay,l.avatarSize(),ay+l.avatarSize()+2*scale,l.fieldY(),l.fieldHeight(),l.displayY(),l.displayHeight(),l.bandY(),l.bandHeight());}
   if(multi()&&!bottom&&LOW.contains(p)&&h>forge.Forge.getScreenHeight()*.75f){float ay=Math.max(l.bandY()+l.bandHeight()+4*scale,(h-l.avatarSize()-LIFE*scale-34*scale)/2);   // 3 players: the left player over the full height - portrait at mid height
+   l=new Layout(l.avatarX(),ay,l.avatarSize(),ay+l.avatarSize()+2*scale,l.fieldY(),l.fieldHeight(),l.displayY(),l.displayHeight(),l.bandY(),l.bandHeight());}
+  if(multi()&&bottom){float ay=Math.max(l.fieldY()+6*scale,4*scale);   // you: portrait + commander at the centre of the table too (user 2026-11-29 "alles symetrisch ... bei mir nicht")
    l=new Layout(l.avatarX(),ay,l.avatarSize(),ay+l.avatarSize()+2*scale,l.fieldY(),l.fieldHeight(),l.displayY(),l.displayHeight(),l.bandY(),l.bandHeight());}
   if(mirror)l=new Layout(22*scale,l.avatarY(),l.avatarSize(),l.lifeY(),l.fieldY(),l.fieldHeight(),l.displayY(),l.displayHeight(),l.bandY(),l.bandHeight());
   boolean avBand=l.avatarY()<l.bandY()+l.bandHeight()&&l.avatarY()+l.avatarSize()+LIFE*scale>l.bandY();
@@ -116,6 +119,7 @@ public final class ArenaBattleHudMod {
   float czh=fieldRef*.92f*Math.max(.45f,Math.min(1f,forge.adventure.util.BattleZoomMod.scale())),gap=gap(scale);   // board zoom shrinks the commander too
   float czTop=-1;   // 3-4 players: the opponent's commander sits below its "TAX" badge, which sits below the zone row
   if(multi()&&!bottom){float lab=Math.max(20,30*scale);czh=Math.max(20,Math.min(czh,l.fieldHeight()-lab-6*scale));czTop=l.fieldY()+lab+2*scale;}
+  if(multi())czh=Math.max(20,Math.min(czh,l.avatarSize()+LIFE*scale));   // 3-4 players: the commander no bigger than portrait + life
   TopCardSlot top=topCards.get(p);if(top==null){top=p.add(new TopCardSlot(p));topCards.put(p,top);}
   boolean showTop=visibleTopCard(p)!=null;
   top.setVisible(showTop);
@@ -126,9 +130,18 @@ public final class ArenaBattleHudMod {
   float leftWidth=colW+cw+(showTop?topW+(cw>0?gap:0):0);   // colW: Android zone column at the left edge
   float reserve=mirror?Math.max(leftWidth>0?leftWidth+10*scale:0,l.avatarX()+l.avatarSize()+14*scale):reserve(l,w,leftWidth,scale);
   try{Method m=VField.class.getDeclaredMethod("setCommandZoneWidth",float.class);m.setAccessible(true);m.invoke(p.getField(),0f);}catch(ReflectiveOperationException e){throw new IllegalStateException(e);}
-  if(SIDE.contains(p.getField())&&multi()){float fl=12*scale+leftWidth+10*scale,fr=l.avatarX()-14*scale;p.getField().setBounds(fl,l.fieldY(),Math.max(40,fr-fl),l.fieldHeight());}
-  else p.getField().setBounds(12*scale+reserve,l.fieldY(),w-24*scale-2*reserve,l.fieldHeight());
-  float cmdX=mirror?w-12*scale-colW-cw:12*scale+colW,topX=mirror?cmdX-(cw>0?gap:0)-topW:cmdX+cw+(cw>0?gap:0);   // mirrored: commander at the outer (right) edge
+  // 3-4 players: every commander stands right next to its own portrait, on the battlefield side (user 2026-11-22 "der commander
+  // sollte rechts sein", 2026-11-29 "immernoch nicht richtig" - the right-hand seats and your own still had it at the outer edge)
+  float zoneW=cw+(showTop?topW+(cw>0?gap:0):0),cmdX,topX;
+  if(multi()){
+   if(mirror){cmdX=l.avatarX()+l.avatarSize()+14*scale;topX=cmdX+cw+(cw>0?gap:0);
+    float fl=cmdX+zoneW+(zoneW>0?10*scale:0),fr=w-12*scale-colW;p.getField().setBounds(fl,l.fieldY(),Math.max(40,fr-fl),l.fieldHeight());}
+   else{cmdX=l.avatarX()-14*scale-cw;topX=cmdX-(cw>0?gap:0)-topW;
+    float fl=12*scale+colW+(colW>0?10*scale:0),fr=cmdX-(showTop?topW+gap:0)-(zoneW>0?10*scale:0);p.getField().setBounds(fl,l.fieldY(),Math.max(40,fr-fl),l.fieldHeight());}
+   czTop=Math.max(l.fieldY(),Math.min(l.avatarY(),l.fieldY()+l.fieldHeight()-czh));   // every commander exactly level with its portrait (symmetric table)
+  }
+  else{p.getField().setBounds(12*scale+reserve,l.fieldY(),w-24*scale-2*reserve,l.fieldHeight());
+   cmdX=12*scale+colW;topX=cmdX+cw+(cw>0?gap:0);}
   p.getCommandZone().setBounds(cmdX,czTop>=0?czTop:l.fieldY()+(l.fieldHeight()-czh)/2,cw,czh);
   top.setBounds(topX,l.fieldY()+(l.fieldHeight()-topH)/2,topW,topH);
  }
@@ -445,6 +458,10 @@ public final class ArenaBattleHudMod {
  /** FieldScroller.drawBackground's board image: from the very top (Forge started it below the opponent's tab row) */
  public static void boardImage(Graphics g,forge.assets.FImage image,float x,float y,float w,float h){
   // ... and down to the screen edge: the prompt bar floats over the board, no bare backdrop strip under it (user 2026-10-17)
+  // 3-4 players: Forge stretches the image height by (players-1) - far too zoomed in (user 2026-11-22). Cover the screen like 1v1.
+  if(bars()&&forge.screens.match.MatchScreen.getPlayerPanels().size()>2&&image.getWidth()>0&&image.getHeight()>0){
+   float sw=forge.Forge.getScreenWidth(),sh=forge.Forge.getScreenHeight(),s=Math.max(sw/image.getWidth(),sh/image.getHeight());
+   w=image.getWidth()*s;h=image.getHeight()*s;x=(sw-w)/2;y=(sh-h)/2;g.drawImage(image,x,y,w,h);return;}
   if(bars()&&h>0){float ny=Math.min(y,0),nh=Math.max(y+h,forge.Forge.getScreenHeight())-ny;if(nh>h){float nw=w*nh/h;x-=(nw-w)/2;w=nw;h=nh;y=ny;}}
   g.drawImage(image,x,y,w,h);
  }
@@ -757,7 +774,7 @@ public final class ArenaBattleHudMod {
    else{w=PLAQUE_W*ps;h=pointer(ps)+PLAQUE_H*ps+46*ps;t.defX=px+plaqueX;t.defY=py-PLAQUE_H*.28f*ps-pointer(ps);}
    if(t.dragging&&System.currentTimeMillis()-t.lastPan>300)t.endDrag();   // no panStop reached us: the drag ended anyway
    if(t.dragging){t.setSize(w,h);}
-   else if(multi()){if(!t.compact)t.defY=py+4*ps-pointer(ps);t.setBounds(clamp(t.defX,0,t.viewW-w),clamp(t.defY,0,t.viewH-h),w,h);}   // 3-4 players: on your own field's top edge, not over an opponent
+   else if(multi()){if(!t.compact)t.defY=py+4*ps-pointer(ps);float x=t.defX+BattleUiSettings.multiDx()*t.viewW,y=t.defY+BattleUiSettings.multiDy()*t.viewH;t.setBounds(clamp(x,0,t.viewW-w),clamp(y,0,t.viewH-h),w,h);}   // 3-4 players: on your own field's top edge, not over an opponent; dragged: its own saved spot
    else{float x=t.defX+BattleUiSettings.turnDx()*t.viewW,y=t.defY+BattleUiSettings.turnDy()*t.viewH;t.setBounds(clamp(x,0,t.viewW-w),clamp(y,0,t.viewH-h),w,h);}
    if(t.compact){t.skip.setBounds(w-(COMPACT_SKIP+7)*ps,7*ps,COMPACT_SKIP*ps,h-14*ps);float a=h-14*ps;t.ask.setBounds(w-(COMPACT_SKIP+7)*ps-a-4*ps,7*ps,a,a);}
    else{t.skip.setBounds(w*.25f,pointer(ps)+PLAQUE_H*ps+16*ps,w*.5f,30*ps);t.ask.setBounds(w*.75f+6*ps,pointer(ps)+PLAQUE_H*ps+19*ps,24*ps,24*ps);}
@@ -776,7 +793,7 @@ public final class ArenaBattleHudMod {
    if(!dragging){dragging=true;dragX=getLeft();dragY=getTop();}
    lastPan=System.currentTimeMillis();dragX+=dx;dragY+=dy;setPosition(clamp(dragX,0,viewW-getWidth()),clamp(dragY,0,viewH-getHeight()));Gdx.graphics.requestRendering();return true;}
   @Override public boolean panStop(float x,float y){if(!dragging)return false;endDrag();return true;}
-  void endDrag(){dragging=false;if(multi())return;BattleUiSettings.setTurnOffset(viewW<=0?0:(getLeft()-defX)/viewW,viewH<=0?0:(getTop()-defY)/viewH);BattleUiSettings.save();}
+  void endDrag(){dragging=false;float dx=viewW<=0?0:(getLeft()-defX)/viewW,dy=viewH<=0?0:(getTop()-defY)/viewH;if(multi())BattleUiSettings.setMultiOffset(dx,dy);else BattleUiSettings.setTurnOffset(dx,dy);BattleUiSettings.save();}
   @Override public boolean tap(float x,float y,int count){
    if(count>=2){BattleUiSettings.resetTurnPosition();BattleUiSettings.save();Gdx.graphics.requestRendering();}return true;}
  }
@@ -1022,10 +1039,11 @@ public final class ArenaBattleHudMod {
    if(!(Boolean)member(p,"isBottomPlayer")&&mana!=null&&mana.getWidth()>0&&name!=null&&!name.isEmpty()){
     float nl=0;for(var tab:p.getTabs())if(tab!=mana&&tab.isVisible()&&tab.getWidth()>0)nl=Math.max(nl,tab.getRight());
     float nh=Math.min(mana.getHeight(),28*u),above=a.getTop()-(mana.getTop()+mana.getHeight())-8*u;
-    if(above>=nh){float lo=SIDE.contains(p.getField())&&multi()?p.getField().getRight()+4*u:8*u;   // side seat: the name stays clear of the creature column
-     float nw=Math.min(w-8*u-lo,Math.max(a.getWidth()*2.4f,260*u)),nx=Math.max(lo,Math.min(w-8*u-nw,a.getLeft()+a.getWidth()/2-nw/2));   // room above the portrait: the name sits on it
+    if(above>=nh){float lo=SIDE.contains(p.getField())&&multi()?Math.max(p.getField().getRight(),p.getCommandZone().getRight())+4*u:multi()&&!RIGHT.contains(p)&&p.getCommandZone().getWidth()>0?p.getCommandZone().getRight()+4*u:8*u;   // side seat: the name stays clear of the creature column
+     float hi=multi()&&RIGHT.contains(p)&&p.getCommandZone().getWidth()>0?p.getCommandZone().getLeft()-4*u:w-8*u;   // right-hand seats: the commander stands right of the portrait
+     float nw=Math.min(hi-lo,Math.max(a.getWidth()*2.4f,260*u)),nx=Math.max(lo,Math.min(hi-nw,a.getLeft()+a.getWidth()/2-nw/2));   // room above the portrait: the name sits on it
      int cut=name.indexOf(" (");
-     if(lo>8*u&&cut>0&&name.endsWith(")")&&above>=2*nh+4*u){   // side seat, narrow: "AI 1" over "Commander" in two lines
+     if((lo>8*u||hi<w-8*u)&&cut>0&&name.endsWith(")")&&above>=2*nh+4*u){   // side seat, narrow: "AI 1" over "Commander" in two lines
       String l1=name.substring(0,cut),l2=name.substring(cut+2,name.length()-1);
       g.drawText(l1,fit(l1,nw,nh),active?ENEMY:TEXT,nx,a.getTop()-2*nh-6*u,nw,nh,false,com.badlogic.gdx.utils.Align.center,true);
       g.drawText(l2,fit(l2,nw,nh),active?ENEMY:TEXT,nx,a.getTop()-nh-4*u,nw,nh,false,com.badlogic.gdx.utils.Align.center,true);}

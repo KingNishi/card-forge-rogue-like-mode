@@ -21,7 +21,7 @@ public final class BattleUiSettings {
  public static final String[] TURN_STYLES={"Auto","Compact","Detailed"};
  private static int turnStyle;
  /** where the player dragged the turn panel: offset from its default spot as a fraction of the screen, 0/0 = default */
- private static float turnDx,turnDy;
+ private static float turnDx,turnDy,multiDx,multiDy;   // multi: 3-4 player games have their own spot (user 2026-11-22 "ich kann das nicht frei bewegen")
  /** battlefield look (user 2026-11-13): compact lands = small tiles with a tap mark instead of turning them sideways;
   *  artifact zone = a player's artifacts / enchantments fold into one fan with a button. 0 = auto (on for Android), 1 = on, 2 = off */
  public static final String[] BOARD_STYLES={"Auto","On","Off"};
@@ -40,7 +40,7 @@ public final class BattleUiSettings {
    }
    if(root.has("turnPanel")){JsonObject t=root.getAsJsonObject("turnPanel");
     if(t.has("style"))turnStyle=Math.max(0,Math.min(2,t.get("style").getAsInt()));
-    if(t.has("dx"))turnDx=frac(t.get("dx").getAsFloat());if(t.has("dy"))turnDy=frac(t.get("dy").getAsFloat());}
+    if(t.has("dx"))turnDx=frac(t.get("dx").getAsFloat());if(t.has("dy"))turnDy=frac(t.get("dy").getAsFloat());if(t.has("mdx"))multiDx=frac(t.get("mdx").getAsFloat());if(t.has("mdy"))multiDy=frac(t.get("mdy").getAsFloat());}
    if(root.has("confirmCombat"))confirmCombat=root.get("confirmCombat").getAsBoolean();
    if(root.has("board")){JsonObject bd=root.getAsJsonObject("board");
     if(bd.has("lands"))landStyle=Math.max(0,Math.min(2,bd.get("lands").getAsInt()));
@@ -53,7 +53,7 @@ public final class BattleUiSettings {
    for(int i=0;i<SIZE_IDS.length;i++)s.addProperty(SIZE_IDS[i],sizes[i]);
    for(int i=0;i<ACTIONS.length;i++)k.addProperty(ACTIONS[i],keys[i]<0?"":Input.Keys.toString(keys[i]));
    root.add("sizes",s);root.add("keys",k);
-   JsonObject t=new JsonObject();t.addProperty("style",turnStyle);t.addProperty("dx",turnDx);t.addProperty("dy",turnDy);root.add("turnPanel",t);
+   JsonObject t=new JsonObject();t.addProperty("style",turnStyle);t.addProperty("dx",turnDx);t.addProperty("dy",turnDy);t.addProperty("mdx",multiDx);t.addProperty("mdy",multiDy);root.add("turnPanel",t);
    JsonObject bd=new JsonObject();bd.addProperty("lands",landStyle);bd.addProperty("zone",zoneStyle);root.add("board",bd);root.addProperty("confirmCombat",confirmCombat);
    Path f=file();Files.createDirectories(f.getParent());Path tmp=f.resolveSibling(f.getFileName()+".tmp");
    Files.writeString(tmp,new GsonBuilder().setPrettyPrinting().create().toJson(root));
@@ -88,7 +88,10 @@ public final class BattleUiSettings {
  public static float turnDx(){ensure();return turnDx;}
  public static float turnDy(){ensure();return turnDy;}
  public static void setTurnOffset(float dx,float dy){ensure();turnDx=frac(dx);turnDy=frac(dy);}
- public static void resetTurnPosition(){ensure();turnDx=0;turnDy=0;}
+ public static void resetTurnPosition(){ensure();turnDx=0;turnDy=0;multiDx=0;multiDy=0;}
+ public static float multiDx(){ensure();return multiDx;}
+ public static float multiDy(){ensure();return multiDy;}
+ public static void setMultiOffset(float dx,float dy){ensure();multiDx=frac(dx);multiDy=frac(dy);}
  /** index of the action bound to this key, -1 if none */
  public static int actionFor(int key){ensure();if(key<0)return -1;for(int i=0;i<keys.length;i++)if(keys[i]==key)return i;return -1;}
     /** Android decision panel (PromptStyleMod) drawn in the last 250 ms: the turn panel steps aside for it (user 2026-11-06) */

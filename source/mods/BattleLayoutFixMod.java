@@ -276,14 +276,21 @@ public final class BattleLayoutFixMod {
  // einklappbar, trotzdem aktivierbar". Battle UI setting each: Auto = Android on, PC off.
  private static boolean onField(CardView c){return c!=null&&c.getZone()==forge.game.zone.ZoneType.Battlefield;}
  /** CardAreaPanel.getTappedAngle: compact lands stay upright when tapped */
+ /** 3 players, side seat (user 2026-11-22 "verwirrend das das untapped creatures sind"): the seat is turned, so sideways vs
+  *  upright reads wrong - every card there stays upright and a tapped one is darkened with the tap symbol */
+ static boolean sideCard(CardView c){
+  if(!ArenaMotionMod.active()||!onField(c)||c.getController()==null)return false;
+  for(VPlayerPanel p:MatchScreen.getPlayerPanels().values())if(ArenaBattleHudMod.sideField(p.getField())&&c.getController().equals(p.getPlayer()))return true;
+  return false;
+ }
  public static float tappedAngle(float angle,VCardDisplayArea.CardAreaPanel panel){
-  if(ArenaMotionMod.active()&&BattleUiSettings.compactLands()&&plainLand(panel.getCard())&&onField(panel.getCard())&&panel.getAttachedToPanel()==null)return 0;
+  if(ArenaMotionMod.active()&&panel.getAttachedToPanel()==null&&(BattleUiSettings.compactLands()&&plainLand(panel.getCard())&&onField(panel.getCard())||sideCard(panel.getCard())))return 0;
   return angle;
  }
  /** FCardPanel.rotateTransform (end): a tapped compact land is darkened and shows the tap symbol */
  public static void tapMark(FCardPanel panel,Graphics g,float x,float y,float w,float h){
   CardView c=panel.getCard();
-  if(!panel.isTapped()||!ArenaMotionMod.active()||!BattleUiSettings.compactLands()||!plainLand(c)||!onField(c))return;
+  if(!panel.isTapped()||!ArenaMotionMod.active()||!(BattleUiSettings.compactLands()&&plainLand(c)&&onField(c)||sideCard(c)))return;
   if(panel instanceof VCardDisplayArea.CardAreaPanel p&&p.getAttachedToPanel()!=null)return;
   g.fillRect(new Color(0,0,0,.50f),x,y,w,h);
   float s=Math.min(w,h)*.46f;

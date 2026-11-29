@@ -446,9 +446,21 @@ public final class MatchMenuMod {
             addItem(new ActionEntry("Zoom out", () -> battleZoom("out"), this));
             addItem(new ActionEntry("Auto zoom", () -> battleZoom("reset"), this));
             addItem(new ActionEntry("Battle settings", () -> openBattleSettings(button.screen), this));   // sizes + keys in the duel (user 2026-10-18)
+            if (rogueLanMatch()) addItem(new ActionEntry("Resync", MenuPopup::resync, this));   // Online Mode / Singleplayer: fetch the game state again (user 2026-11-29)
+            if (rogueLan("someoneDisconnected")) addItem(new ActionEntry("AI takes over dropped player", () -> rogueLan("aiTakeover"), this));   // host: no 5-minute wait (user 2026-11-29)
             // "View deck" moved to the Deck button above the mana tile (user 2026-10-16)
             // concede (Forge's own game menu action), with a confirmation because it ends the duel as a loss
             addItem(new ActionEntry("Concede", MenuPopup::confirmConcede, this));
+        }
+
+        private static boolean rogueLanMatch() {
+            try { return (Boolean) Class.forName("forge.adventure.util.RogueLan").getMethod("inMatch").invoke(null); } catch (Throwable t) { return false; }
+        }
+        private static boolean rogueLan(String method) {
+            try { Object r = Class.forName("forge.adventure.util.RogueLan").getMethod(method).invoke(null); return Boolean.TRUE.equals(r); } catch (Throwable t) { return false; }
+        }
+        private static void resync() {
+            try { Class.forName("forge.adventure.util.RogueLan").getMethod("resync").invoke(null); } catch (Throwable t) { System.err.println("[MatchMenu] resync " + t); }
         }
 
         private static void confirmConcede() {

@@ -602,8 +602,11 @@ public final class RogueLan {
   },"RogueLan-startnow").start();
  }
 
- static void join(String n,String address,String info){
-  isHost=false;sentDeck=false;myWins=theirWins=0;opponent="";
+ /** joining player: host address + deck info of the last join, for the fresh connection before each rematch */
+ private static String lastAddr,lastInfo;
+ static void join(String n,String address,String info){join(n,address,info,false);}
+ static void join(String n,String address,String info,boolean rejoin){
+  isHost=false;sentDeck=false;if(!rejoin){myWins=theirWins=0;}opponent="";lastAddr=address;lastInfo=info;
   String hostName=address;int port=PORT;
   int c=address.lastIndexOf(':');if(c>0&&address.indexOf(':')==c){try{port=Integer.parseInt(address.substring(c+1).trim());hostName=address.substring(0,c).trim();}catch(NumberFormatException ignored){}}
   set(State.CONNECTING,forge.adventure.util.RogueLan.t("Verbinde mit ","Connecting to ")+hostName+" ...",false);
@@ -623,6 +626,7 @@ public final class RogueLan {
     if(!sentDeck){sentDeck=true;cl.send(UpdateLobbyPlayerEvent.deckUpdate(deck));cl.send(UpdateLobbyPlayerEvent.isReadyUpdate(true));
      set(State.LOBBY,forge.adventure.util.RogueLan.t("Verbunden mit ","Connected to ")+(opponent.isEmpty()?hn:opponent)+forge.adventure.util.RogueLan.t(". Dein Deck: ",". Your deck: ")+info+forge.adventure.util.RogueLan.t("\nDas Spiel startet gleich...","\nThe game starts in a moment...")+(warning!=null?"\n"+warning:""),false);}}
    @Override public void close(){
+    if(client!=cl)return;   // the old connection, closed on purpose for a rematch rejoin
     boolean wasMatch=state==State.MATCH;client=null;
     set(State.IDLE,forge.adventure.util.RogueLan.t("Die Verbindung zum Host ist abgebrochen.","The connection to the host was lost."),true);
     if(wasMatch)Gdx.app.postRunnable(RogueLan::leaveMatch);}
@@ -640,9 +644,72 @@ public final class RogueLan {
   if(aiLobby!=null&&aiDeck!=null){aiGo(name.isBlank()?"Commander":name.trim());return;}   // vs AI: rematch with the same AI deck
   if(isHost&&hostLobby!=null){FServerManager s=FServerManager.getInstance();s.updateSlot(0,UpdateLobbyPlayerEvent.deckUpdate(deck));s.updateSlot(0,UpdateLobbyPlayerEvent.isReadyUpdate(true));
    set(State.LOBBY,forge.adventure.util.RogueLan.t("Bereit - warte, bis ","Ready - waiting until ")+(opponent.isEmpty()?forge.adventure.util.RogueLan.t("dein Gegner","your opponent"):opponent)+forge.adventure.util.RogueLan.t(" Nochmal spielen drückt."," presses Play again."),false);hostCheck();}
-  else if(client!=null){client.send(UpdateLobbyPlayerEvent.deckUpdate(deck));client.send(UpdateLobbyPlayerEvent.isReadyUpdate(true));
-   set(State.LOBBY,forge.adventure.util.RogueLan.t("Bereit - der Host startet das nächste Spiel.","Ready - the host starts the next game."),false);}
+  else if(!isHost&&lastAddr!=null){rejoin();}   // joining player (user 2026-11-22 "mein partner muss immer das ganze game schliessen")
   else set(State.IDLE,forge.adventure.util.RogueLan.t("Nicht mehr verbunden - drück SPIEL STARTEN.","No longer connected - press START GAME."),true);
+ }
+
+ /** joining player, rematch: Forge's network client keeps one object tracker per connection, so the next game's cards
+  *  (new ids from 1) mix with the old game's - the friend had to restart the whole game after every round (user 2026-11-22).
+  *  A fresh connection is what that restart did: close the old one, log in again, send deck + ready. The host's match is
+  *  over by then, so Forge frees the seat on the disconnect and gives it back on the new login. */
+ static void rejoin(){
+  FGameClient old=client;client=null;clientLobby=null;
+  try{if(old!=null)old.close();}catch(Throwable t){System.err.println("[RogueLan] rejoin close "+t);}
+  try{Forge.clearScreenStack();}catch(Throwable ignored){}
+  String n=name.isBlank()?"Commander":name.trim(),addr=lastAddr,info=lastInfo==null?"":lastInfo;
+  set(State.CONNECTING,t("Neue Verbindung für das nächste Spiel...","Reconnecting for the next game..."),false);
+  new Thread(()->{
+   try{Thread.sleep(600);join(n,addr,info,true);}   // a moment for the host to free the seat
+   catch(Throwable t){t.printStackTrace();set(State.IDLE,startError(t),true);}
+  },"RogueLan-rejoin").start();
+ }
+
+ /** a match is still running here and you are still in it (host / single player: the game runs on this PC; joining player:
+  *  still connected) */
+ static boolean matchRunning(){
+  try{
+   MatchScreen v=MatchController.getView();forge.game.GameView g=MatchController.instance==null?null:MatchController.instance.getGameView();
+   if(v==null||g==null||g.isGameOver()||!stillIn(g))return false;
+   if(isHost||aiLobby!=null){forge.gamemodes.match.HostedMatch hm=MatchController.getHostedMatch();return hm!=null&&hm.getGame()!=null;}
+   return client!=null;
+  }catch(Throwable t){return false;}
+ }
+ /** "Reconnect" on the Online Mode / Singleplayer screen (user 2026-11-29 "fuehre ein reconnect button ein"): back into the
+  *  running match - on this PC the match screen comes back; a joining player who lost the connection logs in again with
+  *  the same name, and the host (who keeps the seat 5 minutes) hands the running game back */
+ public static boolean canReconnect(){
+  if(state==State.STARTING||state==State.MATCH||state==State.CONNECTING||state==State.LOADING)return false;
+  return matchRunning()||!isHost&&aiLobby==null&&client==null&&lastAddr!=null&&deck!=null;
+ }
+ public static void reconnect(){
+  try{
+   if(matchRunning()){winLoseSeen=false;overSince=0;hiddenSince=0;Forge.openScreen(MatchController.getView());return;}   // tick() switches to the match scene
+   if(!isHost&&client==null&&lastAddr!=null&&deck!=null){
+    String n=name.isBlank()?"Commander":name.trim(),addr=lastAddr,info=lastInfo==null?"":lastInfo;
+    set(State.CONNECTING,t("Verbinde neu mit ","Reconnecting to ")+addr+" ...",false);
+    new Thread(()->{try{join(n,addr,info,true);}catch(Throwable t){set(State.IDLE,startError(t),true);}},"RogueLan-reconnect").start();}
+  }catch(Throwable t){System.err.println("[RogueLan] reconnect "+t);}
+ }
+ /** in-game "Resync" (user 2026-11-29): the joining player asks the host for the whole game state again (Forge's
+  *  requestResync); everybody: all panels are laid out and drawn anew */
+ public static void resync(){
+  try{
+   var ui=MatchController.instance;if(ui==null)return;
+   if(!isHost&&client!=null){Object gc=ui.getGameController();if(gc!=null)try{gc.getClass().getMethod("requestResync").invoke(gc);}catch(NoSuchMethodException ignored){}}
+   MatchScreen v=MatchController.getView();
+   if(v!=null){for(var p:v.getPlayerPanelsList())p.revalidate();v.revalidate();}
+   Gdx.graphics.requestRendering();
+  }catch(Throwable t){System.err.println("[RogueLan] resync "+t);}
+ }
+
+ /** host: a joining player dropped out mid-game - Forge waits 5 minutes for the reconnect, the table is stuck meanwhile
+  *  (user 2026-11-29 "cant exit game after players disconnected"). In-game menu: the AI takes over that seat now. */
+ public static boolean someoneDisconnected(){
+  try{if(!isHost||hostLobby==null)return false;java.lang.reflect.Field f=FServerManager.class.getDeclaredField("disconnectedClients");f.setAccessible(true);
+   return !((Map<?,?>)f.get(FServerManager.getInstance())).isEmpty();}catch(Throwable t){return false;}
+ }
+ public static void aiTakeover(){
+  try{if(isHost)FServerManager.getInstance().handleCommand("/skipreconnect");}catch(Throwable t){System.err.println("[RogueLan] ai takeover "+t);}
  }
 
  public static void stop(){
@@ -1281,13 +1348,26 @@ public final class RogueLan {
    if(over){if(overSince==0){overSince=System.currentTimeMillis();count(g);}if(wl)winLoseSeen=true;}
    boolean gone=!(cur instanceof MatchScreen);
    forge.gamemodes.match.HostedMatch hm=null;try{hm=MatchController.getHostedMatch();}catch(Throwable ignored){}
-   boolean ended=hm==null||hm.getGame()==null;   // "Show battlefield" only hides the result screen: stay until Quit / Next really ran
+   boolean ended=!isHost&&client!=null||hm==null||hm.getGame()==null;   // joining PC: no own HostedMatch (a stale local one kept it "running")   // "Show battlefield" only hides the result screen: stay until Quit / Next really ran
    if(over&&winLoseSeen&&!wl&&!ended){   // ... and bring the result screen back after a look at the board (adventure menus have no "show result")
     if(hiddenSince==0)hiddenSince=System.currentTimeMillis();
     else if(System.currentTimeMillis()-hiddenSince>6000){hiddenSince=0;Gdx.app.postRunnable(()->{try{if(MatchController.instance!=null)MatchController.instance.showWinlose();}catch(Throwable x){System.err.println("[RogueLan] show result "+x);}});}}
    else hiddenSince=0;
+   // the match screen went away while the game still runs and you are still in it (user 2026-11-29 "bin raus geflogen"):
+   // back to the board instead of the lobby - leaving would end the game for everyone at a hosted table
+   if(gone&&!over&&v!=null&&g!=null&&stillIn(g)&&(isHost||aiLobby!=null?!ended:client!=null)){
+    if(System.currentTimeMillis()-lastReopen>1500){lastReopen=System.currentTimeMillis();System.err.println("[RogueLan] match screen lost while the game runs - back to the board ("+(cur==null?"none":cur.getClass().getSimpleName())+")");
+     try{Forge.openScreen(v);}catch(Throwable x){System.err.println("[RogueLan] reopen "+x);}}
+    return;}
    if(gone||over&&winLoseSeen&&!wl&&ended||over&&!winLoseSeen&&System.currentTimeMillis()-overSince>20000)leaveMatch();
   }catch(Throwable t){System.err.println("[RogueLan] tick "+t);}
+ }
+ private static long lastReopen;
+ /** a local human at this table has not lost yet */
+ static boolean stillIn(forge.game.GameView g){
+  try{var ui=MatchController.instance;if(ui==null)return false;
+   for(forge.game.player.PlayerView p:ui.getLocalPlayers())if(!p.getHasLost())return true;}catch(Throwable ignored){}
+  return false;
  }
  static void count(forge.game.GameView g){
   try{String w=g.getWinningPlayerName();if(w==null)return;if(w.equals(name.isBlank()?"Commander":name.trim()))myWins++;else theirWins++;}catch(Throwable ignored){}

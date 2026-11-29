@@ -104,7 +104,8 @@ def forge_running():
                                  capture_output=True, text=True, timeout=30).stdout
         except Exception:
             return False
-    return 'forge-gui' in out
+    # the clean install in D:/Rogue Commanders has its own JAR: only a Forge from D:/forge blocks (user 2026-11-22)
+    return any('forge-gui' in line and 'Rogue Commanders' not in line for line in out.splitlines())
 
 
 # ----------------------------------------------------------------- 1. commander size in DeckFormat.class
@@ -1170,7 +1171,8 @@ def patch_stack_clearance():
 def patch_mana_pool_layout():
     print('43) Battle HUD: mana pool symbols in one centred row when the pool area is wide (no clipped, untappable cells)')
     install_java_mod('mana pool layout', 'ManaPoolLayoutMod.java', [],
-                     [('forge/screens/match/views/VManaPool.class', 'PatchManaPoolLayout.java')])
+                     [('forge/screens/match/views/VManaPool.class', 'PatchManaPoolLayout.java'),
+                      ('forge/screens/match/views/VManaPool$ManaLabel.class', 'PatchManaLabelDraw.java')])   # count on the symbol (user 2026-11-29)
 
 
 def patch_zone_tabs():
