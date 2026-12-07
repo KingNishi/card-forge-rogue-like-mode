@@ -19818,5 +19818,3914 @@
    "Gravedigger": 34
   },
   "minimumPackages": 5
+ },
+ {
+  "name": "Heliod, Sun-Crowned",
+  "slug": "heliod-sun-crowned",
+  "colors": "W",
+  "board": "MID_Mobile",
+  "blurb": "Mono-white lifegain and counters: every life you gain puts a +1/+1 counter on your creatures, Soul Sisters and Pridemates snowball, and Walking Ballista turns Heliod's lifelink into a finishing combo.",
+  "bonus": false,
+  "lands": [
+   "Castle Ardenvale",
+   "Kabira Crossroads",
+   "Radiant Fountain",
+   "Secluded Steppe",
+   "Emeria, the Sky Ruin",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains",
+   "Plains"
+  ],
+  "starter": [
+   "Arcane Signet",
+   "Mind Stone",
+   "Wayfarer's Bauble",
+   "Soul Warden",
+   "Soul's Attendant",
+   "Healer's Hawk",
+   "Ajani's Pridemate",
+   "Lunarch Veteran",
+   "Hallowed Priest",
+   "Daxos, Blessed by the Sun",
+   "Lone Missionary",
+   "Inspiring Cleric",
+   "Celestial Unicorn",
+   "Bishop of Wings",
+   "Angel of Vitality",
+   "Rhox Faithmender",
+   "Venerable Monk",
+   "Mentor of the Meek",
+   "Inspiring Overseer",
+   "Ajani's Welcome",
+   "Dawn of Hope",
+   "Well of Lost Dreams",
+   "Cradle of Vitality",
+   "Boon Reflection",
+   "Heliod's Pilgrim",
+   "Sunbond",
+   "Swords to Plowshares",
+   "Faith's Fetters",
+   "Oblivion Ring",
+   "Banishing Light",
+   "Day of Judgment",
+   "Valorous Stance",
+   "Nykthos Paragon",
+   "Voice of the Blessed",
+   "Archon of Sun's Grace",
+   "Seraph of Dawn",
+   "Twinblade Paladin",
+   "Unbreakable Formation",
+   "Basri's Lieutenant",
+   "Lightwalker",
+   "Moment of Heroism",
+   "Gird for Battle"
+  ],
+  "alts": [
+   "Felidar Sovereign",
+   "Speaker of the Heavens",
+   "Resplendent Mentor",
+   "Alhammarret's Archive",
+   "Shining Aerosaur",
+   "Wall of Reverence",
+   "Angelic Accord",
+   "Children of Korlis",
+   "Abzan Battle Priest",
+   "Venerated Loxodon",
+   "Pacifism",
+   "Disenchant",
+   "Revitalize",
+   "Thought Vessel",
+   "Celestial Mantle"
+  ],
+  "protectedStarter": [
+   "Soul Warden",
+   "Ajani's Pridemate",
+   "Celestial Unicorn",
+   "Dawn of Hope",
+   "Well of Lost Dreams"
+  ],
+  "specific": [
+   {
+    "n": "Walking Ballista",
+    "c": "",
+    "s": 100
+   },
+   {
+    "n": "Archangel of Thune",
+    "c": "W",
+    "s": 98
+   },
+   {
+    "n": "Aetherflux Reservoir",
+    "c": "",
+    "s": 96
+   },
+   {
+    "n": "Cathars' Crusade",
+    "c": "W",
+    "s": 94
+   },
+   {
+    "n": "Serra Ascendant",
+    "c": "W",
+    "s": 92
+   },
+   {
+    "n": "Ajani's Pridemate",
+    "c": "W",
+    "s": 90
+   },
+   {
+    "n": "Soul Warden",
+    "c": "W",
+    "s": 88
+   },
+   {
+    "n": "Luminarch Aspirant",
+    "c": "W",
+    "s": 86
+   },
+   {
+    "n": "The Ozolith",
+    "c": "",
+    "s": 84
+   },
+   {
+    "n": "Triskelion",
+    "c": "",
+    "s": 82
+   },
+   {
+    "n": "Righteous Valkyrie",
+    "c": "W",
+    "s": 80
+   },
+   {
+    "n": "Resplendent Angel",
+    "c": "W",
+    "s": 78
+   },
+   {
+    "n": "Lae'zel, Vlaakith's Champion",
+    "c": "W",
+    "s": 76
+   },
+   {
+    "n": "Well of Lost Dreams",
+    "c": "",
+    "s": 74
+   },
+   {
+    "n": "Dawn of Hope",
+    "c": "W",
+    "s": 72
+   },
+   {
+    "n": "Felidar Sovereign",
+    "c": "W",
+    "s": 70
+   }
+  ],
+  "themes": [
+   {
+    "key": "lifegain",
+    "name": "Soul Sisters Lifegain",
+    "rare": false,
+    "cards": [
+     {
+      "n": "Archangel of Thune",
+      "c": "W",
+      "s": 96,
+      "tier": "legendary"
+     },
+     {
+      "n": "Serra Ascendant",
+      "c": "W",
+      "s": 94,
+      "tier": "legendary"
+     },
+     {
+      "n": "Ocelot Pride",
+      "c": "W",
+      "s": 93,
+      "tier": "legendary"
+     },
+     {
+      "n": "Righteous Valkyrie",
+      "c": "W",
+      "s": 91,
+      "tier": "legendary"
+     },
+     {
+      "n": "Resplendent Angel",
+      "c": "W",
+      "s": 89,
+      "tier": "legendary"
+     },
+     {
+      "n": "Ajani, Strength of the Pride",
+      "c": "W",
+      "s": 88,
+      "tier": "legendary"
+     },
+     {
+      "n": "Lyra Dawnbringer",
+      "c": "W",
+      "s": 86,
+      "tier": "legendary"
+     },
+     {
+      "n": "Soul Warden",
+      "c": "W",
+      "s": 85,
+      "tier": "epic"
+     },
+     {
+      "n": "Soul's Attendant",
+      "c": "W",
+      "s": 84,
+      "tier": "epic"
+     },
+     {
+      "n": "Auriok Champion",
+      "c": "W",
+      "s": 83,
+      "tier": "epic"
+     },
+     {
+      "n": "Speaker of the Heavens",
+      "c": "W",
+      "s": 82,
+      "tier": "epic"
+     },
+     {
+      "n": "Well of Lost Dreams",
+      "c": "",
+      "s": 81,
+      "tier": "epic"
+     },
+     {
+      "n": "Dawn of Hope",
+      "c": "W",
+      "s": 79,
+      "tier": "epic"
+     },
+     {
+      "n": "Cleric Class",
+      "c": "W",
+      "s": 78,
+      "tier": "epic"
+     },
+     {
+      "n": "Alhammarret's Archive",
+      "c": "",
+      "s": 77,
+      "tier": "epic"
+     },
+     {
+      "n": "Valkyrie Harbinger",
+      "c": "W",
+      "s": 76,
+      "tier": "epic"
+     },
+     {
+      "n": "Rhox Faithmender",
+      "c": "W",
+      "s": 75,
+      "tier": "epic"
+     },
+     {
+      "n": "Boon Reflection",
+      "c": "W",
+      "s": 74,
+      "tier": "epic"
+     },
+     {
+      "n": "Ajani's Welcome",
+      "c": "W",
+      "s": 73,
+      "tier": "rare"
+     },
+     {
+      "n": "Voice of the Blessed",
+      "c": "W",
+      "s": 72,
+      "tier": "rare"
+     },
+     {
+      "n": "Angel of Vitality",
+      "c": "W",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Bishop of Wings",
+      "c": "W",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Daxos, Blessed by the Sun",
+      "c": "W",
+      "s": 70,
+      "tier": "rare"
+     },
+     {
+      "n": "Archon of Sun's Grace",
+      "c": "W",
+      "s": 69,
+      "tier": "rare"
+     },
+     {
+      "n": "Cradle of Vitality",
+      "c": "W",
+      "s": 68,
+      "tier": "rare"
+     },
+     {
+      "n": "Sunbond",
+      "c": "W",
+      "s": 67,
+      "tier": "rare"
+     },
+     {
+      "n": "Linden, the Steadfast Queen",
+      "c": "W",
+      "s": 67,
+      "tier": "rare"
+     },
+     {
+      "n": "Heliod's Pilgrim",
+      "c": "W",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Healer's Hawk",
+      "c": "W",
+      "s": 65,
+      "tier": "rare"
+     },
+     {
+      "n": "Lunarch Veteran",
+      "c": "W",
+      "s": 64,
+      "tier": "rare"
+     },
+     {
+      "n": "Brightling",
+      "c": "W",
+      "s": 64,
+      "tier": "rare"
+     },
+     {
+      "n": "Bishop of Rebirth",
+      "c": "W",
+      "s": 63,
+      "tier": "rare"
+     },
+     {
+      "n": "Starnheim Courser",
+      "c": "W",
+      "s": 62,
+      "tier": "rare"
+     },
+     {
+      "n": "Lone Missionary",
+      "c": "W",
+      "s": 60
+     },
+     {
+      "n": "Inspiring Cleric",
+      "c": "W",
+      "s": 59
+     },
+     {
+      "n": "Venerable Monk",
+      "c": "W",
+      "s": 58
+     },
+     {
+      "n": "Seraph of Dawn",
+      "c": "W",
+      "s": 58
+     },
+     {
+      "n": "Angelic Accord",
+      "c": "W",
+      "s": 57
+     },
+     {
+      "n": "Wall of Reverence",
+      "c": "W",
+      "s": 56
+     },
+     {
+      "n": "Twinblade Paladin",
+      "c": "W",
+      "s": 56
+     },
+     {
+      "n": "Shining Aerosaur",
+      "c": "W",
+      "s": 55
+     },
+     {
+      "n": "Leonin Vanguard",
+      "c": "W",
+      "s": 54
+     },
+     {
+      "n": "Revitalize",
+      "c": "W",
+      "s": 53
+     },
+     {
+      "n": "Children of Korlis",
+      "c": "W",
+      "s": 52
+     },
+     {
+      "n": "Moment of Heroism",
+      "c": "W",
+      "s": 52
+     },
+     {
+      "n": "Spirit Link",
+      "c": "W",
+      "s": 51
+     },
+     {
+      "n": "Sun Droplet",
+      "c": "",
+      "s": 50
+     },
+     {
+      "n": "Celestial Mantle",
+      "c": "W",
+      "s": 50
+     },
+     {
+      "n": "Lightwalker",
+      "c": "W",
+      "s": 49
+     },
+     {
+      "n": "Kor Skyfisher",
+      "c": "W",
+      "s": 48
+     }
+    ]
+   },
+   {
+    "key": "counters",
+    "name": "Pridemate Counters",
+    "rare": false,
+    "cards": [
+     {
+      "n": "Cathars' Crusade",
+      "c": "W",
+      "s": 96,
+      "tier": "legendary"
+     },
+     {
+      "n": "Luminarch Aspirant",
+      "c": "W",
+      "s": 95,
+      "tier": "legendary"
+     },
+     {
+      "n": "Lae'zel, Vlaakith's Champion",
+      "c": "W",
+      "s": 93,
+      "tier": "legendary"
+     },
+     {
+      "n": "The Ozolith",
+      "c": "",
+      "s": 92,
+      "tier": "legendary"
+     },
+     {
+      "n": "Ajani, Adversary of Tyrants",
+      "c": "W",
+      "s": 90,
+      "tier": "legendary"
+     },
+     {
+      "n": "Hangarback Walker",
+      "c": "",
+      "s": 89,
+      "tier": "legendary"
+     },
+     {
+      "n": "Steel Overseer",
+      "c": "",
+      "s": 87,
+      "tier": "legendary"
+     },
+     {
+      "n": "Elspeth, Sun's Champion",
+      "c": "W",
+      "s": 86,
+      "tier": "legendary"
+     },
+     {
+      "n": "Ajani's Pridemate",
+      "c": "W",
+      "s": 85,
+      "tier": "epic"
+     },
+     {
+      "n": "Sanctuary Warden",
+      "c": "W",
+      "s": 84,
+      "tier": "epic"
+     },
+     {
+      "n": "Felidar Retreat",
+      "c": "W",
+      "s": 83,
+      "tier": "epic"
+     },
+     {
+      "n": "High Sentinels of Arashin",
+      "c": "W",
+      "s": 82,
+      "tier": "epic"
+     },
+     {
+      "n": "Abzan Falconer",
+      "c": "W",
+      "s": 81,
+      "tier": "epic"
+     },
+     {
+      "n": "Mikaeus, the Lunarch",
+      "c": "W",
+      "s": 79,
+      "tier": "epic"
+     },
+     {
+      "n": "Basri Ket",
+      "c": "W",
+      "s": 78,
+      "tier": "epic"
+     },
+     {
+      "n": "Elite Scaleguard",
+      "c": "W",
+      "s": 77,
+      "tier": "epic"
+     },
+     {
+      "n": "Ainok Bond-Kin",
+      "c": "W",
+      "s": 76,
+      "tier": "epic"
+     },
+     {
+      "n": "Sigarda's Splendor",
+      "c": "W",
+      "s": 75,
+      "tier": "epic"
+     },
+     {
+      "n": "Arcbound Ravager",
+      "c": "",
+      "s": 74,
+      "tier": "epic"
+     },
+     {
+      "n": "Hallowed Priest",
+      "c": "W",
+      "s": 73,
+      "tier": "rare"
+     },
+     {
+      "n": "Celestial Unicorn",
+      "c": "W",
+      "s": 72,
+      "tier": "rare"
+     },
+     {
+      "n": "Nykthos Paragon",
+      "c": "W",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Unbreakable Formation",
+      "c": "W",
+      "s": 70,
+      "tier": "rare"
+     },
+     {
+      "n": "Grateful Apparition",
+      "c": "W",
+      "s": 70,
+      "tier": "rare"
+     },
+     {
+      "n": "Dragonscale General",
+      "c": "W",
+      "s": 69,
+      "tier": "rare"
+     },
+     {
+      "n": "Basri's Lieutenant",
+      "c": "W",
+      "s": 68,
+      "tier": "rare"
+     },
+     {
+      "n": "Abzan Battle Priest",
+      "c": "W",
+      "s": 67,
+      "tier": "rare"
+     },
+     {
+      "n": "Venerated Loxodon",
+      "c": "W",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Light of Hope",
+      "c": "W",
+      "s": 65,
+      "tier": "rare"
+     },
+     {
+      "n": "Patron of the Valiant",
+      "c": "W",
+      "s": 65,
+      "tier": "rare"
+     },
+     {
+      "n": "Resplendent Marshal",
+      "c": "W",
+      "s": 64,
+      "tier": "rare"
+     },
+     {
+      "n": "Guardian Scalelord",
+      "c": "W",
+      "s": 63,
+      "tier": "rare"
+     },
+     {
+      "n": "Arcbound Crusher",
+      "c": "",
+      "s": 62,
+      "tier": "rare"
+     },
+     {
+      "n": "Battlefield Promotion",
+      "c": "W",
+      "s": 60
+     },
+     {
+      "n": "Feat of Resistance",
+      "c": "W",
+      "s": 59
+     },
+     {
+      "n": "Gird for Battle",
+      "c": "W",
+      "s": 58
+     },
+     {
+      "n": "Inspiring Roar",
+      "c": "W",
+      "s": 58
+     },
+     {
+      "n": "Champion of the Parish",
+      "c": "W",
+      "s": 57
+     },
+     {
+      "n": "Duelist's Heritage",
+      "c": "W",
+      "s": 56
+     },
+     {
+      "n": "Arcbound Worker",
+      "c": "",
+      "s": 56
+     },
+     {
+      "n": "Kindred Boon",
+      "c": "W",
+      "s": 55
+     },
+     {
+      "n": "Sunrise Seeker",
+      "c": "W",
+      "s": 54
+     },
+     {
+      "n": "Benalish Marshal",
+      "c": "W",
+      "s": 53
+     },
+     {
+      "n": "Wingmantle Chaplain",
+      "c": "W",
+      "s": 52
+     },
+     {
+      "n": "Glory Bearers",
+      "c": "W",
+      "s": 52
+     },
+     {
+      "n": "Guardian of the Great Door",
+      "c": "W",
+      "s": 51
+     },
+     {
+      "n": "Throne of Geth",
+      "c": "",
+      "s": 50
+     },
+     {
+      "n": "Contagion Clasp",
+      "c": "",
+      "s": 50
+     },
+     {
+      "n": "Endless One",
+      "c": "",
+      "s": 49
+     },
+     {
+      "n": "Gods Willing",
+      "c": "W",
+      "s": 48
+     }
+    ]
+   },
+   {
+    "key": "combo",
+    "name": "Ballista Combo & Life Wins",
+    "rare": false,
+    "cards": [
+     {
+      "n": "Walking Ballista",
+      "c": "",
+      "s": 96,
+      "tier": "legendary"
+     },
+     {
+      "n": "Aetherflux Reservoir",
+      "c": "",
+      "s": 95,
+      "tier": "legendary"
+     },
+     {
+      "n": "Approach of the Second Sun",
+      "c": "W",
+      "s": 93,
+      "tier": "legendary"
+     },
+     {
+      "n": "Enlightened Tutor",
+      "c": "W",
+      "s": 92,
+      "tier": "legendary"
+     },
+     {
+      "n": "Karn, the Great Creator",
+      "c": "",
+      "s": 90,
+      "tier": "legendary"
+     },
+     {
+      "n": "Urza's Saga",
+      "c": "",
+      "s": 89,
+      "tier": "legendary"
+     },
+     {
+      "n": "Felidar Sovereign",
+      "c": "W",
+      "s": 87,
+      "tier": "legendary"
+     },
+     {
+      "n": "Serra's Emissary",
+      "c": "W",
+      "s": 86,
+      "tier": "legendary"
+     },
+     {
+      "n": "Triskelion",
+      "c": "",
+      "s": 85,
+      "tier": "epic"
+     },
+     {
+      "n": "Test of Endurance",
+      "c": "W",
+      "s": 84,
+      "tier": "epic"
+     },
+     {
+      "n": "Angel of Destiny",
+      "c": "W",
+      "s": 83,
+      "tier": "epic"
+     },
+     {
+      "n": "Recruiter of the Guard",
+      "c": "W",
+      "s": 82,
+      "tier": "epic"
+     },
+     {
+      "n": "Ranger of Eos",
+      "c": "W",
+      "s": 81,
+      "tier": "epic"
+     },
+     {
+      "n": "Idyllic Tutor",
+      "c": "W",
+      "s": 80,
+      "tier": "epic"
+     },
+     {
+      "n": "Steelshaper's Gift",
+      "c": "W",
+      "s": 79,
+      "tier": "epic"
+     },
+     {
+      "n": "Phyrexian Unlife",
+      "c": "W",
+      "s": 78,
+      "tier": "epic"
+     },
+     {
+      "n": "Sun Titan",
+      "c": "W",
+      "s": 77,
+      "tier": "epic"
+     },
+     {
+      "n": "Platinum Angel",
+      "c": "",
+      "s": 76,
+      "tier": "epic"
+     },
+     {
+      "n": "Serra Avatar",
+      "c": "W",
+      "s": 75,
+      "tier": "epic"
+     },
+     {
+      "n": "Worship",
+      "c": "W",
+      "s": 74,
+      "tier": "epic"
+     },
+     {
+      "n": "Basilisk Collar",
+      "c": "",
+      "s": 73,
+      "tier": "rare"
+     },
+     {
+      "n": "Angel's Grace",
+      "c": "W",
+      "s": 72,
+      "tier": "rare"
+     },
+     {
+      "n": "Near-Death Experience",
+      "c": "W",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Mirror Universe",
+      "c": "",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Chalice of Life",
+      "c": "",
+      "s": 70,
+      "tier": "rare"
+     },
+     {
+      "n": "Heliod's Intervention",
+      "c": "W",
+      "s": 69,
+      "tier": "rare"
+     },
+     {
+      "n": "Celestial Convergence",
+      "c": "W",
+      "s": 68,
+      "tier": "rare"
+     },
+     {
+      "n": "Barren Glory",
+      "c": "W",
+      "s": 67,
+      "tier": "rare"
+     },
+     {
+      "n": "Peacekeeper",
+      "c": "W",
+      "s": 67,
+      "tier": "rare"
+     },
+     {
+      "n": "Spear of Heliod",
+      "c": "W",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Stonehewer Giant",
+      "c": "W",
+      "s": 65,
+      "tier": "rare"
+     },
+     {
+      "n": "Loxodon Warhammer",
+      "c": "",
+      "s": 64,
+      "tier": "rare"
+     },
+     {
+      "n": "Ivory Tower",
+      "c": "",
+      "s": 64,
+      "tier": "rare"
+     },
+     {
+      "n": "Light-Paws, Emperor's Voice",
+      "c": "W",
+      "s": 63,
+      "tier": "rare"
+     },
+     {
+      "n": "Enduring Renewal",
+      "c": "W",
+      "s": 62,
+      "tier": "rare"
+     },
+     {
+      "n": "Pentavus",
+      "c": "",
+      "s": 60
+     },
+     {
+      "n": "Triskelavus",
+      "c": "",
+      "s": 59
+     },
+     {
+      "n": "Apostle's Blessing",
+      "c": "W",
+      "s": 58
+     },
+     {
+      "n": "Benevolent Bodyguard",
+      "c": "W",
+      "s": 57
+     },
+     {
+      "n": "Dauntless Bodyguard",
+      "c": "W",
+      "s": 57
+     },
+     {
+      "n": "Sunspear Shikari",
+      "c": "W",
+      "s": 56
+     },
+     {
+      "n": "Felidar Umbra",
+      "c": "W",
+      "s": 55
+     },
+     {
+      "n": "Lightmine Field",
+      "c": "W",
+      "s": 54
+     },
+     {
+      "n": "Norn's Decree",
+      "c": "W",
+      "s": 53
+     },
+     {
+      "n": "Archon of Emeria",
+      "c": "W",
+      "s": 52
+     },
+     {
+      "n": "Mana Tithe",
+      "c": "W",
+      "s": 51
+     },
+     {
+      "n": "Sevinne's Reclamation",
+      "c": "W",
+      "s": 51
+     },
+     {
+      "n": "Guardian Idol",
+      "c": "",
+      "s": 50
+     },
+     {
+      "n": "Holy Day",
+      "c": "W",
+      "s": 49
+     },
+     {
+      "n": "Martyr's Bond",
+      "c": "W",
+      "s": 48
+     }
+    ]
+   }
+  ],
+  "scores": {
+   "Arcane Signet": 34,
+   "Mind Stone": 34,
+   "Wayfarer's Bauble": 34,
+   "Soul Warden": 88,
+   "Soul's Attendant": 84,
+   "Healer's Hawk": 65,
+   "Ajani's Pridemate": 90,
+   "Lunarch Veteran": 64,
+   "Hallowed Priest": 73,
+   "Daxos, Blessed by the Sun": 70,
+   "Lone Missionary": 60,
+   "Inspiring Cleric": 59,
+   "Celestial Unicorn": 72,
+   "Bishop of Wings": 71,
+   "Angel of Vitality": 71,
+   "Rhox Faithmender": 75,
+   "Venerable Monk": 58,
+   "Mentor of the Meek": 34,
+   "Inspiring Overseer": 34,
+   "Ajani's Welcome": 73,
+   "Dawn of Hope": 79,
+   "Well of Lost Dreams": 81,
+   "Cradle of Vitality": 68,
+   "Boon Reflection": 74,
+   "Heliod's Pilgrim": 66,
+   "Sunbond": 67,
+   "Swords to Plowshares": 34,
+   "Faith's Fetters": 34,
+   "Oblivion Ring": 34,
+   "Banishing Light": 34,
+   "Day of Judgment": 34,
+   "Valorous Stance": 34,
+   "Nykthos Paragon": 71,
+   "Voice of the Blessed": 72,
+   "Archon of Sun's Grace": 69,
+   "Seraph of Dawn": 58,
+   "Twinblade Paladin": 56,
+   "Unbreakable Formation": 70,
+   "Basri's Lieutenant": 68,
+   "Lightwalker": 49,
+   "Moment of Heroism": 52,
+   "Gird for Battle": 58,
+   "Felidar Sovereign": 87,
+   "Speaker of the Heavens": 82,
+   "Resplendent Mentor": 34,
+   "Alhammarret's Archive": 77,
+   "Shining Aerosaur": 55,
+   "Wall of Reverence": 56,
+   "Angelic Accord": 57,
+   "Children of Korlis": 52,
+   "Abzan Battle Priest": 67,
+   "Venerated Loxodon": 66,
+   "Pacifism": 34,
+   "Disenchant": 34,
+   "Revitalize": 53,
+   "Thought Vessel": 34,
+   "Celestial Mantle": 50,
+   "Archangel of Thune": 98,
+   "Serra Ascendant": 94,
+   "Ocelot Pride": 93,
+   "Righteous Valkyrie": 91,
+   "Resplendent Angel": 89,
+   "Ajani, Strength of the Pride": 88,
+   "Lyra Dawnbringer": 86,
+   "Auriok Champion": 83,
+   "Cleric Class": 78,
+   "Valkyrie Harbinger": 76,
+   "Linden, the Steadfast Queen": 67,
+   "Brightling": 64,
+   "Bishop of Rebirth": 63,
+   "Starnheim Courser": 62,
+   "Leonin Vanguard": 54,
+   "Spirit Link": 51,
+   "Sun Droplet": 50,
+   "Kor Skyfisher": 48,
+   "Cathars' Crusade": 96,
+   "Luminarch Aspirant": 95,
+   "Lae'zel, Vlaakith's Champion": 93,
+   "The Ozolith": 92,
+   "Ajani, Adversary of Tyrants": 90,
+   "Hangarback Walker": 89,
+   "Steel Overseer": 87,
+   "Elspeth, Sun's Champion": 86,
+   "Sanctuary Warden": 84,
+   "Felidar Retreat": 83,
+   "High Sentinels of Arashin": 82,
+   "Abzan Falconer": 81,
+   "Mikaeus, the Lunarch": 79,
+   "Basri Ket": 78,
+   "Elite Scaleguard": 77,
+   "Ainok Bond-Kin": 76,
+   "Sigarda's Splendor": 75,
+   "Arcbound Ravager": 74,
+   "Grateful Apparition": 70,
+   "Dragonscale General": 69,
+   "Light of Hope": 65,
+   "Patron of the Valiant": 65,
+   "Resplendent Marshal": 64,
+   "Guardian Scalelord": 63,
+   "Arcbound Crusher": 62,
+   "Battlefield Promotion": 60,
+   "Feat of Resistance": 59,
+   "Inspiring Roar": 58,
+   "Champion of the Parish": 57,
+   "Duelist's Heritage": 56,
+   "Arcbound Worker": 56,
+   "Kindred Boon": 55,
+   "Sunrise Seeker": 54,
+   "Benalish Marshal": 53,
+   "Wingmantle Chaplain": 52,
+   "Glory Bearers": 52,
+   "Guardian of the Great Door": 51,
+   "Throne of Geth": 50,
+   "Contagion Clasp": 50,
+   "Endless One": 49,
+   "Gods Willing": 48,
+   "Walking Ballista": 100,
+   "Aetherflux Reservoir": 96,
+   "Approach of the Second Sun": 93,
+   "Enlightened Tutor": 92,
+   "Karn, the Great Creator": 90,
+   "Urza's Saga": 89,
+   "Serra's Emissary": 86,
+   "Triskelion": 85,
+   "Test of Endurance": 84,
+   "Angel of Destiny": 83,
+   "Recruiter of the Guard": 82,
+   "Ranger of Eos": 81,
+   "Idyllic Tutor": 80,
+   "Steelshaper's Gift": 79,
+   "Phyrexian Unlife": 78,
+   "Sun Titan": 77,
+   "Platinum Angel": 76,
+   "Serra Avatar": 75,
+   "Worship": 74,
+   "Basilisk Collar": 73,
+   "Angel's Grace": 72,
+   "Near-Death Experience": 71,
+   "Mirror Universe": 71,
+   "Chalice of Life": 70,
+   "Heliod's Intervention": 69,
+   "Celestial Convergence": 68,
+   "Barren Glory": 67,
+   "Peacekeeper": 67,
+   "Spear of Heliod": 66,
+   "Stonehewer Giant": 65,
+   "Loxodon Warhammer": 64,
+   "Ivory Tower": 64,
+   "Light-Paws, Emperor's Voice": 63,
+   "Enduring Renewal": 62,
+   "Pentavus": 60,
+   "Triskelavus": 59,
+   "Apostle's Blessing": 58,
+   "Benevolent Bodyguard": 57,
+   "Dauntless Bodyguard": 57,
+   "Sunspear Shikari": 56,
+   "Felidar Umbra": 55,
+   "Lightmine Field": 54,
+   "Norn's Decree": 53,
+   "Archon of Emeria": 52,
+   "Mana Tithe": 51,
+   "Sevinne's Reclamation": 51,
+   "Guardian Idol": 50,
+   "Holy Day": 49,
+   "Martyr's Bond": 48,
+   "Castle Ardenvale": 95,
+   "Emeria, the Sky Ruin": 86,
+   "Kor Haven": 86,
+   "Secluded Steppe": 86,
+   "Karakas": 75,
+   "Windbrisk Heights": 75,
+   "Hall of Heliod's Generosity": 75,
+   "Mishra's Factory": 65
+  },
+  "minimumPackages": 5
+ },
+ {
+  "name": "Talrand, Sky Summoner",
+  "slug": "talrand-sky-summoner",
+  "colors": "U",
+  "board": "MID_Mobile",
+  "blurb": "Mono-blue spellslinger: every instant and sorcery Talrand sees becomes a 2/2 flying Drake, so cheap cantrips, counterspells and copied spells build an airborne army while you keep control of the stack.",
+  "bonus": false,
+  "lands": [
+   "Mystic Sanctuary",
+   "Lonely Sandbar",
+   "Remote Isle",
+   "Halimar Depths",
+   "Castle Vantress",
+   "Desert of the Mindful",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island",
+   "Island"
+  ],
+  "starter": [
+   "Arcane Signet",
+   "Mind Stone",
+   "Sapphire Medallion",
+   "Fellwar Stone",
+   "Thought Vessel",
+   "Opt",
+   "Consider",
+   "Think Twice",
+   "Impulse",
+   "Chart a Course",
+   "Anticipate",
+   "Divination",
+   "Fact or Fiction",
+   "Accumulated Knowledge",
+   "Deep Analysis",
+   "Strategic Planning",
+   "Counterspell",
+   "Arcane Denial",
+   "Negate",
+   "Essence Scatter",
+   "Mana Leak",
+   "Syncopate",
+   "Dissolve",
+   "Quench",
+   "Pongify",
+   "Rapid Hybridization",
+   "Into the Roil",
+   "Repulse",
+   "Aetherize",
+   "Unsummon",
+   "Murmuring Mystic",
+   "Archmage Emeritus",
+   "Talrand's Invocation",
+   "Metallurgic Summonings",
+   "Spectral Sailor",
+   "Brineborn Cutthroat",
+   "Sea Gate Stormcaller",
+   "Docent of Perfection",
+   "Twincast",
+   "Mnemonic Wall",
+   "Blue Sun's Zenith",
+   "Primal Amulet"
+  ],
+  "alts": [
+   "Serum Visions",
+   "Sleight of Hand",
+   "Peek",
+   "Visions of Beyond",
+   "Remand",
+   "Memory Lapse",
+   "Cancel",
+   "Reality Shift",
+   "Evacuation",
+   "Archaeomancer",
+   "Elite Arcanist",
+   "Cloud of Faeries",
+   "Mind Spring",
+   "Commit // Memory",
+   "Arcane Melee"
+  ],
+  "protectedStarter": [
+   "Talrand's Invocation",
+   "Murmuring Mystic",
+   "Archmage Emeritus",
+   "Counterspell",
+   "Sea Gate Stormcaller"
+  ],
+  "specific": [
+   {
+    "n": "Gush",
+    "c": "U",
+    "s": 100
+   },
+   {
+    "n": "Rhystic Study",
+    "c": "U",
+    "s": 98
+   },
+   {
+    "n": "Mystic Remora",
+    "c": "U",
+    "s": 96
+   },
+   {
+    "n": "Brainstorm",
+    "c": "U",
+    "s": 94
+   },
+   {
+    "n": "Frantic Search",
+    "c": "U",
+    "s": 92
+   },
+   {
+    "n": "Murmuring Mystic",
+    "c": "U",
+    "s": 90
+   },
+   {
+    "n": "Archmage Emeritus",
+    "c": "U",
+    "s": 88
+   },
+   {
+    "n": "Snapcaster Mage",
+    "c": "U",
+    "s": 86
+   },
+   {
+    "n": "Swarm Intelligence",
+    "c": "U",
+    "s": 84
+   },
+   {
+    "n": "Sea Gate Stormcaller",
+    "c": "U",
+    "s": 82
+   },
+   {
+    "n": "Mind's Desire",
+    "c": "U",
+    "s": 80
+   },
+   {
+    "n": "Isochron Scepter",
+    "c": "",
+    "s": 78
+   },
+   {
+    "n": "Dramatic Reversal",
+    "c": "U",
+    "s": 76
+   },
+   {
+    "n": "Fierce Guardianship",
+    "c": "U",
+    "s": 74
+   },
+   {
+    "n": "Mana Drain",
+    "c": "U",
+    "s": 72
+   },
+   {
+    "n": "Torrential Gearhulk",
+    "c": "U",
+    "s": 70
+   }
+  ],
+  "themes": [
+   {
+    "key": "drake-swarm",
+    "name": "Drake Swarm Cantrips",
+    "rare": false,
+    "cards": [
+     {
+      "n": "Rhystic Study",
+      "c": "U",
+      "s": 96,
+      "tier": "legendary"
+     },
+     {
+      "n": "Mystic Remora",
+      "c": "U",
+      "s": 95,
+      "tier": "legendary"
+     },
+     {
+      "n": "Brainstorm",
+      "c": "U",
+      "s": 94,
+      "tier": "legendary"
+     },
+     {
+      "n": "Ponder",
+      "c": "U",
+      "s": 93,
+      "tier": "legendary"
+     },
+     {
+      "n": "Gush",
+      "c": "U",
+      "s": 92,
+      "tier": "legendary"
+     },
+     {
+      "n": "Timetwister",
+      "c": "U",
+      "s": 91,
+      "tier": "legendary"
+     },
+     {
+      "n": "Jace, the Mind Sculptor",
+      "c": "U",
+      "s": 90,
+      "tier": "legendary"
+     },
+     {
+      "n": "Sensei's Divining Top",
+      "c": "",
+      "s": 89,
+      "tier": "legendary"
+     },
+     {
+      "n": "Preordain",
+      "c": "U",
+      "s": 88,
+      "tier": "epic"
+     },
+     {
+      "n": "Frantic Search",
+      "c": "U",
+      "s": 87,
+      "tier": "epic"
+     },
+     {
+      "n": "Murmuring Mystic",
+      "c": "U",
+      "s": 86,
+      "tier": "epic"
+     },
+     {
+      "n": "Archmage Emeritus",
+      "c": "U",
+      "s": 85,
+      "tier": "epic"
+     },
+     {
+      "n": "Dig Through Time",
+      "c": "U",
+      "s": 84,
+      "tier": "epic"
+     },
+     {
+      "n": "Treasure Cruise",
+      "c": "U",
+      "s": 83,
+      "tier": "epic"
+     },
+     {
+      "n": "Echo of Eons",
+      "c": "U",
+      "s": 82,
+      "tier": "epic"
+     },
+     {
+      "n": "Windfall",
+      "c": "U",
+      "s": 81,
+      "tier": "epic"
+     },
+     {
+      "n": "Peregrine Drake",
+      "c": "U",
+      "s": 80,
+      "tier": "epic"
+     },
+     {
+      "n": "Mind's Desire",
+      "c": "U",
+      "s": 80,
+      "tier": "epic"
+     },
+     {
+      "n": "Opt",
+      "c": "U",
+      "s": 79,
+      "tier": "rare"
+     },
+     {
+      "n": "Consider",
+      "c": "U",
+      "s": 78,
+      "tier": "rare"
+     },
+     {
+      "n": "Gitaxian Probe",
+      "c": "U",
+      "s": 77,
+      "tier": "rare"
+     },
+     {
+      "n": "Serum Visions",
+      "c": "U",
+      "s": 76,
+      "tier": "rare"
+     },
+     {
+      "n": "Sleight of Hand",
+      "c": "U",
+      "s": 75,
+      "tier": "rare"
+     },
+     {
+      "n": "Lórien Revealed",
+      "c": "U",
+      "s": 74,
+      "tier": "rare"
+     },
+     {
+      "n": "Haughty Djinn",
+      "c": "U",
+      "s": 73,
+      "tier": "rare"
+     },
+     {
+      "n": "Metallurgic Summonings",
+      "c": "U",
+      "s": 72,
+      "tier": "rare"
+     },
+     {
+      "n": "Snap",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Cloud of Faeries",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Psychosis Crawler",
+      "c": "",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Docent of Perfection",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Spectral Sailor",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Ledger Shredder",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Think Twice",
+      "c": "U",
+      "s": 68
+     },
+     {
+      "n": "Impulse",
+      "c": "U",
+      "s": 67
+     },
+     {
+      "n": "Chart a Course",
+      "c": "U",
+      "s": 66
+     },
+     {
+      "n": "Accumulated Knowledge",
+      "c": "U",
+      "s": 65
+     },
+     {
+      "n": "Deep Analysis",
+      "c": "U",
+      "s": 64
+     },
+     {
+      "n": "Talrand's Invocation",
+      "c": "U",
+      "s": 63
+     },
+     {
+      "n": "Strategic Planning",
+      "c": "U",
+      "s": 62
+     },
+     {
+      "n": "Anticipate",
+      "c": "U",
+      "s": 61
+     },
+     {
+      "n": "Visions of Beyond",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Peek",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Thirst for Knowledge",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Ancestral Vision",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Sapphire Medallion",
+      "c": "",
+      "s": 60
+     },
+     {
+      "n": "Primal Amulet",
+      "c": "",
+      "s": 60
+     },
+     {
+      "n": "Arcane Melee",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Shark Typhoon",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Delver of Secrets",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Careful Study",
+      "c": "U",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "key": "counter-control",
+    "name": "Counterspell Control",
+    "rare": false,
+    "cards": [
+     {
+      "n": "Force of Will",
+      "c": "U",
+      "s": 96,
+      "tier": "legendary"
+     },
+     {
+      "n": "Mana Drain",
+      "c": "U",
+      "s": 95,
+      "tier": "legendary"
+     },
+     {
+      "n": "Fierce Guardianship",
+      "c": "U",
+      "s": 94,
+      "tier": "legendary"
+     },
+     {
+      "n": "Force of Negation",
+      "c": "U",
+      "s": 93,
+      "tier": "legendary"
+     },
+     {
+      "n": "Cyclonic Rift",
+      "c": "U",
+      "s": 92,
+      "tier": "legendary"
+     },
+     {
+      "n": "Flusterstorm",
+      "c": "U",
+      "s": 91,
+      "tier": "legendary"
+     },
+     {
+      "n": "Mystical Tutor",
+      "c": "U",
+      "s": 90,
+      "tier": "legendary"
+     },
+     {
+      "n": "Narset, Parter of Veils",
+      "c": "U",
+      "s": 89,
+      "tier": "legendary"
+     },
+     {
+      "n": "Counterspell",
+      "c": "U",
+      "s": 88,
+      "tier": "epic"
+     },
+     {
+      "n": "Swan Song",
+      "c": "U",
+      "s": 87,
+      "tier": "epic"
+     },
+     {
+      "n": "Pact of Negation",
+      "c": "U",
+      "s": 86,
+      "tier": "epic"
+     },
+     {
+      "n": "An Offer You Can't Refuse",
+      "c": "U",
+      "s": 85,
+      "tier": "epic"
+     },
+     {
+      "n": "Hullbreaker Horror",
+      "c": "U",
+      "s": 84,
+      "tier": "epic"
+     },
+     {
+      "n": "Vendilion Clique",
+      "c": "U",
+      "s": 83,
+      "tier": "epic"
+     },
+     {
+      "n": "Spellstutter Sprite",
+      "c": "U",
+      "s": 82,
+      "tier": "epic"
+     },
+     {
+      "n": "Fact or Fiction",
+      "c": "U",
+      "s": 81,
+      "tier": "epic"
+     },
+     {
+      "n": "Mystic Confluence",
+      "c": "U",
+      "s": 80,
+      "tier": "epic"
+     },
+     {
+      "n": "Cryptic Command",
+      "c": "U",
+      "s": 80,
+      "tier": "epic"
+     },
+     {
+      "n": "Spell Pierce",
+      "c": "U",
+      "s": 79,
+      "tier": "rare"
+     },
+     {
+      "n": "Daze",
+      "c": "U",
+      "s": 78,
+      "tier": "rare"
+     },
+     {
+      "n": "Arcane Denial",
+      "c": "U",
+      "s": 77,
+      "tier": "rare"
+     },
+     {
+      "n": "Mana Leak",
+      "c": "U",
+      "s": 76,
+      "tier": "rare"
+     },
+     {
+      "n": "Remand",
+      "c": "U",
+      "s": 75,
+      "tier": "rare"
+     },
+     {
+      "n": "Memory Lapse",
+      "c": "U",
+      "s": 74,
+      "tier": "rare"
+     },
+     {
+      "n": "Delay",
+      "c": "U",
+      "s": 73,
+      "tier": "rare"
+     },
+     {
+      "n": "Miscalculation",
+      "c": "U",
+      "s": 72,
+      "tier": "rare"
+     },
+     {
+      "n": "Stern Scolding",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Thassa's Intervention",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Brineborn Cutthroat",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Faerie Mastermind",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Pongify",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Rapid Hybridization",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Negate",
+      "c": "U",
+      "s": 68
+     },
+     {
+      "n": "Essence Scatter",
+      "c": "U",
+      "s": 67
+     },
+     {
+      "n": "Syncopate",
+      "c": "U",
+      "s": 66
+     },
+     {
+      "n": "Dissolve",
+      "c": "U",
+      "s": 65
+     },
+     {
+      "n": "Quench",
+      "c": "U",
+      "s": 64
+     },
+     {
+      "n": "Exclude",
+      "c": "U",
+      "s": 63
+     },
+     {
+      "n": "Disdainful Stroke",
+      "c": "U",
+      "s": 62
+     },
+     {
+      "n": "Didn't Say Please",
+      "c": "U",
+      "s": 61
+     },
+     {
+      "n": "Into the Roil",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Reality Shift",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Unsummon",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Aetherize",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Evacuation",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Repeal",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Lose Focus",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Saw It Coming",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Dissipate",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Spell Snare",
+      "c": "U",
+      "s": 60
+     }
+    ]
+   },
+   {
+    "key": "copy-bigspells",
+    "name": "Copies and Big Spells",
+    "rare": false,
+    "cards": [
+     {
+      "n": "Snapcaster Mage",
+      "c": "U",
+      "s": 96,
+      "tier": "legendary"
+     },
+     {
+      "n": "Torrential Gearhulk",
+      "c": "U",
+      "s": 95,
+      "tier": "legendary"
+     },
+     {
+      "n": "Temporal Mastery",
+      "c": "U",
+      "s": 94,
+      "tier": "legendary"
+     },
+     {
+      "n": "Expropriate",
+      "c": "U",
+      "s": 93,
+      "tier": "legendary"
+     },
+     {
+      "n": "Isochron Scepter",
+      "c": "",
+      "s": 92,
+      "tier": "legendary"
+     },
+     {
+      "n": "Dramatic Reversal",
+      "c": "U",
+      "s": 91,
+      "tier": "legendary"
+     },
+     {
+      "n": "Time Spiral",
+      "c": "U",
+      "s": 90,
+      "tier": "legendary"
+     },
+     {
+      "n": "Time Warp",
+      "c": "U",
+      "s": 89,
+      "tier": "legendary"
+     },
+     {
+      "n": "Sea Gate Stormcaller",
+      "c": "U",
+      "s": 88,
+      "tier": "epic"
+     },
+     {
+      "n": "Swarm Intelligence",
+      "c": "U",
+      "s": 87,
+      "tier": "epic"
+     },
+     {
+      "n": "Echoes of Eternity",
+      "c": "",
+      "s": 86,
+      "tier": "epic"
+     },
+     {
+      "n": "Mission Briefing",
+      "c": "U",
+      "s": 85,
+      "tier": "epic"
+     },
+     {
+      "n": "Temporal Manipulation",
+      "c": "U",
+      "s": 84,
+      "tier": "epic"
+     },
+     {
+      "n": "Capture of Jingzhou",
+      "c": "U",
+      "s": 83,
+      "tier": "epic"
+     },
+     {
+      "n": "Time Stretch",
+      "c": "U",
+      "s": 82,
+      "tier": "epic"
+     },
+     {
+      "n": "Stroke of Genius",
+      "c": "U",
+      "s": 81,
+      "tier": "epic"
+     },
+     {
+      "n": "Blue Sun's Zenith",
+      "c": "U",
+      "s": 80,
+      "tier": "epic"
+     },
+     {
+      "n": "Rite of Replication",
+      "c": "U",
+      "s": 80,
+      "tier": "epic"
+     },
+     {
+      "n": "Twincast",
+      "c": "U",
+      "s": 79,
+      "tier": "rare"
+     },
+     {
+      "n": "Reflections of Littjara",
+      "c": "U",
+      "s": 78,
+      "tier": "rare"
+     },
+     {
+      "n": "Sigil Tracer",
+      "c": "U",
+      "s": 77,
+      "tier": "rare"
+     },
+     {
+      "n": "Lithoform Engine",
+      "c": "",
+      "s": 76,
+      "tier": "rare"
+     },
+     {
+      "n": "Strionic Resonator",
+      "c": "",
+      "s": 75,
+      "tier": "rare"
+     },
+     {
+      "n": "Psychic Rebuttal",
+      "c": "U",
+      "s": 74,
+      "tier": "rare"
+     },
+     {
+      "n": "Ghostly Flicker",
+      "c": "U",
+      "s": 73,
+      "tier": "rare"
+     },
+     {
+      "n": "Walk the Aeons",
+      "c": "U",
+      "s": 72,
+      "tier": "rare"
+     },
+     {
+      "n": "Part the Waterveil",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Elite Arcanist",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Desertion",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Spelljack",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Mass Manipulation",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Mystic Sanctuary",
+      "c": "U",
+      "s": 71,
+      "tier": "rare"
+     },
+     {
+      "n": "Mnemonic Wall",
+      "c": "U",
+      "s": 68
+     },
+     {
+      "n": "Archaeomancer",
+      "c": "U",
+      "s": 67
+     },
+     {
+      "n": "Pull from Tomorrow",
+      "c": "U",
+      "s": 66
+     },
+     {
+      "n": "Mind Spring",
+      "c": "U",
+      "s": 65
+     },
+     {
+      "n": "Commit // Memory",
+      "c": "U",
+      "s": 64
+     },
+     {
+      "n": "Teferi's Ageless Insight",
+      "c": "U",
+      "s": 63
+     },
+     {
+      "n": "Alhammarret's Archive",
+      "c": "",
+      "s": 62
+     },
+     {
+      "n": "Recurring Insight",
+      "c": "U",
+      "s": 61
+     },
+     {
+      "n": "Prosperity",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Tidings",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Opportunity",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Jace's Sanctum",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Mirrorhall Mimic",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Kefnet the Mindful",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Sphinx of Uthuun",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Nexus of Fate",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Time Ebb",
+      "c": "U",
+      "s": 60
+     },
+     {
+      "n": "Distant Melody",
+      "c": "U",
+      "s": 60
+     }
+    ]
+   }
+  ],
+  "scores": {
+   "Rhystic Study": 98,
+   "Mystic Remora": 96,
+   "Brainstorm": 97,
+   "Ponder": 95,
+   "Gush": 100,
+   "Timetwister": 91,
+   "Jace, the Mind Sculptor": 92,
+   "Sensei's Divining Top": 89,
+   "Preordain": 93,
+   "Frantic Search": 92,
+   "Murmuring Mystic": 90,
+   "Archmage Emeritus": 88,
+   "Dig Through Time": 84,
+   "Treasure Cruise": 83,
+   "Echo of Eons": 82,
+   "Windfall": 81,
+   "Peregrine Drake": 80,
+   "Mind's Desire": 80,
+   "Opt": 79,
+   "Consider": 89,
+   "Gitaxian Probe": 77,
+   "Serum Visions": 76,
+   "Sleight of Hand": 75,
+   "Lórien Revealed": 75,
+   "Haughty Djinn": 73,
+   "Metallurgic Summonings": 78,
+   "Snap": 71,
+   "Cloud of Faeries": 71,
+   "Psychosis Crawler": 71,
+   "Docent of Perfection": 71,
+   "Spectral Sailor": 71,
+   "Ledger Shredder": 86,
+   "Think Twice": 68,
+   "Impulse": 67,
+   "Chart a Course": 66,
+   "Accumulated Knowledge": 65,
+   "Deep Analysis": 64,
+   "Talrand's Invocation": 63,
+   "Strategic Planning": 62,
+   "Anticipate": 61,
+   "Visions of Beyond": 60,
+   "Peek": 60,
+   "Thirst for Knowledge": 74,
+   "Ancestral Vision": 60,
+   "Sapphire Medallion": 86,
+   "Primal Amulet": 60,
+   "Arcane Melee": 60,
+   "Shark Typhoon": 85,
+   "Delver of Secrets": 60,
+   "Careful Study": 60,
+   "Force of Will": 97,
+   "Mana Drain": 97,
+   "Fierce Guardianship": 94,
+   "Force of Negation": 93,
+   "Cyclonic Rift": 95,
+   "Flusterstorm": 91,
+   "Mystical Tutor": 90,
+   "Narset, Parter of Veils": 89,
+   "Counterspell": 88,
+   "Swan Song": 87,
+   "Pact of Negation": 95,
+   "An Offer You Can't Refuse": 85,
+   "Hullbreaker Horror": 84,
+   "Vendilion Clique": 83,
+   "Spellstutter Sprite": 82,
+   "Fact or Fiction": 86,
+   "Mystic Confluence": 81,
+   "Cryptic Command": 80,
+   "Spell Pierce": 79,
+   "Daze": 83,
+   "Arcane Denial": 98,
+   "Mana Leak": 76,
+   "Remand": 75,
+   "Memory Lapse": 74,
+   "Delay": 73,
+   "Miscalculation": 72,
+   "Stern Scolding": 72,
+   "Thassa's Intervention": 71,
+   "Brineborn Cutthroat": 71,
+   "Faerie Mastermind": 71,
+   "Pongify": 75,
+   "Rapid Hybridization": 71,
+   "Negate": 68,
+   "Essence Scatter": 67,
+   "Syncopate": 66,
+   "Dissolve": 65,
+   "Quench": 64,
+   "Exclude": 63,
+   "Disdainful Stroke": 62,
+   "Didn't Say Please": 61,
+   "Into the Roil": 64,
+   "Reality Shift": 62,
+   "Unsummon": 60,
+   "Aetherize": 61,
+   "Evacuation": 60,
+   "Repeal": 63,
+   "Lose Focus": 60,
+   "Saw It Coming": 60,
+   "Dissipate": 60,
+   "Spell Snare": 60,
+   "Snapcaster Mage": 96,
+   "Torrential Gearhulk": 95,
+   "Temporal Mastery": 94,
+   "Expropriate": 93,
+   "Isochron Scepter": 92,
+   "Dramatic Reversal": 91,
+   "Time Spiral": 90,
+   "Time Warp": 89,
+   "Sea Gate Stormcaller": 88,
+   "Swarm Intelligence": 87,
+   "Echoes of Eternity": 86,
+   "Mission Briefing": 85,
+   "Temporal Manipulation": 84,
+   "Capture of Jingzhou": 83,
+   "Time Stretch": 82,
+   "Stroke of Genius": 81,
+   "Blue Sun's Zenith": 80,
+   "Rite of Replication": 80,
+   "Twincast": 79,
+   "Reflections of Littjara": 78,
+   "Sigil Tracer": 77,
+   "Lithoform Engine": 76,
+   "Strionic Resonator": 75,
+   "Psychic Rebuttal": 74,
+   "Ghostly Flicker": 73,
+   "Walk the Aeons": 72,
+   "Part the Waterveil": 71,
+   "Elite Arcanist": 71,
+   "Desertion": 71,
+   "Spelljack": 71,
+   "Mass Manipulation": 71,
+   "Mystic Sanctuary": 71,
+   "Mnemonic Wall": 68,
+   "Archaeomancer": 67,
+   "Pull from Tomorrow": 66,
+   "Mind Spring": 65,
+   "Commit // Memory": 64,
+   "Teferi's Ageless Insight": 63,
+   "Alhammarret's Archive": 62,
+   "Recurring Insight": 61,
+   "Prosperity": 60,
+   "Tidings": 60,
+   "Opportunity": 60,
+   "Jace's Sanctum": 61,
+   "Mirrorhall Mimic": 60,
+   "Kefnet the Mindful": 60,
+   "Sphinx of Uthuun": 60,
+   "Nexus of Fate": 60,
+   "Time Ebb": 60,
+   "Distant Melody": 60,
+   "Mana Crypt": 99,
+   "Mana Vault": 97,
+   "Urborg, Tomb of Yawgmoth": 97,
+   "Sol Ring": 95,
+   "Grim Monolith": 95,
+   "Mox Diamond": 95,
+   "Chrome Mox": 95,
+   "Ancient Tomb": 95,
+   "Jeweled Lotus": 88,
+   "Mox Opal": 88,
+   "City of Traitors": 95,
+   "Basalt Monolith": 86,
+   "The Mightstone and Weakstone": 86,
+   "Wandering Archaic": 86,
+   "Pearl Medallion": 86,
+   "Ruby Medallion": 86,
+   "Skyclave Relic": 86,
+   "Jet Medallion": 86,
+   "Extraplanar Lens": 86,
+   "Caged Sun": 86,
+   "Gauntlet of Power": 86,
+   "Lotus Petal": 84,
+   "Midnight Clock": 75,
+   "Worn Powerstone": 75,
+   "Thran Dynamo": 75,
+   "Chromatic Lantern": 75,
+   "Hedron Archive": 75,
+   "Dreamstone Hedron": 75,
+   "Burnished Hart": 75,
+   "The Celestus": 75,
+   "The Irencrag": 75,
+   "Nykthos, Shrine to Nyx": 70,
+   "Sky Diamond": 65,
+   "Arcane Signet": 65,
+   "Fellwar Stone": 65,
+   "Mind Stone": 65,
+   "Everflowing Chalice": 65,
+   "Pentad Prism": 65,
+   "Coldsteel Heart": 65,
+   "Coalition Relic": 65,
+   "Moonsilver Key": 65,
+   "Wayfarer's Bauble": 65,
+   "Solemn Simulacrum": 65,
+   "Gilded Lotus": 65,
+   "Palladium Myr": 65,
+   "Ornithopter of Paradise": 65,
+   "Crystal Vein": 65,
+   "Guardian Idol": 65,
+   "Star Compass": 65,
+   "Pristine Talisman": 65,
+   "Commander's Sphere": 65,
+   "Darksteel Ingot": 65,
+   "Firemind Vessel": 65,
+   "Liquimetal Torque": 56,
+   "Thought Vessel": 48,
+   "Prismatic Lens": 47,
+   "Mox Amber": 45,
+   "High Tide": 84,
+   "Unwinding Clock": 75,
+   "Reliquary Tower": 99,
+   "Bloodstained Mire": 95,
+   "Flooded Strand": 95,
+   "Otawara, Soaring City": 95,
+   "Strip Mine": 95,
+   "War Room": 95,
+   "Scavenger Grounds": 91,
+   "Marsh Flats": 86,
+   "Scalding Tarn": 86,
+   "Windswept Heath": 86,
+   "Arid Mesa": 86,
+   "Wooded Foothills": 86,
+   "Yavimaya, Cradle of Growth": 86,
+   "Cavern of Souls": 86,
+   "Wasteland": 86,
+   "Dust Bowl": 86,
+   "Blast Zone": 79,
+   "Misty Rainforest": 75,
+   "Polluted Delta": 75,
+   "Verdant Catacombs": 75,
+   "City of Brass": 75,
+   "Mana Confluence": 75,
+   "Exotic Orchard": 75,
+   "Prismatic Vista": 75,
+   "Reflecting Pool": 75,
+   "Vesuva": 75,
+   "Ghost Quarter": 75,
+   "Tectonic Edge": 75,
+   "Command Tower": 65,
+   "Fabled Passage": 65,
+   "Academy Ruins": 65,
+   "Horizon of Progress": 65,
+   "Bonders' Enclave": 65,
+   "Mikokoro, Center of the Sea": 65,
+   "Arch of Orazca": 65,
+   "Witch's Clinic": 65,
+   "Command Beacon": 65,
+   "Homeward Path": 65,
+   "Rogue's Passage": 65,
+   "Hall of the Bandit Lord": 65,
+   "Myriad Landscape": 65,
+   "Terrain Generator": 65,
+   "Buried Ruin": 65,
+   "Treasure Vault": 65,
+   "Emergence Zone": 65,
+   "Detection Tower": 65,
+   "Arcane Lighthouse": 65,
+   "Field of Ruin": 65,
+   "Demolition Field": 65,
+   "Esper Panorama": 65,
+   "Lotus Vale": 65,
+   "Branch of Vitu-Ghazi": 65,
+   "Springjack Pasture": 65,
+   "Terramorphic Expanse": 65,
+   "Evolving Wilds": 65,
+   "Ugin, the Spirit Dragon": 97,
+   "Chain of Vapor": 95,
+   "Karn Liberated": 87,
+   "Unlicensed Hearse": 86,
+   "All Is Dust": 86,
+   "Portal to Phyrexia": 86,
+   "Tormod's Crypt": 78,
+   "Nevinyrral's Disk": 75,
+   "Oblivion Stone": 75,
+   "Steel Hellkite": 75,
+   "Commander's Plate": 75,
+   "The Stone Brain": 75,
+   "Lightning Greaves": 68,
+   "Relic of Progenitus": 66,
+   "Stone of Erech": 65,
+   "Phyrexian Revoker": 64,
+   "Swiftfoot Boots": 86,
+   "Duplicant": 75,
+   "Soul-Guide Lantern": 60,
+   "Pithing Needle": 59,
+   "Spine of Ish Sah": 58,
+   "Meteor Golem": 65,
+   "Mystical Dispute": 44,
+   "Engineered Explosives": 86,
+   "Ratchet Bomb": 86,
+   "Sorcerous Spyglass": 30,
+   "Powder Keg": 30,
+   "Brazen Borrower": 84,
+   "Warping Wail": 69,
+   "Scour from Existence": 59,
+   "Spatial Contortion": 58,
+   "Not of This World": 57,
+   "Blink of an Eye": 56,
+   "The One Ring": 95,
+   "Memory Jar": 95,
+   "Palantír of Orthanc": 86,
+   "Karn, Scion of Urza": 86,
+   "Currency Converter": 86,
+   "The Immortal Sun": 86,
+   "Consecrated Sphinx": 86,
+   "Kozilek, Butcher of Truth": 86,
+   "Kozilek, the Great Distortion": 86,
+   "Ugin, the Ineffable": 86,
+   "Smuggler's Copter": 78,
+   "Treasure Map": 75,
+   "Mishra's Bauble": 75,
+   "Urza's Bauble": 75,
+   "Endless Atlas": 75,
+   "Cosmos Elixir": 75,
+   "Eye of Vecna": 75,
+   "Reckoner Bankbuster": 70,
+   "Memory Deluge": 70,
+   "Collector's Vault": 65,
+   "Mulldrifter": 65,
+   "Chromatic Star": 65,
+   "Chromatic Sphere": 65,
+   "Lembas": 65,
+   "Conjurer's Bauble": 65,
+   "Spare Supplies": 65,
+   "Tome of Legends": 60,
+   "Mazemind Tome": 58,
+   "Umezawa's Jitte": 95,
+   "Batterskull": 95,
+   "Phyrexian Metamorph": 90,
+   "Walking Ballista": 88,
+   "Wurmcoil Engine": 86,
+   "Cityscape Leveler": 86,
+   "Shadowspear": 86,
+   "Mirage Mirror": 86,
+   "Crucible of Worlds": 86,
+   "Mindslaver": 86,
+   "The Reality Chip": 84,
+   "Scroll Rack": 82,
+   "Hangarback Walker": 79,
+   "Defense Grid": 78,
+   "Filigree Sages": 75,
+   "Expedition Map": 75,
+   "Trading Post": 75,
+   "Triplicate Titan": 75,
+   "Sandstone Oracle": 75,
+   "Argentum Masticore": 75,
+   "Masticore": 75,
+   "Razormane Masticore": 75,
+   "Myr Battlesphere": 73,
+   "Treachery": 88,
+   "Enduring Curiosity": 86,
+   "As Foretold": 86,
+   "Reconnaissance Mission": 86,
+   "Bident of Thassa": 86,
+   "Court of Vantress": 86,
+   "Witness Protection": 78,
+   "Propaganda": 75,
+   "Future Sight": 75,
+   "Omniscience": 75,
+   "Copy Enchantment": 75,
+   "Steal Enchantment": 75,
+   "Court of Cunning": 75,
+   "Imprisoned in the Moon": 72,
+   "Search for Azcanta": 70,
+   "Dress Down": 70,
+   "Mystic Subdual": 65,
+   "Control Magic": 57,
+   "Opposition": 92,
+   "Kiora Bests the Sea God": 91,
+   "Back to Basics": 90,
+   "Power Artifact": 89,
+   "Mind Over Matter": 88,
+   "Freed from the Real": 87,
+   "Copy Artifact": 86,
+   "Leyline of Anticipation": 84,
+   "Thassa, God of the Sea": 83,
+   "Mind Unbound": 82,
+   "Confiscate": 81,
+   "Time of Ice": 80,
+   "Training Grounds": 79,
+   "Curiosity": 75,
+   "Ophidian Eye": 74,
+   "Arcane Laboratory": 73,
+   "Mind's Dilation": 72,
+   "Paradox Haze": 71,
+   "Retreat to Coralhelm": 70,
+   "Drake Haven": 69,
+   "Thassa, Deep-Dwelling": 68,
+   "The Antiquities War": 64,
+   "Sphinx's Tutelage": 63,
+   "Kindred Discovery": 62,
+   "Spreading Seas": 58,
+   "Claustrophobia": 57,
+   "Persuasion": 56,
+   "Mind Control": 56,
+   "Psychic Possession": 56,
+   "Overburden": 56,
+   "Arcane Adaptation": 56,
+   "Mirrormade": 56,
+   "Infinite Reflection": 56,
+   "Riddleform": 56,
+   "Forced Fruition": 56,
+   "Divination": 34,
+   "Repulse": 34,
+   "Cancel": 34,
+   "Lonely Sandbar": 86,
+   "Remote Isle": 86,
+   "Halimar Depths": 86,
+   "Castle Vantress": 95,
+   "Desert of the Mindful": 34,
+   "Minamo, School at Water's Edge": 86,
+   "Oboro, Palace in the Clouds": 86,
+   "Shelldock Isle": 75
+  },
+  "minimumPackages": 5
+ },
+ {
+  "name": "Krenko, Mob Boss",
+  "slug": "krenko-mob-boss",
+  "colors": "R",
+  "board": "MID_Mobile",
+  "blurb": "Mono-red goblin tokens: Krenko doubles your goblin horde with every tap, lords and haste make the army lethal, and sacrifice outlets and burn turn spare goblins into direct damage.",
+  "bonus": false,
+  "lands": [
+   "Castle Embereth",
+   "Hanweir Battlements",
+   "Den of the Bugbear",
+   "Rogue's Passage",
+   "Myriad Landscape",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain",
+   "Mountain"
+  ],
+  "starter": [
+   "Arcane Signet",
+   "Fire Diamond",
+   "Mind Stone",
+   "Wayfarer's Bauble",
+   "Skirk Prospector",
+   "Mogg War Marshal",
+   "Goblin Instigator",
+   "Beetleback Chief",
+   "Siege-Gang Commander",
+   "Goblin Chieftain",
+   "Goblin King",
+   "Goblin Warchief",
+   "Battle Cry Goblin",
+   "Legion Warboss",
+   "Goblin Sledder",
+   "Mogg Raider",
+   "Krenko, Tin Street Kingpin",
+   "Tilonalli's Summoner",
+   "Rundvelt Hordemaster",
+   "Goblin Trashmaster",
+   "Goblin Ringleader",
+   "Krenko's Buzzcrusher",
+   "Pashalik Mons",
+   "Goblin Cratermaker",
+   "Hordeling Outburst",
+   "Dragon Fodder",
+   "Krenko's Command",
+   "Goblin Rally",
+   "Mogg Infestation",
+   "Impact Tremors",
+   "Shared Animosity",
+   "Goblin Oriflamme",
+   "Coat of Arms",
+   "Swiftfoot Boots",
+   "Fling",
+   "Shock",
+   "Abrade",
+   "Chaos Warp",
+   "Light Up the Stage",
+   "Tormenting Voice",
+   "Reckless Impulse",
+   "Banefire"
+  ],
+  "alts": [
+   "Goblin Warrens",
+   "Mogg Fanatic",
+   "Goblin Arsonist",
+   "Goblin Kaboomist",
+   "Goblin Gaveleer",
+   "Raid Bombardment",
+   "Fiery Temper",
+   "Faithless Looting",
+   "Thrill of Possibility",
+   "Commander's Sphere",
+   "Goblin Wardriver",
+   "Hobgoblin Bandit Lord",
+   "Moggcatcher",
+   "Smash to Smithereens",
+   "Rolling Thunder"
+  ],
+  "protectedStarter": [
+   "Beetleback Chief",
+   "Siege-Gang Commander",
+   "Goblin Chieftain",
+   "Krenko's Command",
+   "Impact Tremors"
+  ],
+  "specific": [
+   {
+    "n": "Thousand-Year Elixir",
+    "c": "",
+    "s": 100
+   },
+   {
+    "n": "Illusionist's Bracers",
+    "c": "",
+    "s": 98
+   },
+   {
+    "n": "Rings of Brighthearth",
+    "c": "",
+    "s": 96
+   },
+   {
+    "n": "Goblin Bombardment",
+    "c": "R",
+    "s": 94
+   },
+   {
+    "n": "Purphoros, God of the Forge",
+    "c": "R",
+    "s": 92
+   },
+   {
+    "n": "Impact Tremors",
+    "c": "R",
+    "s": 90
+   },
+   {
+    "n": "Skullclamp",
+    "c": "",
+    "s": 88
+   },
+   {
+    "n": "Phyrexian Altar",
+    "c": "",
+    "s": 86
+   },
+   {
+    "n": "Goblin Warchief",
+    "c": "R",
+    "s": 84
+   },
+   {
+    "n": "Kiki-Jiki, Mirror Breaker",
+    "c": "R",
+    "s": 82
+   },
+   {
+    "n": "Thornbite Staff",
+    "c": "",
+    "s": 80
+   },
+   {
+    "n": "Fling",
+    "c": "R",
+    "s": 78
+   },
+   {
+    "n": "Goblin Chieftain",
+    "c": "R",
+    "s": 76
+   },
+   {
+    "n": "Pashalik Mons",
+    "c": "R",
+    "s": 74
+   },
+   {
+    "n": "Fiery Emancipation",
+    "c": "R",
+    "s": 72
+   },
+   {
+    "n": "Hellrider",
+    "c": "R",
+    "s": 70
+   }
+  ],
+  "themes": [
+   {
+    "key": "goblin-horde",
+    "name": "Goblin Horde",
+    "rare": false,
+    "cards": [
+     {
+      "n": "Thousand-Year Elixir",
+      "c": "",
+      "s": 92,
+      "tier": "legendary"
+     },
+     {
+      "n": "Illusionist's Bracers",
+      "c": "",
+      "s": 90,
+      "tier": "legendary"
+     },
+     {
+      "n": "Goblin Recruiter",
+      "c": "R",
+      "s": 88,
+      "tier": "legendary"
+     },
+     {
+      "n": "Kiki-Jiki, Mirror Breaker",
+      "c": "R",
+      "s": 88,
+      "tier": "legendary"
+     },
+     {
+      "n": "Goblin Matron",
+      "c": "R",
+      "s": 85,
+      "tier": "legendary"
+     },
+     {
+      "n": "Goblin Warchief",
+      "c": "R",
+      "s": 84,
+      "tier": "legendary"
+     },
+     {
+      "n": "Muxus, Goblin Grandee",
+      "c": "R",
+      "s": 82,
+      "tier": "legendary"
+     },
+     {
+      "n": "Goblin Rabblemaster",
+      "c": "R",
+      "s": 80,
+      "tier": "legendary"
+     },
+     {
+      "n": "Goblin Chieftain",
+      "c": "R",
+      "s": 78,
+      "tier": "epic"
+     },
+     {
+      "n": "Goblin Lackey",
+      "c": "R",
+      "s": 78,
+      "tier": "epic"
+     },
+     {
+      "n": "Thornbite Staff",
+      "c": "",
+      "s": 78,
+      "tier": "epic"
+     },
+     {
+      "n": "Conspicuous Snoop",
+      "c": "R",
+      "s": 76,
+      "tier": "epic"
+     },
+     {
+      "n": "Lightning Greaves",
+      "c": "",
+      "s": 76,
+      "tier": "epic"
+     },
+     {
+      "n": "Goblin Ringleader",
+      "c": "R",
+      "s": 74,
+      "tier": "epic"
+     },
+     {
+      "n": "Legion Loyalist",
+      "c": "R",
+      "s": 74,
+      "tier": "epic"
+     },
+     {
+      "n": "Krenko, Tin Street Kingpin",
+      "c": "R",
+      "s": 74,
+      "tier": "epic"
+     },
+     {
+      "n": "Goblin Piledriver",
+      "c": "R",
+      "s": 72,
+      "tier": "epic"
+     },
+     {
+      "n": "Battle Cry Goblin",
+      "c": "R",
+      "s": 72,
+      "tier": "epic"
+     },
+     {
+      "n": "Legion Warboss",
+      "c": "R",
+      "s": 70,
+      "tier": "rare"
+     },
+     {
+      "n": "Beetleback Chief",
+      "c": "R",
+      "s": 70,
+      "tier": "rare"
+     },
+     {
+      "n": "Siege-Gang Commander",
+      "c": "R",
+      "s": 70,
+      "tier": "rare"
+     },
+     {
+      "n": "Goblin King",
+      "c": "R",
+      "s": 68,
+      "tier": "rare"
+     },
+     {
+      "n": "Goblin Trashmaster",
+      "c": "R",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Rundvelt Hordemaster",
+      "c": "R",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Moggcatcher",
+      "c": "R",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Goblin Instigator",
+      "c": "R",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Umbral Mantle",
+      "c": "",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Swiftfoot Boots",
+      "c": "",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Vanquisher's Banner",
+      "c": "",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Sword of the Paruns",
+      "c": "",
+      "s": 64,
+      "tier": "rare"
+     },
+     {
+      "n": "Coat of Arms",
+      "c": "",
+      "s": 64,
+      "tier": "rare"
+     },
+     {
+      "n": "Herald's Horn",
+      "c": "",
+      "s": 64,
+      "tier": "rare"
+     },
+     {
+      "n": "Mogg War Marshal",
+      "c": "R",
+      "s": 60
+     },
+     {
+      "n": "Hordeling Outburst",
+      "c": "R",
+      "s": 60
+     },
+     {
+      "n": "Skirk Prospector",
+      "c": "R",
+      "s": 60
+     },
+     {
+      "n": "Krenko's Command",
+      "c": "R",
+      "s": 58
+     },
+     {
+      "n": "Dragon Fodder",
+      "c": "R",
+      "s": 58
+     },
+     {
+      "n": "Goblin Bushwhacker",
+      "c": "R",
+      "s": 58
+     },
+     {
+      "n": "Reckless Bushwhacker",
+      "c": "R",
+      "s": 58
+     },
+     {
+      "n": "Hobgoblin Bandit Lord",
+      "c": "R",
+      "s": 58
+     },
+     {
+      "n": "Tilonalli's Summoner",
+      "c": "R",
+      "s": 58
+     },
+     {
+      "n": "Shared Animosity",
+      "c": "R",
+      "s": 58
+     },
+     {
+      "n": "Goblin Rally",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Mogg Infestation",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Krenko's Buzzcrusher",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Kuldotha Rebirth",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Empty the Warrens",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Goblin Warrens",
+      "c": "R",
+      "s": 55
+     },
+     {
+      "n": "Goblin Wardriver",
+      "c": "R",
+      "s": 54
+     },
+     {
+      "n": "Goblin Oriflamme",
+      "c": "R",
+      "s": 54
+     }
+    ]
+   },
+   {
+    "key": "sac-fling",
+    "name": "Sacrifice and Fling",
+    "rare": false,
+    "cards": [
+     {
+      "n": "Goblin Bombardment",
+      "c": "R",
+      "s": 95,
+      "tier": "legendary"
+     },
+     {
+      "n": "Phyrexian Altar",
+      "c": "",
+      "s": 95,
+      "tier": "legendary"
+     },
+     {
+      "n": "Skullclamp",
+      "c": "",
+      "s": 95,
+      "tier": "legendary"
+     },
+     {
+      "n": "Ashnod's Altar",
+      "c": "",
+      "s": 92,
+      "tier": "legendary"
+     },
+     {
+      "n": "Purphoros, God of the Forge",
+      "c": "R",
+      "s": 88,
+      "tier": "legendary"
+     },
+     {
+      "n": "Thornbite Staff",
+      "c": "",
+      "s": 86,
+      "tier": "legendary"
+     },
+     {
+      "n": "Goblin Sharpshooter",
+      "c": "R",
+      "s": 84,
+      "tier": "legendary"
+     },
+     {
+      "n": "Pashalik Mons",
+      "c": "R",
+      "s": 80,
+      "tier": "epic"
+     },
+     {
+      "n": "Witty Roastmaster",
+      "c": "R",
+      "s": 78,
+      "tier": "epic"
+     },
+     {
+      "n": "Impact Tremors",
+      "c": "R",
+      "s": 78,
+      "tier": "epic"
+     },
+     {
+      "n": "Ib Halfheart, Goblin Tactician",
+      "c": "R",
+      "s": 76,
+      "tier": "epic"
+     },
+     {
+      "n": "Siege-Gang Commander",
+      "c": "R",
+      "s": 76,
+      "tier": "epic"
+     },
+     {
+      "n": "Hellrider",
+      "c": "R",
+      "s": 76,
+      "tier": "epic"
+     },
+     {
+      "n": "Fling",
+      "c": "R",
+      "s": 74,
+      "tier": "epic"
+     },
+     {
+      "n": "Thud",
+      "c": "R",
+      "s": 74,
+      "tier": "epic"
+     },
+     {
+      "n": "Makeshift Munitions",
+      "c": "R",
+      "s": 72,
+      "tier": "epic"
+     },
+     {
+      "n": "Furnace Celebration",
+      "c": "R",
+      "s": 72,
+      "tier": "epic"
+     },
+     {
+      "n": "Beetleback Chief",
+      "c": "R",
+      "s": 70,
+      "tier": "rare"
+     },
+     {
+      "n": "Goblin Kaboomist",
+      "c": "R",
+      "s": 68,
+      "tier": "rare"
+     },
+     {
+      "n": "Raid Bombardment",
+      "c": "R",
+      "s": 68,
+      "tier": "rare"
+     },
+     {
+      "n": "Greater Gargadon",
+      "c": "R",
+      "s": 68,
+      "tier": "rare"
+     },
+     {
+      "n": "Spikeshot Elder",
+      "c": "R",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Goblin Instigator",
+      "c": "R",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Mortarpod",
+      "c": "",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Blasting Station",
+      "c": "",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Goblin Grenade",
+      "c": "R",
+      "s": 64,
+      "tier": "rare"
+     },
+     {
+      "n": "Legion Warboss",
+      "c": "R",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Goblin Matron",
+      "c": "R",
+      "s": 68,
+      "tier": "rare"
+     },
+     {
+      "n": "Goblin Rabblemaster",
+      "c": "R",
+      "s": 68,
+      "tier": "rare"
+     },
+     {
+      "n": "Hammer of Purphoros",
+      "c": "R",
+      "s": 64,
+      "tier": "rare"
+     },
+     {
+      "n": "Kuldotha Flamefiend",
+      "c": "R",
+      "s": 64,
+      "tier": "rare"
+     },
+     {
+      "n": "Goblin Sledder",
+      "c": "R",
+      "s": 60
+     },
+     {
+      "n": "Mogg Raider",
+      "c": "R",
+      "s": 60
+     },
+     {
+      "n": "Mogg Fanatic",
+      "c": "R",
+      "s": 60
+     },
+     {
+      "n": "Goblin Arsonist",
+      "c": "R",
+      "s": 58
+     },
+     {
+      "n": "Skirk Prospector",
+      "c": "R",
+      "s": 60
+     },
+     {
+      "n": "Krenko's Command",
+      "c": "R",
+      "s": 58
+     },
+     {
+      "n": "Dragon Fodder",
+      "c": "R",
+      "s": 58
+     },
+     {
+      "n": "Hordeling Outburst",
+      "c": "R",
+      "s": 60
+     },
+     {
+      "n": "Collateral Damage",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Goblin Bushwhacker",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Goblin Cratermaker",
+      "c": "R",
+      "s": 58
+     },
+     {
+      "n": "Kuldotha Rebirth",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Goblin War Strike",
+      "c": "R",
+      "s": 55
+     },
+     {
+      "n": "Mogg War Marshal",
+      "c": "R",
+      "s": 58
+     },
+     {
+      "n": "Volley Veteran",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Brightstone Ritual",
+      "c": "R",
+      "s": 54
+     },
+     {
+      "n": "Goblin Lookout",
+      "c": "R",
+      "s": 52
+     },
+     {
+      "n": "Battle Cry Goblin",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Goblin Gang Leader",
+      "c": "R",
+      "s": 54
+     }
+    ]
+   },
+   {
+    "key": "copies-burn",
+    "name": "Copies and Burn",
+    "rare": false,
+    "cards": [
+     {
+      "n": "Rings of Brighthearth",
+      "c": "",
+      "s": 92,
+      "tier": "legendary"
+     },
+     {
+      "n": "Illusionist's Bracers",
+      "c": "",
+      "s": 92,
+      "tier": "legendary"
+     },
+     {
+      "n": "Fiery Emancipation",
+      "c": "R",
+      "s": 88,
+      "tier": "legendary"
+     },
+     {
+      "n": "Torbran, Thane of Red Fell",
+      "c": "R",
+      "s": 88,
+      "tier": "legendary"
+     },
+     {
+      "n": "Purphoros, God of the Forge",
+      "c": "R",
+      "s": 88,
+      "tier": "legendary"
+     },
+     {
+      "n": "Kiki-Jiki, Mirror Breaker",
+      "c": "R",
+      "s": 86,
+      "tier": "legendary"
+     },
+     {
+      "n": "Twinflame Tyrant",
+      "c": "R",
+      "s": 84,
+      "tier": "legendary"
+     },
+     {
+      "n": "Helm of the Host",
+      "c": "",
+      "s": 82,
+      "tier": "legendary"
+     },
+     {
+      "n": "Impact Tremors",
+      "c": "R",
+      "s": 80,
+      "tier": "epic"
+     },
+     {
+      "n": "Strionic Resonator",
+      "c": "",
+      "s": 80,
+      "tier": "epic"
+     },
+     {
+      "n": "Mirror March",
+      "c": "R",
+      "s": 76,
+      "tier": "epic"
+     },
+     {
+      "n": "Dictate of the Twin Gods",
+      "c": "R",
+      "s": 76,
+      "tier": "epic"
+     },
+     {
+      "n": "Fable of the Mirror-Breaker",
+      "c": "R",
+      "s": 78,
+      "tier": "epic"
+     },
+     {
+      "n": "Warstorm Surge",
+      "c": "R",
+      "s": 74,
+      "tier": "epic"
+     },
+     {
+      "n": "Hellrider",
+      "c": "R",
+      "s": 74,
+      "tier": "epic"
+     },
+     {
+      "n": "Crackle with Power",
+      "c": "R",
+      "s": 74,
+      "tier": "epic"
+     },
+     {
+      "n": "Purphoros's Intervention",
+      "c": "R",
+      "s": 72,
+      "tier": "epic"
+     },
+     {
+      "n": "Splinter Twin",
+      "c": "R",
+      "s": 72,
+      "tier": "epic"
+     },
+     {
+      "n": "Insult // Injury",
+      "c": "R",
+      "s": 70,
+      "tier": "rare"
+     },
+     {
+      "n": "Gratuitous Violence",
+      "c": "R",
+      "s": 68,
+      "tier": "rare"
+     },
+     {
+      "n": "Fiery Confluence",
+      "c": "R",
+      "s": 70,
+      "tier": "rare"
+     },
+     {
+      "n": "Banefire",
+      "c": "R",
+      "s": 68,
+      "tier": "rare"
+     },
+     {
+      "n": "Comet Storm",
+      "c": "R",
+      "s": 68,
+      "tier": "rare"
+     },
+     {
+      "n": "Heat Shimmer",
+      "c": "R",
+      "s": 64,
+      "tier": "rare"
+     },
+     {
+      "n": "Twinflame",
+      "c": "R",
+      "s": 64,
+      "tier": "rare"
+     },
+     {
+      "n": "Flameshadow Conjuring",
+      "c": "R",
+      "s": 64,
+      "tier": "rare"
+     },
+     {
+      "n": "Zealous Conscripts",
+      "c": "R",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Twinning Staff",
+      "c": "",
+      "s": 64,
+      "tier": "rare"
+     },
+     {
+      "n": "Embermaw Hellion",
+      "c": "R",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "City on Fire",
+      "c": "R",
+      "s": 66,
+      "tier": "rare"
+     },
+     {
+      "n": "Ojer Axonil, Deepest Might",
+      "c": "R",
+      "s": 68,
+      "tier": "rare"
+     },
+     {
+      "n": "Chandra, Torch of Defiance",
+      "c": "R",
+      "s": 70,
+      "tier": "rare"
+     },
+     {
+      "n": "Furnace of Rath",
+      "c": "R",
+      "s": 60
+     },
+     {
+      "n": "Rolling Thunder",
+      "c": "R",
+      "s": 60
+     },
+     {
+      "n": "Fireball",
+      "c": "R",
+      "s": 60
+     },
+     {
+      "n": "Electroduplicate",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Reverberate",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Dualcaster Mage",
+      "c": "R",
+      "s": 58
+     },
+     {
+      "n": "Beetleback Chief",
+      "c": "R",
+      "s": 60
+     },
+     {
+      "n": "Siege-Gang Commander",
+      "c": "R",
+      "s": 60
+     },
+     {
+      "n": "Krenko's Command",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Hordeling Outburst",
+      "c": "R",
+      "s": 58
+     },
+     {
+      "n": "Lithoform Engine",
+      "c": "",
+      "s": 56
+     },
+     {
+      "n": "Volley Veteran",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Mogg Infestation",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Tempt with Vengeance",
+      "c": "R",
+      "s": 58
+     },
+     {
+      "n": "Goblin Rally",
+      "c": "R",
+      "s": 54
+     },
+     {
+      "n": "Brass's Bounty",
+      "c": "R",
+      "s": 54
+     },
+     {
+      "n": "Combat Celebrant",
+      "c": "R",
+      "s": 56
+     },
+     {
+      "n": "Rite of the Dragoncaller",
+      "c": "R",
+      "s": 54
+     }
+    ]
+   }
+  ],
+  "scores": {
+   "Arcane Signet": 34,
+   "Fire Diamond": 34,
+   "Mind Stone": 34,
+   "Wayfarer's Bauble": 34,
+   "Skirk Prospector": 60,
+   "Mogg War Marshal": 60,
+   "Goblin Instigator": 66,
+   "Beetleback Chief": 70,
+   "Siege-Gang Commander": 76,
+   "Goblin Chieftain": 78,
+   "Goblin King": 68,
+   "Goblin Warchief": 84,
+   "Battle Cry Goblin": 72,
+   "Legion Warboss": 70,
+   "Goblin Sledder": 60,
+   "Mogg Raider": 60,
+   "Krenko, Tin Street Kingpin": 74,
+   "Tilonalli's Summoner": 58,
+   "Rundvelt Hordemaster": 66,
+   "Goblin Trashmaster": 66,
+   "Goblin Ringleader": 74,
+   "Krenko's Buzzcrusher": 56,
+   "Pashalik Mons": 80,
+   "Goblin Cratermaker": 58,
+   "Hordeling Outburst": 60,
+   "Dragon Fodder": 58,
+   "Krenko's Command": 58,
+   "Goblin Rally": 56,
+   "Mogg Infestation": 56,
+   "Impact Tremors": 90,
+   "Shared Animosity": 58,
+   "Goblin Oriflamme": 54,
+   "Coat of Arms": 64,
+   "Swiftfoot Boots": 66,
+   "Fling": 78,
+   "Shock": 34,
+   "Abrade": 34,
+   "Chaos Warp": 34,
+   "Light Up the Stage": 34,
+   "Tormenting Voice": 34,
+   "Reckless Impulse": 34,
+   "Banefire": 68,
+   "Thousand-Year Elixir": 100,
+   "Illusionist's Bracers": 98,
+   "Goblin Recruiter": 88,
+   "Kiki-Jiki, Mirror Breaker": 88,
+   "Goblin Matron": 85,
+   "Muxus, Goblin Grandee": 82,
+   "Goblin Rabblemaster": 80,
+   "Goblin Lackey": 78,
+   "Thornbite Staff": 86,
+   "Conspicuous Snoop": 76,
+   "Lightning Greaves": 76,
+   "Legion Loyalist": 74,
+   "Goblin Piledriver": 72,
+   "Moggcatcher": 66,
+   "Umbral Mantle": 66,
+   "Vanquisher's Banner": 66,
+   "Sword of the Paruns": 64,
+   "Herald's Horn": 64,
+   "Goblin Bushwhacker": 58,
+   "Reckless Bushwhacker": 58,
+   "Hobgoblin Bandit Lord": 58,
+   "Kuldotha Rebirth": 56,
+   "Empty the Warrens": 56,
+   "Goblin Warrens": 55,
+   "Goblin Wardriver": 54,
+   "Goblin Bombardment": 95,
+   "Phyrexian Altar": 95,
+   "Skullclamp": 95,
+   "Ashnod's Altar": 92,
+   "Purphoros, God of the Forge": 92,
+   "Goblin Sharpshooter": 84,
+   "Witty Roastmaster": 78,
+   "Ib Halfheart, Goblin Tactician": 76,
+   "Hellrider": 76,
+   "Thud": 74,
+   "Makeshift Munitions": 72,
+   "Furnace Celebration": 72,
+   "Goblin Kaboomist": 68,
+   "Raid Bombardment": 68,
+   "Greater Gargadon": 68,
+   "Spikeshot Elder": 66,
+   "Mortarpod": 66,
+   "Blasting Station": 66,
+   "Goblin Grenade": 64,
+   "Hammer of Purphoros": 64,
+   "Kuldotha Flamefiend": 64,
+   "Mogg Fanatic": 60,
+   "Goblin Arsonist": 58,
+   "Collateral Damage": 56,
+   "Goblin War Strike": 55,
+   "Volley Veteran": 56,
+   "Brightstone Ritual": 54,
+   "Goblin Lookout": 52,
+   "Goblin Gang Leader": 54,
+   "Rings of Brighthearth": 96,
+   "Fiery Emancipation": 88,
+   "Torbran, Thane of Red Fell": 88,
+   "Twinflame Tyrant": 84,
+   "Helm of the Host": 82,
+   "Strionic Resonator": 80,
+   "Mirror March": 76,
+   "Dictate of the Twin Gods": 76,
+   "Fable of the Mirror-Breaker": 78,
+   "Warstorm Surge": 74,
+   "Crackle with Power": 74,
+   "Purphoros's Intervention": 72,
+   "Splinter Twin": 72,
+   "Insult // Injury": 70,
+   "Gratuitous Violence": 68,
+   "Fiery Confluence": 70,
+   "Comet Storm": 68,
+   "Heat Shimmer": 64,
+   "Twinflame": 64,
+   "Flameshadow Conjuring": 64,
+   "Zealous Conscripts": 66,
+   "Twinning Staff": 64,
+   "Embermaw Hellion": 66,
+   "City on Fire": 66,
+   "Ojer Axonil, Deepest Might": 68,
+   "Chandra, Torch of Defiance": 70,
+   "Furnace of Rath": 60,
+   "Rolling Thunder": 60,
+   "Fireball": 60,
+   "Electroduplicate": 56,
+   "Reverberate": 56,
+   "Dualcaster Mage": 58,
+   "Lithoform Engine": 56,
+   "Tempt with Vengeance": 58,
+   "Brass's Bounty": 54,
+   "Combat Celebrant": 56,
+   "Rite of the Dragoncaller": 54,
+   "Castle Embereth": 95,
+   "Hanweir Battlements": 86,
+   "Valakut, the Molten Pinnacle": 86,
+   "Forgotten Cave": 86,
+   "Smoldering Crater": 75,
+   "Barbarian Ring": 75,
+   "Den of the Bugbear": 75
+  },
+  "minimumPackages": 5
  }
 ]

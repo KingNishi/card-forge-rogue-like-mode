@@ -15,9 +15,9 @@ public final class BattleLayoutFixMod {
  private static final float MIN_BOARD_ZOOM=.40f;
  private static final class RowGroup {
   final java.util.List<FDisplayObject> cards=new java.util.ArrayList<>();
-  float left=Float.POSITIVE_INFINITY,top=Float.POSITIVE_INFINITY,right,bottom;
+  float left=Float.POSITIVE_INFINITY,top=Float.POSITIVE_INFINITY,right,bottom;boolean turn;   // turn: side seat, cards lie 90 degrees turned
   void add(FDisplayObject c){cards.add(c);left=Math.min(left,c.getLeft());top=Math.min(top,c.getTop());right=Math.max(right,c.getRight());bottom=Math.max(bottom,c.getBottom());}
-  float width(){return right-left;}float height(){return bottom-top;}
+  float width(){return turn?bottom-top:right-left;}float height(){return turn?right-left:bottom-top;}
  }
  private static VCardDisplayArea.CardAreaPanel root(VCardDisplayArea.CardAreaPanel panel){
   var seen=java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<VCardDisplayArea.CardAreaPanel,Boolean>());
@@ -75,6 +75,7 @@ public final class BattleLayoutFixMod {
   for(FDisplayObject c:area.getChildren())if(c.isVisible()&&c instanceof VCardDisplayArea.CardAreaPanel p&&c.getWidth()>0&&c.getHeight()>0)map.computeIfAbsent(root(p),k->new RowGroup()).add(c);
   if(map.isEmpty())return new FScrollPane.ScrollBounds(w,h);
   var groups=new java.util.ArrayList<>(map.values());groups.sort(java.util.Comparator.comparingDouble(g->g.left));
+  for(RowGroup g:groups)g.turn=true;   // side seat: every card lies turned, facing the middle of the table (user 2026-12-02 "die laender stehen falsch rum")
   float zoom=1;
   if(packedWidth(groups,1,h-8)>w-8){float low=0,high=1;for(int i=0;i<20;i++){float mid=(low+high)/2;if(packedWidth(groups,mid,h-8)<=w-8)low=mid;else high=mid;}zoom=Math.max(MIN_BOARD_ZOOM,low);}
   // columns: {first group, end, width, height}
@@ -86,7 +87,9 @@ public final class BattleLayoutFixMod {
   float x=Math.max(4,(w-total)/2);
   for(float[] c:cols){float y=Math.max(4,(h-c[3])/2);
    for(int i=(int)c[0];i<(int)c[1];i++){RowGroup g=groups.get(i);float gx=x+(c[2]-g.width()*zoom)/2;
-    for(FDisplayObject d:g.cards)d.setBounds(gx+(d.getLeft()-g.left)*zoom,y+(d.getTop()-g.top)*zoom,d.getWidth()*zoom,d.getHeight()*zoom);
+    for(FDisplayObject d:g.cards){float rx=d.getLeft()-g.left,ry=d.getTop()-g.top;
+     if(g.turn)d.setBounds(gx+ry*zoom,y+rx*zoom,d.getHeight()*zoom,d.getWidth()*zoom);   // landscape slot; a fan runs downward
+     else d.setBounds(gx+rx*zoom,y+ry*zoom,d.getWidth()*zoom,d.getHeight()*zoom);}
     y+=g.height()*zoom+6;}
    x+=c[2]+6;}
   return new FScrollPane.ScrollBounds(Math.max(w,x+2),Math.max(h,maxH+8));
@@ -286,6 +289,23 @@ public final class BattleLayoutFixMod {
  public static float tappedAngle(float angle,VCardDisplayArea.CardAreaPanel panel){
   if(ArenaMotionMod.active()&&panel.getAttachedToPanel()==null&&(BattleUiSettings.compactLands()&&plainLand(panel.getCard())&&onField(panel.getCard())||sideCard(panel.getCard())))return 0;
   return angle;
+ }
+ /** CardAreaPanel.draw (patched, first line): a side-seat card is drawn turned 90 degrees in its landscape slot, its top facing
+  *  the middle of the table; tapped = darkened with the tap symbol, selectable / hovered = gold frame (user 2026-12-02) */
+ public static boolean sideDraw(VCardDisplayArea.CardAreaPanel p,Graphics g){
+  try{
+   CardView c=p.getCard();if(!sideCard(c))return false;
+   float W=p.getWidth(),H=p.getHeight();if(W<=0||H<=0||W<H)return false;   // not laid out turned yet
+   float pad=Math.min(W,H)*.03f,lo=W-2*pad,sh=H-2*pad;
+   if(lo>sh*FCardPanel.ASPECT_RATIO)lo=sh*FCardPanel.ASPECT_RATIO;else sh=lo/FCardPanel.ASPECT_RATIO;
+   float cx=W/2,cy=H/2;
+   g.startRotateTransform(cx,cy,-90);
+   try{CardRenderer.drawCardWithOverlays(g,c,cx-sh/2,cy-lo/2,sh,lo,CardRenderer.CardStackPosition.Top);}finally{g.endTransform();}
+   float x=cx-lo/2,y=cy-sh/2;
+   if(p.isTapped()){g.fillRect(new Color(0,0,0,.50f),x,y,lo,sh);float s=Math.min(lo,sh)*.46f;g.fillCircle(new Color(0,0,0,.55f),cx,cy,s*.62f);CardFaceSymbols.drawSymbol("T",g,cx-s/2,cy-s/2,s,s);}
+   if(p.isHighlighted()||p.isHovered())g.drawRect(Math.max(2,sh*.03f),Color.valueOf("f2cf63"),x,y,lo,sh);
+   return true;
+  }catch(Throwable t){return false;}
  }
  /** FCardPanel.rotateTransform (end): a tapped compact land is darkened and shows the tap symbol */
  public static void tapMark(FCardPanel panel,Graphics g,float x,float y,float w,float h){

@@ -226,9 +226,13 @@ public final class MatchMenuMod {
                 "Back button: close menus and pop-ups"};
         private int listening = -1;
         private float scale = 1f, px, py, pw, ph, row, pad, colW, top;
+        /** the window is taller than the screen on smaller displays: the rows scroll, Close stays put (user 2026-12-07) */
+        private float scroll, maxScroll, viewTop, viewBottom;
+        private static BattleSettings open;
 
         BattleSettings(MatchScreen screen) {
             this.screen = screen;
+            open = this;
             for (int i = 0; i < BattleUiSettings.SIZE_IDS.length; i++) {
                 final int k = i;
                 minus.add(add(new Cell(() -> "-", () -> step(k, -.05f), -1)));
@@ -260,10 +264,15 @@ public final class MatchMenuMod {
             if (touch) row = 40f * scale;   // bigger tap targets on a phone
             pw = Math.min(w - 2 * pad, 1180f * scale);
             ph = pad + 46f * scale + 30f * scale + rows * (row + gap) + row * 1.3f + pad * 1.6f;
+            float full = ph;
             ph = Math.min(ph, h - pad);
             px = (w - pw) / 2f; py = Math.max(pad * .5f, (h - ph) / 2f);
             colW = (pw - 3 * pad) / 2f;
-            top = py + pad + 46f * scale + 30f * scale;
+            viewTop = py + pad + 46f * scale + 30f * scale;
+            viewBottom = py + ph - pad - row * 1.3f - gap;   // above Close
+            maxScroll = Math.max(0, full - ph);
+            scroll = Math.max(0, Math.min(scroll, maxScroll));
+            top = viewTop - scroll;
             float lx = px + pad, y = top + row + gap, cb = row * 1.25f, vw = 70f * scale;
             for (int i = 0; i < minus.size(); i++) {
                 float right = lx + colW;
@@ -280,7 +289,14 @@ public final class MatchMenuMod {
             for (Cell k : keys) { k.setBounds(rx + colW * .6f, y, colW * .4f, row); y += row + gap; }
             if (resetKeys != null) resetKeys.setBounds(rx + colW * .6f, y + gap * .5f, colW * .4f, row);
             close.setBounds(px + (pw - 240f * scale) / 2f, py + ph - pad - row * 1.3f, 240f * scale, row * 1.3f);
+            for (FDisplayObject c : getChildren()) if (c != close) c.setVisible(shown(c.getTop(), c.getHeight()));   // rows scrolled out of the window
         }
+        private boolean shown(float y, float h) { return y >= viewTop - 1 && y + h <= viewBottom + 1; }
+        private void scrollBy(float d) { if (maxScroll <= 0) return; scroll = Math.max(0, Math.min(maxScroll, scroll + d)); revalidate(); requestRendering(); }
+        @Override public boolean pan(float x, float y, float dx, float dy, boolean moreVertical) { scrollBy(-dy); return true; }
+        @Override public boolean panStop(float x, float y) { return true; }
+        /** BattleZoomMod.wheel: the mouse wheel scrolls this window while it is open (it zoomed the board behind it) */
+        public static boolean wheel(float amountY) { BattleSettings s = open; if (s == null || !s.isVisible()) return false; s.scrollBy(amountY * s.row * 1.5f); return true; }
 
         @Override protected void drawBackground(Graphics g) {
             g.fillRect(BACK, 0, 0, getWidth(), getHeight());
@@ -293,17 +309,27 @@ public final class MatchMenuMod {
                     : "Changes apply right away and are saved when you close. Click a key to change it.";
             g.drawText(hint, font(14), listening >= 0 ? GOLD : MUTED, px + pad, py + pad * .5f + 46f * scale, pw - 2 * pad, 30f * scale, false, 8, true);
             float lx = px + pad, rx = px + 2 * pad + colW;
-            g.drawText("Sizes", font(19), GOLD, lx, top, colW, row, false, 8, true);
-            g.drawText(touch ? "Touch controls" : "Keys", font(19), GOLD, rx, top, colW, row, false, 8, true);
+            if (shown(top, row)) {
+                g.drawText("Sizes", font(19), GOLD, lx, top, colW, row, false, 8, true);
+                g.drawText(touch ? "Touch controls" : "Keys", font(19), GOLD, rx, top, colW, row, false, 8, true);
+            }
             if (touch) for (int i = 0; i < TOUCH_HELP.length; i++)
-                g.drawText(TOUCH_HELP[i], font(15), TEXT, rx, top + (i + 1) * row * 1.05f, colW, row, false, 8, true);
+                if (shown(top + (i + 1) * row * 1.05f, row)) g.drawText(TOUCH_HELP[i], font(15), TEXT, rx, top + (i + 1) * row * 1.05f, colW, row, false, 8, true);
+            if (maxScroll > 0) {   // scroll bar: drag the window or use the mouse wheel
+                float tx = px + pw - pad * .55f, tw = Math.max(4f, 6f * scale), th = viewBottom - viewTop;
+                float kh = Math.max(row, th * th / (th + maxScroll)), ky = viewTop + (th - kh) * scroll / maxScroll;
+                g.fillRoundRect(new Color(0x0a0d14ff), tx, viewTop, tw, th, tw / 2);
+                g.fillRoundRect(GOLD, tx, ky, tw, kh, tw / 2);
+            }
             for (int i = 0; i < minus.size(); i++) {
                 Cell m = minus.get(i), p = plus.get(i);
+                if (!m.isVisible()) continue;
                 g.drawText(BattleUiSettings.SIZE_LABELS[i], font(15), TEXT, lx, m.getTop(), m.getLeft() - lx - pad * .5f, row, false, 8, true);
                 g.drawText(Math.round(BattleUiSettings.size(i) * 100) + "%", font(16), TEXT, m.getRight(), m.getTop(), p.getLeft() - m.getRight(), row, false, 1, true);
             }
             for (int i = 0; i < keys.size(); i++) {
                 Cell k = keys.get(i);
+                if (!k.isVisible()) continue;
                 g.drawText(BattleUiSettings.ACTION_LABELS[i], font(15), TEXT, rx, k.getTop(), colW * .58f, row, false, 8, true);
             }
         }

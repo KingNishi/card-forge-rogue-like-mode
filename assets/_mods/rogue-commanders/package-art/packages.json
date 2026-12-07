@@ -1258,5 +1258,194 @@
   "tags": [
    "Enchantment Utility / Value"
   ]
+ },
+ "heliod-sun-crowned/style-1": {
+  "image": "enchantments.png",
+  "shortName": "Soul Sisters Lifegain",
+  "tags": [
+   "Soul Sisters Lifegain"
+  ]
+ },
+ "heliod-sun-crowned/style-2": {
+  "image": "artifacts.png",
+  "shortName": "Pridemate Counters",
+  "tags": [
+   "Pridemate Counters"
+  ]
+ },
+ "heliod-sun-crowned/style-3": {
+  "image": "artifacts.png",
+  "shortName": "Ballista Combo & Life Wins",
+  "tags": [
+   "Ballista Combo & Life Wins"
+  ]
+ },
+ "heliod-sun-crowned/neutral-ramp": {
+  "image": "mana.png",
+  "shortName": "General Mana / Fixing",
+  "tags": [
+   "General Mana / Fixing"
+  ]
+ },
+ "heliod-sun-crowned/neutral-lands": {
+  "image": "lands.png",
+  "shortName": "Mana Base / Utility Lands",
+  "tags": [
+   "Mana Base / Utility Lands"
+  ]
+ },
+ "heliod-sun-crowned/neutral-interaction": {
+  "image": "control.png",
+  "shortName": "Answers / Protection",
+  "tags": [
+   "Answers / Protection"
+  ]
+ },
+ "heliod-sun-crowned/neutral-draw": {
+  "image": "draw.png",
+  "shortName": "General Draw / Selection",
+  "tags": [
+   "General Draw / Selection"
+  ]
+ },
+ "heliod-sun-crowned/neutral-artifacts": {
+  "image": "artifacts.png",
+  "shortName": "Artifact Utility / Threats",
+  "tags": [
+   "Artifact Utility / Threats"
+  ]
+ },
+ "heliod-sun-crowned/neutral-enchantments": {
+  "image": "enchantments.png",
+  "shortName": "Enchantment Utility / Value",
+  "tags": [
+   "Enchantment Utility / Value"
+  ]
+ },
+ "talrand-sky-summoner/style-1": {
+  "image": "draw.png",
+  "shortName": "Drake Swarm Cantrips",
+  "tags": [
+   "Drake Swarm Cantrips"
+  ]
+ },
+ "talrand-sky-summoner/style-2": {
+  "image": "control.png",
+  "shortName": "Counterspell Control",
+  "tags": [
+   "Counterspell Control"
+  ]
+ },
+ "talrand-sky-summoner/style-3": {
+  "image": "draw.png",
+  "shortName": "Copies and Big Spells",
+  "tags": [
+   "Copies and Big Spells"
+  ]
+ },
+ "talrand-sky-summoner/neutral-ramp": {
+  "image": "mana.png",
+  "shortName": "General Mana / Fixing",
+  "tags": [
+   "General Mana / Fixing"
+  ]
+ },
+ "talrand-sky-summoner/neutral-lands": {
+  "image": "lands.png",
+  "shortName": "Mana Base / Utility Lands",
+  "tags": [
+   "Mana Base / Utility Lands"
+  ]
+ },
+ "talrand-sky-summoner/neutral-interaction": {
+  "image": "control.png",
+  "shortName": "Answers / Protection",
+  "tags": [
+   "Answers / Protection"
+  ]
+ },
+ "talrand-sky-summoner/neutral-draw": {
+  "image": "draw.png",
+  "shortName": "General Draw / Selection",
+  "tags": [
+   "General Draw / Selection"
+  ]
+ },
+ "talrand-sky-summoner/neutral-artifacts": {
+  "image": "artifacts.png",
+  "shortName": "Artifact Utility / Threats",
+  "tags": [
+   "Artifact Utility / Threats"
+  ]
+ },
+ "talrand-sky-summoner/neutral-enchantments": {
+  "image": "enchantments.png",
+  "shortName": "Enchantment Utility / Value",
+  "tags": [
+   "Enchantment Utility / Value"
+  ]
+ },
+ "krenko-mob-boss/style-1": {
+  "image": "artifacts.png",
+  "shortName": "Goblin Horde",
+  "tags": [
+   "Goblin Horde"
+  ]
+ },
+ "krenko-mob-boss/style-2": {
+  "image": "control.png",
+  "shortName": "Sacrifice and Fling",
+  "tags": [
+   "Sacrifice and Fling"
+  ]
+ },
+ "krenko-mob-boss/style-3": {
+  "image": "artifacts.png",
+  "shortName": "Copies and Burn",
+  "tags": [
+   "Copies and Burn"
+  ]
+ },
+ "krenko-mob-boss/neutral-ramp": {
+  "image": "mana.png",
+  "shortName": "General Mana / Fixing",
+  "tags": [
+   "General Mana / Fixing"
+  ]
+ },
+ "krenko-mob-boss/neutral-lands": {
+  "image": "lands.png",
+  "shortName": "Mana Base / Utility Lands",
+  "tags": [
+   "Mana Base / Utility Lands"
+  ]
+ },
+ "krenko-mob-boss/neutral-interaction": {
+  "image": "control.png",
+  "shortName": "Answers / Protection",
+  "tags": [
+   "Answers / Protection"
+  ]
+ },
+ "krenko-mob-boss/neutral-draw": {
+  "image": "draw.png",
+  "shortName": "General Draw / Selection",
+  "tags": [
+   "General Draw / Selection"
+  ]
+ },
+ "krenko-mob-boss/neutral-artifacts": {
+  "image": "artifacts.png",
+  "shortName": "Artifact Utility / Threats",
+  "tags": [
+   "Artifact Utility / Threats"
+  ]
+ },
+ "krenko-mob-boss/neutral-enchantments": {
+  "image": "enchantments.png",
+  "shortName": "Enchantment Utility / Value",
+  "tags": [
+   "Enchantment Utility / Value"
+  ]
  }
 }

@@ -46,6 +46,7 @@ public final class BattleZoomMod {
   *  field in (wheel up) or out (wheel down) step by step; Ctrl / Shift + wheel keep Forge's own zoom / pan */
  public static boolean wheel(float amountY){
   try{
+   if(amountY!=0)try{var sw=Class.forName("forge.screens.match.MatchMenuMod$BattleSettings").getMethod("wheel",float.class);sw.setAccessible(true);if((Boolean)sw.invoke(null,amountY))return true;}catch(Throwable ignored){}   // battle settings open: the wheel scrolls them (user 2026-12-07)
    if(amountY==0||!multi()||!(forge.Forge.getCurrentScreen() instanceof MatchScreen)||forge.card.CardZoom.isOpen())return false;
    if(forge.Forge.KeyInputAdapter.isCtrlKeyDown()||forge.Forge.KeyInputAdapter.isShiftKeyDown())return false;
    for(forge.toolbox.FOverlay o:forge.toolbox.FOverlay.getOverlays())if(o instanceof forge.toolbox.FDialog&&o.isVisible())return false;   // a dialog is open: the wheel scrolls its list

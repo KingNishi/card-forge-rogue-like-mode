@@ -97,7 +97,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  static class MapNode{int id,floor,lane,count;String type,deck,pre;boolean preDone;List<Integer> next=new ArrayList<>();}   // Spire map room
  /** one card over all runs: taken from rewards, runs + duels in the deck, wins, times played (cast or land drop) */
  static class CardStat{int taken,runs,games,wins,played;}
- static class Run{List<CardRef> roomShop;List<String> roomShopBought,eliteCards;boolean shopsPlaced,eliteSpoilsPending;   /* shop room + elite spoils (user 2026-11-05) */Set<String> statCards;   /* cards whose run count went up this run (card history) */int storyAct;List<MapNode> map;int mapPos=-1,mapVersion,eliteBonus,extraWins;List<Integer> mapPath=new ArrayList<>();boolean eliteFight,extraFight;String extraDeck,treasureCard;String commander,opponent,phase="fight";long seed,duelStart,lastAchievementDuel;int rewardTier,skippedRewards,rewardSchema;boolean skippedThirteen;int round=1,wins,ruhm,bosses,perfect,fast,close,legendary,epic,lifeSource,marathon,cmdrKill,poison,mill,altWin,overkill,mulligan,storm,army,noCommander,heirlooms,quickWin,longWin;int routeCurseRound;Map<String,String> routeCurses;int routeRound;String routeChoice;List<String> routeOptions;boolean routeConfirmed;boolean lost,completed,cursed,trueRogue;int life,branchSide=-1,branchSegment=-1,encounters,forcedTier=-1;String encounter,nextFightPenalty;boolean bonusEpicPending,bonusEpicReady;List<String> encounterTypes=new ArrayList<>(),lastUsed=new ArrayList<>();EffectData savedBlessing;List<String> curses=new ArrayList<>(),curseOptions=new ArrayList<>(),offered=new ArrayList<>();
+ static class Run{List<CardRef> roomShop;List<String> roomShopBought,eliteCards;boolean shopsPlaced,eliteSpoilsPending;   /* shop room + elite spoils (user 2026-11-05) */Set<String> statCards;   /* cards whose run count went up this run (card history) */int storyAct;List<MapNode> map;int mapPos=-1,mapVersion,eliteBonus,extraWins;List<Integer> mapPath=new ArrayList<>();boolean eliteFight,extraFight;String extraDeck,treasureCard;String commander,opponent,phase="fight";long seed,duelStart,lastAchievementDuel;int rewardTier,skippedRewards,rewardSchema;boolean skippedThirteen;int round=1,wins,ruhm,bosses,perfect,fast,close,legendary,epic,lifeSource,marathon,cmdrKill,poison,mill,altWin,overkill,mulligan,storm,army,noCommander,heirlooms,quickWin,longWin;int routeCurseRound;Map<String,String> routeCurses;int routeRound;String routeChoice;List<String> routeOptions;boolean routeConfirmed;boolean lost,completed,cursed,trueRogue,hard;int life,branchSide=-1,branchSegment=-1,encounters,forcedTier=-1;String encounter,nextFightPenalty;boolean bonusEpicPending,bonusEpicReady;List<String> encounterTypes=new ArrayList<>(),lastUsed=new ArrayList<>();EffectData savedBlessing;List<String> curses=new ArrayList<>(),curseOptions=new ArrayList<>(),offered=new ArrayList<>();
   List<String> deck=new ArrayList<>(),picked=new ArrayList<>(),added=new ArrayList<>(),bench=new ArrayList<>(),lastPackage=new ArrayList<>();List<Offer> offers=new ArrayList<>();List<String> selectedPackages,chosenPackages,shopBought;List<CardRef> shopStock;int shopRound,shopRerolls,shopCatalogVersion,creditedBossGold,goldEarned;int packageRerolls,rerollSalt,rewardUpgrades;List<String> rerollAvoid;}
  /** cards of this run that are not in the run deck right now (old saves have no bench yet) */
  static List<String> bench(Run r){if(r.bench==null)r.bench=new ArrayList<>();return r.bench;}
@@ -105,7 +105,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  static class Result{String commander,rank,dungeonNotice;boolean dungeonNoticeSeen,storySeen;int wins,ruhm,score,previousBest,progressionEarned;boolean record,completed;List<String> unlocked=new ArrayList<>(),signature=new ArrayList<>(),skins=new ArrayList<>();List<ScoreLine> lines=new ArrayList<>();}
  static class Profile{Set<String> tutorialsSeen,huntSeeded;boolean lastRunFailed,storyOff,packagesExplained,battleTourDone;Map<String,List<String>> neutralFavorites,huntLists,packageHidden;String playerName;Map<String,Map<String,String>> forgeAchievements=new HashMap<>();int voiceVolume=100;String monitorKey;   /* Settings > Display: the monitor to play on (tester 2026-10-19) */Map<String,Integer> packagePicks=new HashMap<>(),packageTaken=new HashMap<>();   /* package statistics over all runs (user 2026-10-18) */Map<String,CardStat> cardStats=new HashMap<>();   /* card history over all runs (user 2026-10-19) */int version=4,counter,runs,totalWins,progressionPoints,goldBalance,packageRerolls;long sacrificedPermanents,artifactCreaturesCast,artifactsCast;boolean artifactCounterMigrated;boolean bossOneDefeated,bossTenDefeated,bossDrainKill;List<String> packageUnlocks=new ArrayList<>(),achievements=new ArrayList<>();Map<String,List<String>> packageChoices=new HashMap<>();Map<String,List<String>> neutralExcluded=new HashMap<>();Map<String,Integer> starterSchema=new HashMap<>();   /* saved decks migrated to this starter version */long activeMs;double carry;
   List<String> general=new ArrayList<>(),unlockOrder=new ArrayList<>();Map<String,List<String>> signature=new HashMap<>(),loadout=new HashMap<>();
-  Map<String,Integer> best=new HashMap<>(),bestScore=new HashMap<>();Map<String,String> commanderArt=new HashMap<>();Run run;Result result;String selected;boolean cursesUnlocked,cursesOn,trueRogueOn,trueRogueWarned,reachedFinalBoss,trueRogueBossOne;long elvesRemoved,graveyardPlays,creaturesSacrificed;boolean killedAngel,killedDemon,killedDragon;long landsDestroyed;long castWhite,castBlue,castRed,castGreen;List<String> recentOffers=new ArrayList<>();int bestScoreAll;}
+  Map<String,Integer> best=new HashMap<>(),bestScore=new HashMap<>();Map<String,String> commanderArt=new HashMap<>();Run run;Result result;String selected;boolean cursesUnlocked,cursesOn,trueRogueOn,trueRogueWarned,reachedFinalBoss,trueRogueBossOne;boolean hardUnlocked,hardOn,legacyRoster;   /* difficulty (user 2026-12-07): Normal for everybody, Hard after one cleared run */long elvesRemoved,graveyardPlays,creaturesSacrificed;boolean killedAngel,killedDemon,killedDragon;long landsDestroyed;long castWhite,castBlue,castRed,castGreen;List<String> recentOffers=new ArrayList<>();int bestScoreAll;}
 
  // Real alternate illustrations, not extended-art reprints of the same picture.
  // The first entry is the free standard print; unlocks use this commander's best completed run.
@@ -385,11 +385,20 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  static final String KAALIA="Kaalia of the Vast",KAALIA_GOAL="commander:kaalia",HEARTHHULL="Hearthhull, the Worldseed",HEARTHHULL_GOAL="commander:hearthhull",ARAGORN="Aragorn, the Uniter",ARAGORN_GOAL="commander:aragorn";
  static final String ATRAXA="Atraxa, Praetors' Voice",LATHRIL="Lathril, Blade of the Elves",SEPHIROTH="Sephiroth, Fabled SOLDIER",MULDROTHA="Muldrotha, the Gravetide";
  static final String ATRAXA_GOAL="commander:atraxa",LATHRIL_GOAL="commander:lathril",SEPHIROTH_GOAL="commander:sephiroth",MULDROTHA_GOAL="commander:muldrotha";
- static String commanderGoal(String name){return switch(name){case TEYSA->SAC_GOAL;case BREYA->ART_GOAL;case ERIETTE->DRAIN_GOAL;case SHANG->BOSS_GOAL;
-  case ATRAXA->ATRAXA_GOAL;case KAALIA->KAALIA_GOAL;case HEARTHHULL->HEARTHHULL_GOAL;case ARAGORN->ARAGORN_GOAL;case LATHRIL->LATHRIL_GOAL;case SEPHIROTH->SEPHIROTH_GOAL;case MULDROTHA->MULDROTHA_GOAL;default->null;};}
+ static String commanderGoal(String name){return switch(name){case TEYSA->SAC_GOAL;case BREYA->ART_GOAL;case ERIETTE->DRAIN_GOAL;   // Shang-Chi + Sephiroth: free mono starters (user 2026-12-07)
+  case ATRAXA->ATRAXA_GOAL;case KAALIA->KAALIA_GOAL;case HEARTHHULL->HEARTHHULL_GOAL;case ARAGORN->ARAGORN_GOAL;case LATHRIL->LATHRIL_GOAL;case MULDROTHA->MULDROTHA_GOAL;default->null;};}
+ /** new players start with one mono-coloured commander per colour (Heliod W, Talrand U, Sephiroth B, Krenko R, Shang-Chi G);
+  *  the multicoloured ones come one by one with won battles across runs (user 2026-12-07 "multicolored commander hinter
+  *  einfachen unlocks"). Profiles from before keep everything they could play (legacyRoster). */
+ static final String[] LADDER={"Fire Lord Azula","Y'shtola, Night's Blessed","Cloud, Ex-SOLDIER","Teval, the Balanced Scale","Ureni of the Unwritten","Pantlaza, Sun-Favored","The Wise Mothman","Jace, Multiverse Architect","Karolina Dean, Runaway"};
+ static final int[] LADDER_WINS={2,4,6,8,10,12,14,17,20};
+ static int ladderWins(String name){for(int i=0;i<LADDER.length;i++)if(LADDER[i].equals(name))return LADDER_WINS[i];return 0;}
+ static int ladderProgress(Profile p){return p.totalWins+(p.run!=null?p.run.wins:0);}
  /** every commander unlocked by an achievement is a Bonus commander - label only, no extra power (user via Codex 2026-10-17) */
  static boolean bonusCommander(Cmd c){return c!=null&&(c.bonus||commanderGoal(c.name)!=null);}
- static boolean commanderOpen(Profile p,Cmd c){String id=commanderGoal(c.name);return id==null||p.achievements.contains(id);}
+ static boolean commanderOpen(Profile p,Cmd c){
+  int need=ladderWins(c.name);if(need>0)return p.legacyRoster||ladderProgress(p)>=need;
+  String id=commanderGoal(c.name);return id==null||p.achievements.contains(id);}
  static List<RogueGoal> commanderGoals(Profile p){return List.of(
   new RogueGoal(p,SAC_GOAL,"Nothing Goes to Waste","Sacrifice 20 permanents across any number of runs.",TEYSA,p.sacrificedPermanents,20),
   new RogueGoal(p,ART_GOAL,"Etherium Engine","Cast 30 artifact spells across runs AND defeat the first boss (level 5). Boss: "+(p.bossOneDefeated?"defeated":"pending"),BREYA,p.artifactsCast,30),
@@ -403,6 +412,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   new RogueGoal(p,HEARTHHULL_GOAL,"Worldseed","Sacrifice or destroy 15 lands across runs (every land counts, yours or the enemy's).",HEARTHHULL,p.landsDestroyed,15),
   new RogueGoal(p,ARAGORN_GOAL,"The Uniter","Cast 10 white, 10 blue, 10 red and 10 green spells across runs (a multicoloured spell counts for each of its colours). W "+Math.min(10,p.castWhite)+"/10 · U "+Math.min(10,p.castBlue)+"/10 · R "+Math.min(10,p.castRed)+"/10 · G "+Math.min(10,p.castGreen)+"/10",ARAGORN,Math.min(10,p.castWhite)+Math.min(10,p.castBlue)+Math.min(10,p.castRed)+Math.min(10,p.castGreen),40));}
  static String commanderRequirement(Profile p,Cmd c){
+  int need=ladderWins(c.name);if(need>0&&!commanderOpen(p,c))return "Win "+need+" battles (across all runs) ["+Math.min(need,ladderProgress(p))+"/"+need+"]";
   for(RogueGoal g:commanderGoals(p))if(g.id.equals(commanderGoal(c.name)))return g.name+": "+g.description+" ["+Math.min(g.current,g.target)+"/"+g.target+"]";
   return "Available";
  }
@@ -594,7 +604,8 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   if(p.packageUnlocks==null)p.packageUnlocks=new ArrayList<>();
   if(p.packageChoices==null)p.packageChoices=new HashMap<>();if(p.neutralExcluded==null)p.neutralExcluded=new HashMap<>();
   if(p.achievements==null)p.achievements=new ArrayList<>();
-  p.version=Math.max(4,p.version);updateCommanderAchievements(p);syncDungeonUnlock(p);
+  if(p.version<5){p.legacyRoster=p.runs>0;p.version=5;}   // roster rework 2026-12-07: players from before keep every commander they had
+  p.version=Math.max(5,p.version);updateCommanderAchievements(p);syncDungeonUnlock(p);
   if(p.run!=null){initRunEconomy(p.run);creditBossGold(p,p.run,p.run.wins);}
  }
  static void initRunEconomy(Run r){
@@ -2347,7 +2358,8 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   if(!pp.trueRogueOn&&!pp.trueRogueWarned){confirm("True Rogue-like mode","For very good players only. Life you lose stays lost for the whole run, and healing never brings you above your starting life after a battle. There are NO extra rewards. Can be combined with Curses.","Enable","Cancel",()->{Profile q=profile();q.trueRogueWarned=true;q.trueRogueOn=true;save();rebuild();});return;}
   pp.trueRogueOn=!pp.trueRogueOn;save();rebuild();
  }
- static float[] selectHeaderButton(float width,int index){float gap=4,w=(width-24-4*gap)/5;return new float[]{12+index*(w+gap),w};}
+ static float[] selectHeaderButton(float width,int index){return selectHeaderButton(width,index,5);}
+ static float[] selectHeaderButton(float width,int index,int count){float gap=4,w=(width-24-(count-1)*gap)/count;return new float[]{12+index*(w+gap),w};}
  private void selectHeader(Profile p){
   root.addActor(new Painter((b,a)->{
    text(b,p.playerName==null?"ROGUE COMMANDERS":(p.runs>0?"Welcome back, ":"Welcome, ")+p.playerName+"!",12,H()-6,12,GOLD,a,W()-24,Align.left,true);
@@ -2356,9 +2368,12 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    relicAmount(b,p.progressionPoints,W()-14,H()-22,8,a);
    text(b,status,12,H()-24,5.5f,DIM,a,W()-24,Align.left,false);bar(b,12,H()-36,W()-24,3,generalShare(),GOLD,a);
   }));
-  String[] labels={"Achievements","Collection","True Rogue: "+(p.trueRogueOn?"On":"Off"),"Settings","Main menu"};   // True Rogue-like in the header (user 2026-10-17)
-  Runnable[] actions={()->{achievementScreen=true;rebuild();},()->showCollection(cmd(p.selected)),this::toggleTrueRogue,this::openDisplay,()->{mainMenu=true;rebuild();}};
-  for(int i=0;i<labels.length;i++){float[] position=selectHeaderButton(W(),i);Btn hb=button(labels[i],position[0],H()-57,position[1],16,actions[i]);if(i==2)hb.gold=p.trueRogueOn;}
+  boolean diff=hardAvailable(p);   // Normal / Hard after one cleared run (user 2026-12-07)
+  String[] labels=diff?new String[]{"Achievements","Collection","True Rogue: "+(p.trueRogueOn?"On":"Off"),"Difficulty: "+(p.hardOn?"Hard":"Normal"),"Settings","Main menu"}
+   :new String[]{"Achievements","Collection","True Rogue: "+(p.trueRogueOn?"On":"Off"),"Settings","Main menu"};   // True Rogue-like in the header (user 2026-10-17)
+  Runnable[] actions=diff?new Runnable[]{()->{achievementScreen=true;rebuild();},()->showCollection(cmd(p.selected)),this::toggleTrueRogue,()->{Profile q=profile();q.hardOn=!q.hardOn;save();toast(q.hardOn?"Hard: the original balance - for new runs.":"Normal: easier first 10 floors - for new runs.");rebuild();},this::openDisplay,()->{mainMenu=true;rebuild();}}
+   :new Runnable[]{()->{achievementScreen=true;rebuild();},()->showCollection(cmd(p.selected)),this::toggleTrueRogue,this::openDisplay,()->{mainMenu=true;rebuild();}};
+  for(int i=0;i<labels.length;i++){float[] position=selectHeaderButton(W(),i,labels.length);Btn hb=button(labels[i],position[0],H()-57,position[1],16,actions[i]);if(i==2)hb.gold=p.trueRogueOn;}
  }
 
  private static boolean restoredDisplay;
@@ -2379,7 +2394,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  private static boolean menuShown;private boolean mainMenu,naming,namingNew;
  static boolean hasProgress(Profile p){return p.runs>0||p.run!=null||!p.general.isEmpty()||!p.achievements.isEmpty()||p.progressionPoints>0;}
  /** shown in the main menu; bump with every release and add an entry to _mods/release/PATCH-NOTES.md */
- static final String GAME_VERSION="0.2.12.14";
+ static final String GAME_VERSION="0.2.12.18";
  static final String ITCH_PAGE="https://kingnishi.itch.io/card-force-rogue-lite-mode";
  private static volatile String latestVersion;private static boolean updateAsked;
  /** once per game start: ask itch.io (public build API, no account) which version the windows channel has; silent offline */
@@ -2980,7 +2995,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   for(String k:r.chosenPackages)packagePicks(profile()).merge(c.slug+":"+k,1,Integer::sum);   // statistics: picked before a run
   {List<String> saved=profile().packageChoices.get(c.name);if(saved!=null)saved.removeIf(k->isNeutral(findTheme(c,k)));}   // neutral picks: this run only
   r.cursed=profile().cursesUnlocked&&profile().cursesOn;
-  r.trueRogue=profile().trueRogueOn;r.life=LIFE;   // true rogue-like: life carries over between battles
+  r.trueRogue=profile().trueRogueOn;r.life=LIFE;r.hard=hardAvailable(profile())&&profile().hardOn;   // true rogue-like: life carries over between battles
   // every run swaps up to eight starter cards for other cards this commander's players like, so early rounds differ
   if(c.alts!=null&&c.alts.length>0){
    Random rv=new Random(r.seed^0xa17L);Set<String> starter=new HashSet<>(Arrays.asList(c.starter));starter.removeAll(List.of("Sol Ring","Arcane Signet"));if(c.protectedStarter!=null)starter.removeAll(Arrays.asList(c.protectedStarter));
@@ -3365,7 +3380,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   java.util.function.BiFunction<Integer,Float,Float> wd=(i,k)->(w1+(w2-w1)*i/(float)steps)*k;
   Color[] layer={Color.BLACK,Color.valueOf("2b2118"),Color.valueOf("6b5a40")};float[] widths={2.25f,1.75f,1.45f},alphas={.42f,.95f,.9f};
   Texture tex=fileTexture(DIR+"rooms/map/road-act"+mapAct+".png");if(tex==null)tex=fileTexture(DIR+"rooms/map/road.png");   // Codex road art per act
-  for(int l=0;l<(tex!=null?1:layer.length);l++)for(int i=1;i<=steps;i++)line(b,pt[i-1][0],pt[i-1][1],pt[i][0],pt[i][1],wd.apply(i,widths[l]),layer[l],a*alphas[l]*(tex!=null?.5f:1),false);   // painted roads bring their own edges
+  for(int l=0;l<(tex!=null?1:layer.length);l++)for(int i=1;i<=steps;i++)line(b,pt[i-1][0],pt[i-1][1],pt[i][0],pt[i][1],wd.apply(i,widths[l]),layer[l],a*alphas[l]*(tex!=null?.85f:1),false);   // painted roads bring their own edges; dark verge keeps them readable on dark maps (2026-12-07)
   if(tex!=null)tex.setWrap(Texture.TextureWrap.Repeat,Texture.TextureWrap.ClampToEdge);
   float u=0;   // texture position along the whole curve: the painted pattern runs on without seams
   for(int i=1;i<=steps;i++){float x1=pt[i-1][0],y1=pt[i-1][1],x2=pt[i][0],y2=pt[i][1],len=(float)Math.hypot(x2-x1,y2-y1),ww=wd.apply(i,1f);
@@ -3485,18 +3500,18 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    if((pass==1)!=(open||sel))continue;
    float[] p1=climbPos(n,x,y,w,h,from,to),p2=climbPos(m,x,y,w,h,from,to);float w1=base*.15f*climbScale(n,from,to),w2=base*.15f*climbScale(m,from,to);   // wider: a real road
    if(sel){curvedRoad(b,p1,p2,w1*2.6f,w2*2.6f,lamp,a*.18f*(.7f+.3f*pulse),false,false);street(b,p1,p2,w1*1.1f,w2*1.1f,Color.valueOf("f3e6c4"),a,true,true);}
-   else if(open){curvedRoad(b,p1,p2,w1*2f,w2*2f,violet,a*.20f*(.6f+.4f*pulse),false,false);street(b,p1,p2,w1,w2,stone,a*.95f,true,false);}
-   else if(walked)street(b,p1,p2,w1*.9f,w2*.9f,silver,a*.7f,false,false);
-   else street(b,p1,p2,w1*.7f,w2*.7f,stone,a*.32f,false,false);   // other roads faint: your path and the open roads stand out (user 2026-10-18)
+   else if(open){curvedRoad(b,p1,p2,w1*2f,w2*2f,violet,a*.20f*(.6f+.4f*pulse),false,false);street(b,p1,p2,w1,w2,stone,a,true,false);}
+   else if(walked)street(b,p1,p2,w1*.9f,w2*.9f,silver,a,false,false);
+   else street(b,p1,p2,w1*.8f,w2*.8f,Color.valueOf("9a8f78"),a,false,false);   // other roads darker but solid - no see-through roads (user 2026-12-07)
   }
   // the start of the climb: a road from the bottom edge to the first places
   if(at==null||at.floor<from)for(MapNode m:reach){if(m.floor<from||m.floor>to)continue;float[] p2=climbPos(m,x,y,w,h,from,to);float wd=base*.15f*climbScale(m,from,to)*(from==to?2.2f:1);
    ActSpots asp=from==to?null:actSpots((from-1)/5+1);float[] st=asp!=null&&asp.start!=null?spotUi(asp.start):new float[]{x+w/2,y-14};
-   street(b,st,p2,wd*1.2f,wd,m.id==selected?Color.valueOf("f3e6c4"):stone,a*.95f,true,m.id==selected);}
+   street(b,st,p2,wd*1.2f,wd,m.id==selected?Color.valueOf("f3e6c4"):stone,a,true,m.id==selected);}
   if(from!=to&&to%5!=0)for(MapNode n:r.map)if(n.floor==to){   // roads of the last floor lead on to the boss (its own map) - out at the top
    boolean mine=r.mapPath.contains(n.id)||at!=null&&at.id==n.id;float[] p1=climbPos(n,x,y,w,h,from,to);float wd=base*.15f*climbScale(n,from,to);
    ActSpots asp=actSpots((from-1)/5+1);float[] ex=asp!=null&&asp.exit!=null?spotUi(asp.exit):new float[]{x+w/2,y+h+16};
-   street(b,p1,ex,wd,wd*.7f,stone,a*(mine?.8f:.3f),false,false);}
+   street(b,p1,ex,wd,wd*.7f,mine?stone:Color.valueOf("9a8f78"),a,false,false);}
   List<Runnable> labels=new ArrayList<>();final MapNode[] hoverN={null};final float[][] hoverQ={null};final float[] hoverS={0};var mouse=stageMouse();
   // places, far first
   for(MapNode n:order){if(n.floor<from||n.floor>to)continue;
@@ -3504,7 +3519,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    float[] q=climbPos(n,x,y,w,h,from,to);float s=base*climbScale(n,from,to)*("boss".equals(n.type)?1.35f:1)*placeEmphasis(walked,can,sel);
    if(mouse!=null&&mouse.x>=0&&Math.abs(mouse.x-q[0])<s*.45f&&mouse.y>q[1]-s*.15f&&mouse.y<q[1]+s*.9f){hoverN[0]=n;hoverQ[0]=q;hoverS[0]=s;}   // front-most place under the mouse
    boolean fog=n.floor>r.round&&!can;OpponentSpec d=n.deck==null?null:specById(n.deck);String room=n.floor==15?"final-gate":d==null?null:d.room;
-   float alpha=sel||can||walked||boss?1f:.72f;   // later floors readable for planning (tester 2026-10-19), still behind your choices   // highlighted places + your path stay clear, everything else small and see-through (user 2026-10-18)
+   float alpha=1f;   // no see-through places (user 2026-12-07 "dont make them trasparent")   // later floors readable for planning (tester 2026-10-19), still behind your choices   // highlighted places + your path stay clear, everything else small and see-through (user 2026-10-18)
    boolean painted=loc0(act,room);   // Codex dioramas: highlight glows behind the building, no empty ground ring
    float gy=painted?q[1]+s*.42f:q[1],grw=painted?s*.66f:s*.62f,grh=painted?s*.5f:s*.24f;
    // choices stand out (user 2026-10-18, "Auswahl besser sichtbar"): stronger glow + a bright pulsing ring
@@ -3517,7 +3532,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    Texture loc=locPath==null?null:fileTexture(locPath);
    if(loc==null&&room!=null){locPath=DIR+"rooms/locations/"+room+".png";loc=fileTexture(locPath);}
    if(loc!=null){Color edge=sel?PICK:can?CHOICE:boss?Color.valueOf("ff9a8a"):Color.valueOf("e9e2d0");
-    outlined(b,loc,locPath,q[0]-s*.6f,q[1]-s*.12f,s*1.2f,s*1.2f,a*alpha,edge,Math.min(.9f,Math.max(.45f,s*.008f))*(sel||can?1.3f:1f),sel||can?.9f:walked?.5f:.15f);}   /* places you cannot pick: faint outline */
+    outlined(b,loc,locPath,q[0]-s*.6f,q[1]-s*.12f,s*1.2f,s*1.2f,a*alpha,edge,Math.min(.9f,Math.max(.45f,s*.008f))*(sel||can?1.3f:1f),sel||can?.95f:.7f);}   /* every place outlined, choices brighter (user 2026-12-07) */   /* places you cannot pick: faint outline */
    else if(!(boss&&bossPainted&&from==to)){   // fallback: drawn rock plateau + the room sprite on top (not on a painted boss map)
     ellipse(b,q[0],q[1]+s*.03f,s*.44f,s*.15f,Color.valueOf("3b3a44"),a*alpha);ellipse(b,q[0],q[1]+s*.07f,s*.40f,s*.12f,Color.valueOf("5a5868"),a*alpha);
     ellipse(b,q[0],q[1]+s*.09f,s*.36f,s*.10f,boss?Color.valueOf("4a2228"):Color.valueOf("2f3d2c"),a*alpha);
@@ -3539,10 +3554,10 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
     if(!state.isEmpty())centerText(b,state,lx,ly+1.2f,lw,ls,ls*.8f,sel?Color.valueOf("ffe6a8"):Color.valueOf("c9c0ff"),a,false);
     if(sel){float cy=q[1]+s*1.16f+(float)Math.sin(time*4)*s*.05f,cw=s*.15f,t=Math.max(1.5f,s*.045f);   // bobbing double arrow above the chosen place
      for(int k=0;k<2;k++){float yy=cy+k*cw*.75f;line(b,q[0]-cw,yy+cw,q[0],yy,t,PICK,a*(k==0?1f:.6f),false);line(b,q[0]+cw,yy+cw,q[0],yy,t,PICK,a*(k==0?1f:.6f),false);}}});
-   float bx=q[0]-s*.42f,by=q[1]+s*.55f,br=Math.max(2.6f,s*.08f);
-   if(n.pre!=null&&!n.preDone&&!fog){Color pc=preColor(n.pre);
+   float bx=q[0]-s*.42f,by=q[1]+s*.55f,br=Math.max(4f,s*.12f);   // bigger, and on later floors too: plan your road (user 2026-12-07 "the encounters dont show the icons")
+   if(n.pre!=null&&!n.preDone){Color pc=preColor(n.pre);
     disc(b,bx,by,br,pc,a);disc(b,bx,by,br*.78f,Color.valueOf("0e1119"),a);centerText(b,preSymbol(n.pre),bx-br,by-br,br*2,br*2,br*1.15f,pc,a,true);}
-   if(elite&&!fog){float ex=q[0]+s*.42f;disc(b,ex,by,br,RED,a);disc(b,ex,by,br*.78f,Color.valueOf("2a0e10"),a);centerText(b,"E",ex-br,by-br,br*2,br*2,br*1.1f,RED,a,true);}
+   if(elite){float ex=q[0]+s*.42f;disc(b,ex,by,br,RED,a);disc(b,ex,by,br*.78f,Color.valueOf("2a0e10"),a);centerText(b,"E",ex-br,by-br,br*2,br*2,br*1.1f,RED,a,true);}
   }
   for(Runnable lb:labels)lb.run();
   if(hoverN[0]!=null){MapNode hn=hoverN[0];float[] q=hoverQ[0];float s=hoverS[0];OpponentSpec hd=hn.deck==null?null:specById(hn.deck);   // tooltip: what waits there
@@ -3705,6 +3720,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    Btn enter=button(sel.floor==15?"Final gate":"Take this path",px-4,12,pw+8,24,()->enterNode(r,sel));enter.gold=true;
   }
   button("Edit deck",W-86-80,H-22,74,16,()->showRunDeck(r));   // top right next to Settings, like on the run screen (user 2026-10-18)
+  button("Main menu",W-12-Math.max(112,W*.235f)-96,12,84,18,()->{save();mainMenu=true;rebuild();});   // run stays saved: "Continue run" (user 2026-12-07); bottom row, the title needs the top (smoke test 2026-12-07)
   button("Settings",W-86,H-22,74,16,this::openDisplay);
  }
  private void buildTreasure(Run r){
@@ -3865,6 +3881,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   Btn fight=button("FIGHT",W-130,10,118,24,this::startRound);fight.gold=true;maybeGuide("run");
   button("Settings",W-86,H-22,74,16,this::openDisplay);   // top right on the run screen (user 2026-10-16)
   button("Edit deck",W-86-80,H-22,74,16,()->showRunDeck(r));   // top right next to Settings, small (user 2026-10-17)
+  button("Main menu",W-86-160,H-22,74,16,()->{save();mainMenu=true;rebuild();});   // run stays saved: "Continue run" (user 2026-12-07)
   button("Abandon run",12,10,90,18,()->confirm("Abandon run?","The run ends with "+r.wins+(r.wins==1?" win":" wins")+" and "+r.ruhm+" Glory. Unlocks and points are awarded as for a loss.","Abandon","Keep playing",this::endRun));
  }
  // ------------------------------------------------------------------ dungeon routes and permanent boss achievements
@@ -3954,7 +3971,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   }
   return new ArrayList<>(ids);
  }
- static int enemyStartingLife(Run r){int life=enemyLife(r.round);for(String id:encounterCurseIds(r)){Curse c=curse(id);if(c!=null)life+=c.enemyLife();}return life;}
+ static int enemyStartingLife(Run r){int life=enemyLife(r);for(String id:encounterCurseIds(r)){Curse c=curse(id);if(c!=null)life+=c.enemyLife();}return life;}
  static String pathCurseEffect(Curse c){return switch(c.id()){
   case "thin_hand"->"You start with one fewer card.";
   case "empty_hand"->"You start with two fewer cards.";
@@ -4139,11 +4156,16 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   if(d.commander!=null){PaperCard leader=paper(d.commander);if(leader!=null)out.getOrCreate(DeckSection.Commander).add(leader,1);}   // bosses play with a commander (user 2026-10-16)
   return out;
  }
- static int opponentStartCards(Run r){return r.cursed&&r.round==15?10:7;}
+ static int opponentStartCards(Run r){
+  if(r.cursed&&r.round==15)return 10;
+  if(easyFloor(r)){OpponentSpec d=opponentSpec(r);if(d!=null&&(d.id.contains("elves")||d.id.contains("-elf")||d.id.contains("zombie")))return 6;}   // zombie + elf decks were too strong (user 2026-12-07)
+  return 7;
+ }
  static List<String> boons(Run r){
   OpponentSpec d=opponentSpec(r);List<String> out=new ArrayList<>();
-  if(r.round>=8||r.round==5)if(d.boons!=null)out.addAll(Arrays.asList(d.boons));
-  if(r.round==10)out.add("Mind's Eye");
+  if(!easyFloor(r)){   // Normal: no head-start cards before floor 11
+   if(r.round>=8||r.round==5)if(d.boons!=null)out.addAll(Arrays.asList(d.boons));
+   if(r.round==10)out.add("Mind's Eye");}
   if(r.cursed&&r.round==15)out.add("Thought Vessel");
   for(String n:out)if(paper(n)==null)throw new IllegalStateException("Missing opponent boon: "+n);
   return out;
@@ -4193,6 +4215,11 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  // curve instead of a straight line (user 2026-10-16: early floors too hard): 15,16,17,19,30(boss),25,28,31,34,43(boss),42,46,51,55,65(boss)
  static int enemyLife(int round){return 15+Math.round(45f*(float)Math.pow((Math.max(1,round)-1)/(float)(MAX_ROUNDS-1),1.5))+(round==5?8:round%5==0?5:0);}   // first boss 30 life (user 2026-10-17)
  static int enemyBonus(int round){return enemyLife(round)-LIFE;}
+ /** Normal difficulty (user 2026-12-07 "mach die ersten 10 level etwas einfacher"): floors 1-10 with 20 % less enemy life;
+  *  Hard = the old balance, unlocked after one cleared run */
+ static boolean easyFloor(Run r){return r!=null&&!r.hard&&r.round<=10;}
+ static int enemyLife(Run r){int l=enemyLife(r.round);return easyFloor(r)?Math.round(l*.8f):l;}
+ static boolean hardAvailable(Profile p){if(p.hardUnlocked)return true;for(int v:p.best.values())if(v>=MAX_ROUNDS)return true;return false;}
  /** opponents get stronger with the round (by adventure life), every fifth round is a boss */
  static final java.util.regex.Pattern WEAK_FOES=java.util.regex.Pattern.compile(
   "(?i)apprentice|novice|initiate|acolyte|squire|recruit|peasant|farmer|villager|beggar|urchin|pickpocket|cutpurse|young|student|trainee|militia");
@@ -4201,7 +4228,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   try{return opponentSpec(r).enemy;}finally{r.opponent=previous;}
  }
  static EffectData encounterEnemyEffect(Run r){
-  EffectData bonus=new EffectData();bonus.name="Rogue Level "+r.round;bonus.lifeModifier=enemyBonus(r.round);bonus.changeStartCards=opponentStartCards(r)-7;
+  EffectData bonus=new EffectData();bonus.name="Rogue Level "+r.round;bonus.lifeModifier=enemyLife(r)-LIFE;bonus.changeStartCards=opponentStartCards(r)-7;
   List<String> boons=boons(r);if(!boons.isEmpty())bonus.startBattleWithCard=boons.toArray(new String[0]);
   EffectData cursed=new EffectData();cursed.name="Curse";List<String> curseCards=new ArrayList<>();
   if(bonus.startBattleWithCard!=null)curseCards.addAll(Arrays.asList(bonus.startBattleWithCard));
@@ -4217,7 +4244,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  }
  private void startRound(){
   Run r=profile().run;if(r==null)return;
-  if(r.round>runLimit(r)){r.completed=true;save();endRun();return;}
+  if(r.round>runLimit(r)){r.completed=true;profile().hardUnlocked=true;save();endRun();return;}
   if(routedRound(r.round)&&!routeReady(r)){rebuild();return;}
   if(mapActive(r)&&currentNode(r)==null){rebuild();return;}
   r.opponent=opponentSpec(r).enemy;
@@ -4285,7 +4312,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    if(won%5==0&&won<15){Profile pr=profile();pr.packageRerolls++;toast("Boss beaten - you earned a package reroll ("+pr.packageRerolls+", kept over runs).");}   // one reroll per boss (user 2026-10-18)
    creditBossGold(profile(),r,r.round);
    r.wins++;r.ruhm+=r.round;r.round++;updateCommanderAchievements(profile());
-   if(r.wins>=runLimit(r)){r.completed=true;save();endRun();return;}r.phase="package";r.offers=makeOffers(r);if(r.offers.isEmpty())afterReward(r);
+   if(r.wins>=runLimit(r)){r.completed=true;profile().hardUnlocked=true;save();endRun();return;}r.phase="package";r.offers=makeOffers(r);if(r.offers.isEmpty())afterReward(r);
    if(r.cursed&&(won==5||won==10||won==14)){r.curseOptions=curseOffer(r,won>=10);if(!r.curseOptions.isEmpty())r.phase="curse";}   // + one before the final boss
    save();rebuild();}
   else{r.lost=true;if(r.round%5==0&&bossVoiceId(r.opponent)!=null){long ms=bossVoice(r.opponent,"victory",0);voiceLater(r.commander,"defeat",ms+500);}else voice(r.commander,"defeat");endRun();}
@@ -4586,7 +4613,8 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   root.addActor(new Painter((b,a)->{
    text(b,head+" REWARD",13,H()-7,15,Color.BLACK,a*.6f,W()-120,Align.left,true);
    text(b,head+" REWARD",12,H()-6,15,color,a,W()-120,Align.left,true);
-   text(b,"Victory in round "+(r.round-1)+"! Choose one run-only package.  "+tx("Click","Tap")+" a card for a closer look.",12,H()-24,6.5f,DIM,a,W()-24,Align.left,false);
+   {String st="Victory in round "+(r.round-1)+"! Choose one run-only package.  "+tx("Click","Tap")+" a card for a closer look.";float sw=W()*.48f-14;   // up to the reroll buttons (smoke test 2026-12-07: it ran under "Buy reroll")
+    text(b,st,12,H()-24,fitSingleLine(st,6.5f,sw,false),DIM,a,sw,Align.left,false);}
    String rule=rewardRule(tier,r.wins)+(skipBonusKept(r)?(rewardRule(tier,r.wins).isEmpty()?"":"   ·   ")+"Your skip bonus ("+upgradeCount(r)+" "+rewardLabel(rewardTier(r))+(upgradeCount(r)>1?" options":" option")+") is kept for the next reward.":"");
    float rw=W()-120-122-12-6;
    if(skipBonusKept(r)&&fitSingleLine(rule,5.8f,rw,false)<5f)rule="Your skip bonus ("+upgradeCount(r)+" "+rewardLabel(rewardTier(r))+(upgradeCount(r)>1?" options":" option")+") is kept for the next reward.";   // too long for one line: the kept bonus matters more

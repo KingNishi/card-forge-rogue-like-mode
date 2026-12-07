@@ -62,8 +62,9 @@ public final class ArenaBattleHudMod {
   float avOff=mirror&&avBand?l.avatarSize()+24*scale:0;   // the zone row / hand buttons start right of a left-hand portrait
   p.getAvatar().setBounds(l.avatarX(),l.avatarY(),l.avatarSize(),l.avatarSize());
   ((FDisplayObject)member(p,"lblLife")).setBounds(l.avatarX()+l.avatarSize()/2-50*scale,l.lifeY(),100*scale,LIFE*scale-2*scale);
+  ZoneScroll zs=zoneScrolls.get(p);if(zs==null){zs=p.add(new ZoneScroll(p));zoneScrolls.put(p,zs);}zs.place();   // scroll bar under an open graveyard / exile row (user 2026-12-07)
   CmdDamage cd=cmdDamage.get(p);if(cd==null){cd=p.add(new CmdDamage(p));cmdDamage.put(p,cd);}   // commander damage on top of the portrait (user 2026-11-14)
-  cd.setBounds(l.avatarX()+l.avatarSize()*.18f,l.avatarY()+4*scale,l.avatarSize()*.64f,Math.max(18*scale,l.avatarSize()*.16f));
+  cd.setBounds(l.avatarX()+l.avatarSize()*.05f,l.avatarY()+4*scale,l.avatarSize()*.9f,Math.max(18*scale,l.avatarSize()*.16f));
   float manaW=65*scale,manaX=mirror?w-manaW-18*scale:l.avatarX()-manaW-18*scale,phaseW=Math.max(120,Math.min(w*.32f,manaX-12*scale-w*.45f));
   // the per-player phase strips (UP DR M1 ...) are gone: the turn plaque in the middle shows every step
   p.getPhaseIndicator().setBounds(manaX-12*scale-phaseW,l.bandY(),0,0);p.getPhaseIndicator().setVisible(false);
@@ -280,7 +281,7 @@ public final class ArenaBattleHudMod {
    forge.game.player.PlayerView player=(forge.game.player.PlayerView)avatarPlayer.get(avatar);
    if(player!=null&&player.isAI()){   // the portrait registered for this opponent (Rogue: our own enemy art, never Forge's avatar)
     Object own=((Map<?,?>)forge.Forge.getAssets().avatarImages()).get(player.getLobbyPlayerName());
-    return own instanceof forge.assets.FImage f?f:original;}
+    if(own instanceof forge.assets.FImage f)return f;}   // no own portrait: the commander's art like a human seat (user 2026-12-02 "wieso haben die ais immer die gleichen bilder")
    if(!bars())return original;
    if(player==null)return original;
    List<CardView> commanders=player.getCommanders();if(commanders==null||commanders.isEmpty())return original;
@@ -802,26 +803,76 @@ public final class ArenaBattleHudMod {
  private static final Map<VPlayerPanel,LogButton> logButtons=new WeakHashMap<>();
  /** opens / closes the game log; a small parchment scroll as icon (user 2026-10-16: "Log Button mit einer Schriftrolle") */
  private static final Map<VPlayerPanel,CmdDamage> cmdDamage=new WeakHashMap<>();
+ private static final Map<VPlayerPanel,ZoneScroll> zoneScrolls=new WeakHashMap<>();
+ /** thin scroll bar along the bottom of an open zone row (graveyard, exile, flashback ... - not the hand) when it holds more
+  *  cards than fit (user 2026-12-07 "lets add a scroll bar to the graveyard"): drag the thumb or click the track */
+ static final class ZoneScroll extends FDisplayObject{
+  private final VPlayerPanel panel;
+  ZoneScroll(VPlayerPanel panel){this.panel=panel;}
+  forge.toolbox.FScrollPane area(){
+   try{var t=panel.getSelectedTab();if(t==null)return null;
+    if(t.getDisplayArea() instanceof VZoneDisplay z&&z.getZoneType()!=ZoneType.Hand&&z.isVisible()&&z.getMaxScrollLeft()>1)return z;}catch(Throwable ignored){}
+   return null;
+  }
+  /** along the lower edge of the open row; invisible (no touches taken) while nothing has to scroll */
+  void place(){
+   var a=area();if(a==null){setVisible(false);return;}
+   float h=Math.max(10,Math.min(22,a.getHeight()*.07f));
+   setBounds(a.getLeft()+h,a.getTop()+a.getHeight()-h-2,Math.max(20,a.getWidth()-2*h),h);setVisible(true);
+  }
+  float[] thumb(forge.toolbox.FScrollPane a){
+   float w=getWidth(),total=a.getScrollWidth(),view=a.getWidth();
+   float tw=Math.max(getHeight()*2.5f,w*Math.min(1,view/Math.max(1,total))),max=a.getMaxScrollLeft();
+   return new float[]{max<=0?0:(w-tw)*a.getScrollLeft()/max,tw};
+  }
+  void scrollTo(float x){var a=area();if(a==null)return;float[] t=thumb(a);float max=a.getMaxScrollLeft();
+   float f=Math.max(0,Math.min(1,(x-t[1]/2)/Math.max(1,getWidth()-t[1])));a.setScrollLeft(f*max);Gdx.graphics.requestRendering();}
+  @Override public boolean tap(float x,float y,int count){scrollTo(x);return true;}
+  @Override public boolean pan(float x,float y,float dx,float dy,boolean moreVertical){scrollTo(x);return true;}
+  @Override public boolean panStop(float x,float y){return true;}
+  @Override public void buildTouchListeners(float x,float y,List<FDisplayObject> listeners){if(area()!=null)super.buildTouchListeners(x,y,listeners);}
+  @Override public void draw(Graphics g){
+   var a=area();if(a==null)return;place();
+   float w=getWidth(),h=getHeight(),r=h/2;float[] t=thumb(a);
+   g.fillRoundRect(new Color(.04f,.05f,.08f,.70f),0,0,w,h,r);
+   g.fillRoundRect(isHovered()?Color.valueOf("ffe08a"):Color.valueOf("d8b45a"),t[0]+1,1,t[1]-2,h-2,r-1);
+  }
+ }
  /** "7/21" with crossed swords on top of a portrait: the most damage this player took from one enemy commander
   *  (21 loses the game); gold, red from 15 on; only when an enemy has a commander (user 2026-11-14) */
  static final class CmdDamage extends FDisplayObject{
   private final VPlayerPanel panel;
   CmdDamage(VPlayerPanel panel){this.panel=panel;}
   @Override public void buildTouchListeners(float x,float y,List<FDisplayObject> listeners){}   // display only: taps go to the portrait
+  /** every seat its own colour (user 2026-12-02 "einfach eine farbe zuweisen fuer jeden spieler und das dann klein tracken") */
+  static final Color[] SEAT={Color.valueOf("4da3ff"),Color.valueOf("ff6b5a"),Color.valueOf("5ed17d"),Color.valueOf("c27dff")};
+  static Color seat(GameView g,forge.game.player.PlayerView p){int i=0;for(var o:g.getPlayers()){if(o==p||o.getId()==p.getId())return SEAT[i%SEAT.length];i++;}return Color.GRAY;}
   int damage(){
    GameView g=game();var me=panel.getPlayer();if(g==null||me==null)return -1;int best=-1;
    for(var other:g.getPlayers()){if(other==me||other.getCommanders()==null)continue;
     for(CardView c:other.getCommanders())if(c!=null)best=Math.max(best,me.getCommanderDamage(c));}
    return best;
   }
+  /** this seat's colour dot, then one small chip per enemy commander that hit it, in that player's colour */
   @Override public void draw(Graphics g){
-   int d;try{d=damage();}catch(Throwable t){return;}if(d<0)return;
-   float w=getWidth(),h=getHeight(),r=h/2,lw=Math.max(1.2f,h*.08f);
-   Color edge=d>=15?ENEMY:MINE,ink=d>=15?Color.valueOf("ff8a7a"):Color.valueOf("f2cf63");
-   g.fillRoundRect(edge,0,0,w,h,r);g.fillRoundRect(new Color(.04f,.05f,.08f,.92f),lw,lw,w-2*lw,h-2*lw,r-lw);
-   float a=h*.22f,cx=h*.62f,cy=h/2,sw=Math.max(1.2f,h*.08f);   // crossed swords
-   g.drawLine(sw,ink,cx-a,cy-a,cx+a,cy+a);g.drawLine(sw,ink,cx+a,cy-a,cx-a,cy+a);
-   String t=d+"/21";g.drawText(t,fit(t,w-h*1.3f,h*.72f),ink,h*1.15f,0,w-h*1.3f,h,false,com.badlogic.gdx.utils.Align.center,true);
+   try{
+    GameView game=game();var me=panel.getPlayer();if(game==null||me==null)return;
+    float w=getWidth(),h=getHeight(),r=h/2,lw=Math.max(1f,h*.08f);
+    List<Object[]> chips=new ArrayList<>();
+    for(var other:game.getPlayers()){if(other==me||other.getCommanders()==null)continue;int d=0;
+     for(CardView c:other.getCommanders())if(c!=null)d=Math.max(d,me.getCommanderDamage(c));
+     if(d>0)chips.add(new Object[]{seat(game,other),d});}
+    float dot=h,x=0;   // own colour
+    g.fillCircle(new Color(.04f,.05f,.08f,.92f),dot/2,h/2,dot/2);g.fillCircle(seat(game,me),dot/2,h/2,dot/2-lw*1.6f);
+    x=dot+h*.18f;
+    if(chips.isEmpty())return;
+    float cw=Math.min(h*1.7f,(w-x)/chips.size()-h*.12f);
+    for(Object[] c:chips){Color col=(Color)c[0];int d=(Integer)c[1];boolean deadly=d>=15;
+     g.fillRoundRect(deadly?ENEMY:col,x,0,cw,h,r);g.fillRoundRect(new Color(.04f,.05f,.08f,.92f),x+lw,lw,cw-2*lw,h-2*lw,r-lw);
+     g.fillCircle(col,x+h*.42f,h/2,h*.2f);
+     String t=String.valueOf(d);g.drawText(t,fit(t,cw-h*.8f,h*.74f),deadly?Color.valueOf("ff8a7a"):Color.WHITE,x+h*.7f,0,cw-h*.8f,h,false,com.badlogic.gdx.utils.Align.center,true);
+     x+=cw+h*.12f;}
+   }catch(Throwable t){}
   }
  }
  static final class LogButton extends FDisplayObject{
@@ -877,12 +928,19 @@ public final class ArenaBattleHudMod {
    if(buttonCommand==null){buttonCommand=forge.toolbox.FButton.class.getDeclaredField("command");buttonCommand.setAccessible(true);}
    forge.toolbox.FEvent.FEventHandler original=(forge.toolbox.FEvent.FEventHandler)buttonCommand.get(ok);if(original==null)return;
    askWrapped.put(ok,true);
+   final var prompt=pr;
    ok.setCommand(e->{
-    if(!askCombat()){original.handleEvent(e);return;}
+    if(!askCombat()||!passingPriority(prompt)){original.handleEvent(e);return;}
     forge.toolbox.FOptionPane.showConfirmDialog(BattleUiSettings.tr("Are you sure you want to end your main phase 1 and start the combat phase?"),BattleUiSettings.tr("Start the combat phase?"),
      BattleUiSettings.tr("Start combat"),BattleUiSettings.tr("Stay in main phase"),true,yes->{if(Boolean.TRUE.equals(yes))original.handleEvent(e);});
    });
   }catch(Throwable t){System.err.println("[CombatAsk] "+t);}
+ }
+ /** only the "pass priority" prompt (OK + End Turn) ends the phase: paying mana shows "Auto" on the same OK button, and
+  *  that must pay, not ask about combat (user 2026-12-07 bug "wenn ich auf auto clicke kommt das start ...") */
+ static boolean passingPriority(VPrompt pr){
+  try{var c=pr.getBtnCancel();if(c==null||!c.isVisible())return false;String t=c.getText();
+   return t!=null&&(t.equalsIgnoreCase(forge.Forge.getLocalizer().getMessage("lblEndTurn"))||t.equalsIgnoreCase("End Turn"));}catch(Throwable t){return false;}
  }
  static boolean askCombat(){
   try{if(!BattleUiSettings.confirmCombat()||SkipButton.active)return false;
