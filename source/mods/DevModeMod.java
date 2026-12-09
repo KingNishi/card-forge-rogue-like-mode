@@ -453,7 +453,20 @@ public final class DevModeMod {
       List<String> names=new ArrayList<>();for(var c:pl.getCardsIn(z))names.add(c.getName()+(c.isTapped()?"(T)":""));
       sb.append("  ").append(z).append(" ").append(names.size()).append(": ").append(String.join(", ",names)).append('\n');}}
     sb.append("stack ").append(game.getStack().size()).append('\n');
+    for(forge.game.player.Player pl:game.getPlayers())   // long test (2026-12-09): zone sizes + game result
+     sb.append("zones ").append(pl==me?"ME":"AI").append(" graveyard ").append(pl.getCardsIn(forge.game.zone.ZoneType.Graveyard).size()).append(" exile ").append(pl.getCardsIn(forge.game.zone.ZoneType.Exile).size()).append(" library ").append(pl.getCardsIn(forge.game.zone.ZoneType.Library).size()).append('\n');
+    sb.append("autoplay ").append(autoplay).append(" controller ").append(me.getController().getClass().getSimpleName()).append('\n');
+    if(game.isGameOver()&&game.getOutcome()!=null){var o=game.getOutcome();sb.append("over ").append(o.getWinCondition()).append(" winner ").append(o.isDraw()?"draw":o.getWinningLobbyPlayer()==null?"-":o.getWinningLobbyPlayer().getName()).append(" turns ").append(o.getLastTurnNumber()).append('\n');}
     return sb.toString();}
+   case "autoplay"->{boolean on=!"off".equals(q.getOrDefault("value",q.getOrDefault("on","on")));return autoplay(on);}
+   case "autopass"->{h.autoPassUntilEndOfTurn();return "auto-pass until end of turn";}
+   case "exile"->{   // n copies of a card into a player's exile (HUD scroll bar test)
+    String name=q.get("card");forge.item.PaperCard pc=name==null?null:forge.model.FModel.getMagicDb().getCommonCards().getCard(name);
+    if(pc==null)return "unknown card: "+name;int cnt=Integer.parseInt(q.getOrDefault("count","1"));
+    forge.util.ThreadUtil.invokeInGameThread(()->{for(int i=0;i<cnt;i++){forge.game.card.Card c=forge.game.card.Card.fromPaperCard(pc,who);game.getAction().exile(c,null,null);}});
+    return cnt+"x "+pc.getName()+" -> exile of "+who.getName();}
+   case "draw"->{   // the game ends as a draw exactly like the loop guard's "Quit (draw)" (test of the draw result screen, 2026-12-09)
+    forge.util.ThreadUtil.invokeInGameThread(()->{var ps=game.getPlayers();for(int i=0;i<ps.size();i++)ps.get(i).intentionalDraw();game.setGameOver(forge.game.GameEndReason.Draw);});return "draw";}
    case "win","lose"->{final forge.game.player.Player loser="win".equals(action)?foe:me;
     forge.util.ThreadUtil.invokeInGameThread(()->{loser.setLife(0,null);game.getAction().checkStateEffects(true);});return action+" (life of "+loser.getName()+" set to 0)";}
    case "dialog"->{   // swipe the open choice dialog away (down) or back (up) - tests "Back to the choice" (2026-10-18)
@@ -488,8 +501,37 @@ public final class DevModeMod {
      else game.getAction().moveToPlay(c,who,null,null);
      game.getAction().checkStateEffects(true);});
     return pc.getName()+" -> "+action+" of "+who.getName();}
-   default->{return "actions: info, win, lose, mana, lands, life (who, value), hand|battlefield|graveyard (who, card)";}
+   default->{return "actions: info, win, lose, mana, lands, life (who, value), hand|battlefield|graveyard (who, card), exile (who, card, count), autoplay (value=on|off), autopass";}
   }
+ }
+ // ------------------------------------------------------------------ autoplay (long test 2026-12-09)
+ /** dev only: the AI plays for the human (like Mindslaver: an extra PlayerControllerAi on top of Player.controlledBy, master =
+  *  the player himself, so isAI()/the GUI controller stay human). A watcher attaches it to every new game while autoplay is on
+  *  and releases a human input that was already waiting when the AI took over (OK first, then Cancel). */
+ static volatile boolean autoplay;static Thread autoThread;static Object autoInput;static long autoSince;static int autoTries;
+ static String autoplay(boolean on){
+  autoplay=on;
+  if(on&&autoThread==null){autoThread=new Thread(()->{while(true){try{Thread.sleep(400);if(autoplay)autoTick();}catch(Throwable t){System.out.println("[dev] autoplay: "+t);}}},"dev-autoplay");autoThread.setDaemon(true);autoThread.start();}
+  if(!on){try{var ui=forge.screens.match.MatchController.instance;
+   if(ui!=null&&ui.getGameController() instanceof forge.player.PlayerControllerHuman h&&h.getPlayer().getController() instanceof forge.ai.PlayerControllerAi)h.getPlayer().removeController(h.getPlayer());}catch(Throwable t){return "autoplay off ("+t+")";}}
+  return "autoplay "+(on?"on":"off");
+ }
+ static void autoTick(){
+  var ui=forge.screens.match.MatchController.instance;if(ui==null||ui.getGameView()==null)return;
+  if(!(ui.getGameController() instanceof forge.player.PlayerControllerHuman h))return;
+  forge.game.Game g=h.getGame();if(g==null||g.isGameOver())return;
+  forge.game.player.Player me=h.getPlayer();if(me==null||!g.getPlayers().contains(me))return;
+  if(!(me.getController() instanceof forge.ai.PlayerControllerAi)){
+   me.addController(g.getNextTimestamp(),me,new forge.ai.PlayerControllerAi(g,me,me.getLobbyPlayer()),false);
+   System.out.println("[dev] autoplay: the AI plays for "+me.getName()+" (game "+g.getId()+")");}
+  Object in=h.getInputQueue()==null?null:h.getInputQueue().getInput();
+  if(in==null){autoInput=null;return;}
+  long now=System.currentTimeMillis();
+  if(in!=autoInput){autoInput=in;autoSince=now;autoTries=0;return;}
+  if(now-autoSince<1500L*(autoTries+1))return;
+  final boolean ok=autoTries%2==0;autoTries++;
+  System.out.println("[dev] autoplay: release waiting input "+in.getClass().getSimpleName()+(ok?" (OK)":" (Cancel)"));
+  Gdx.app.postRunnable(()->{try{if(ok)h.selectButtonOk();else h.selectButtonCancel();}catch(Throwable t){System.out.println("[dev] autoplay release: "+t);}});
  }
 
  // ------------------------------------------------------------------ jpeg

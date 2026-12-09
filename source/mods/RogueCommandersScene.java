@@ -78,7 +78,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  static final String ROOT=root(),DIR=ROOT+"_mods/rogue-commanders/",BOARDS=ROOT+"_mods/arena-boards/boards/";
  static final int LIFE=30,DECK=70,MAX_DECK=99,MAX_ROUNDS=15;   // Rogue decks: 70-99 cards + commander (user, 2026-10-15)
  static final int UNLOCK_PERCENT=97;   // +10 % faster heirloom / signature unlocks (user 2026-10-17: 80 -> 88; 2026-10-18 again +10 %: 88 -> 97)
- static final double COST=3.0,TARGET_HOURS=20,TARGET_SHARE=1.0;   // all heirlooms in ~20-30 h of play (user 2026-10-18: "20-30 Stunden alle Unlocks ist okay, das Spiel ist in Beta"); was 80 % in 40 h   // half as many unlocks per run (user, 2026-10-14)
+ static final double COST=6.0,TARGET_HOURS=20,TARGET_SHARE=1.0;   // all heirlooms in ~20-30 h of play (user 2026-10-18: "20-30 Stunden alle Unlocks ist okay, das Spiel ist in Beta"); was 80 % in 40 h   // half as many unlocks per run (user, 2026-10-14)
  static final String[] BASIC_NAMES={"Plains","Island","Swamp","Mountain","Forest"};
  static final String COLORS="WUBRG";
  static final Map<String,String> BOARD=Map.of("Y'shtola, Night's Blessed","MID_Mobile","Teval, the Balanced Scale","KHM_Mobile",
@@ -98,12 +98,12 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  /** one card over all runs: taken from rewards, runs + duels in the deck, wins, times played (cast or land drop) */
  static class CardStat{int taken,runs,games,wins,played;}
  static class Run{List<CardRef> roomShop;List<String> roomShopBought,eliteCards;boolean shopsPlaced,eliteSpoilsPending;   /* shop room + elite spoils (user 2026-11-05) */Set<String> statCards;   /* cards whose run count went up this run (card history) */int storyAct;List<MapNode> map;int mapPos=-1,mapVersion,eliteBonus,extraWins;List<Integer> mapPath=new ArrayList<>();boolean eliteFight,extraFight;String extraDeck,treasureCard;String commander,opponent,phase="fight";long seed,duelStart,lastAchievementDuel;int rewardTier,skippedRewards,rewardSchema;boolean skippedThirteen;int round=1,wins,ruhm,bosses,perfect,fast,close,legendary,epic,lifeSource,marathon,cmdrKill,poison,mill,altWin,overkill,mulligan,storm,army,noCommander,heirlooms,quickWin,longWin;int routeCurseRound;Map<String,String> routeCurses;int routeRound;String routeChoice;List<String> routeOptions;boolean routeConfirmed;boolean lost,completed,cursed,trueRogue,hard;int life,branchSide=-1,branchSegment=-1,encounters,forcedTier=-1;String encounter,nextFightPenalty;boolean bonusEpicPending,bonusEpicReady;List<String> encounterTypes=new ArrayList<>(),lastUsed=new ArrayList<>();EffectData savedBlessing;List<String> curses=new ArrayList<>(),curseOptions=new ArrayList<>(),offered=new ArrayList<>();
-  List<String> deck=new ArrayList<>(),picked=new ArrayList<>(),added=new ArrayList<>(),bench=new ArrayList<>(),lastPackage=new ArrayList<>();List<Offer> offers=new ArrayList<>();List<String> selectedPackages,chosenPackages,shopBought;List<CardRef> shopStock;int shopRound,shopRerolls,shopCatalogVersion,creditedBossGold,goldEarned;int packageRerolls,rerollSalt,rewardUpgrades;List<String> rerollAvoid;}
+  List<String> deck=new ArrayList<>(),picked=new ArrayList<>(),added=new ArrayList<>(),bench=new ArrayList<>(),lastPackage=new ArrayList<>();List<Offer> offers=new ArrayList<>();List<String> selectedPackages,chosenPackages,shopBought;List<CardRef> shopStock;int shopRound,shopRerolls,shopCatalogVersion,creditedBossGold,goldEarned;int packageRerolls,rerollSalt,rewardUpgrades;List<String> rerollAvoid;List<String> relics,relicOptions,roomRelics;int gold=START_GOLD;   /* run Gold, Slay the Spire style */}
  /** cards of this run that are not in the run deck right now (old saves have no bench yet) */
  static List<String> bench(Run r){if(r.bench==null)r.bench=new ArrayList<>();return r.bench;}
  static class ScoreLine{String label,detail;int points;ScoreLine(){}ScoreLine(String label,String detail,int points){this.label=label;this.detail=detail;this.points=points;}}
  static class Result{String commander,rank,dungeonNotice;boolean dungeonNoticeSeen,storySeen;int wins,ruhm,score,previousBest,progressionEarned;boolean record,completed;List<String> unlocked=new ArrayList<>(),signature=new ArrayList<>(),skins=new ArrayList<>();List<ScoreLine> lines=new ArrayList<>();}
- static class Profile{Set<String> tutorialsSeen,huntSeeded;boolean lastRunFailed,storyOff,packagesExplained,battleTourDone;Map<String,List<String>> neutralFavorites,huntLists,packageHidden;String playerName;Map<String,Map<String,String>> forgeAchievements=new HashMap<>();int voiceVolume=100;String monitorKey;   /* Settings > Display: the monitor to play on (tester 2026-10-19) */Map<String,Integer> packagePicks=new HashMap<>(),packageTaken=new HashMap<>();   /* package statistics over all runs (user 2026-10-18) */Map<String,CardStat> cardStats=new HashMap<>();   /* card history over all runs (user 2026-10-19) */int version=4,counter,runs,totalWins,progressionPoints,goldBalance,packageRerolls;long sacrificedPermanents,artifactCreaturesCast,artifactsCast;boolean artifactCounterMigrated;boolean bossOneDefeated,bossTenDefeated,bossDrainKill;List<String> packageUnlocks=new ArrayList<>(),achievements=new ArrayList<>();Map<String,List<String>> packageChoices=new HashMap<>();Map<String,List<String>> neutralExcluded=new HashMap<>();Map<String,Integer> starterSchema=new HashMap<>();   /* saved decks migrated to this starter version */long activeMs;double carry;
+ static class Profile{Set<String> tutorialsSeen,huntSeeded;boolean lastRunFailed,storyOff,packagesExplained,battleTourDone;Map<String,List<String>> neutralFavorites,huntLists,packageHidden;String playerName;Map<String,Map<String,String>> forgeAchievements=new HashMap<>();int voiceVolume=100;String monitorKey;   /* Settings > Display: the monitor to play on (tester 2026-10-19) */Map<String,Integer> packagePicks=new HashMap<>(),packageTaken=new HashMap<>();   /* package statistics over all runs (user 2026-10-18) */Map<String,CardStat> cardStats=new HashMap<>();   /* card history over all runs (user 2026-10-19) */int version=4,counter,runs,totalWins,progressionPoints,goldBalance,packageRerolls;long sacrificedPermanents,artifactCreaturesCast,artifactsCast;boolean artifactCounterMigrated;boolean bossOneDefeated,bossTenDefeated,bossDrainKill;List<String> packageUnlocks=new ArrayList<>(),achievements=new ArrayList<>();Map<String,List<String>> packageChoices=new HashMap<>();Map<String,List<String>> neutralExcluded=new HashMap<>();Map<String,Integer> starterSchema=new HashMap<>();   /* saved decks migrated to this starter version */long activeMs;double carry;List<String> relicsUnlocked;   /* relics open for runs (user 2026-12-09) */boolean favorMerged;List<String> metaShop,metaShopBought;long metaShopSeed;Map<String,List<String>> metaShopBy,shrineUnlocks;int shrineRerolls;Map<String,Integer> shrineRerollCount;   /* free Shrine rerolls: +1 per run that reaches the 2nd boss (user 2026-12-09) */   /* Divine Favor = only meta currency + the Shrine outside runs (user 2026-12-09) */
   List<String> general=new ArrayList<>(),unlockOrder=new ArrayList<>();Map<String,List<String>> signature=new HashMap<>(),loadout=new HashMap<>();
   Map<String,Integer> best=new HashMap<>(),bestScore=new HashMap<>();Map<String,String> commanderArt=new HashMap<>();Run run;Result result;String selected;boolean cursesUnlocked,cursesOn,trueRogueOn,trueRogueWarned,reachedFinalBoss,trueRogueBossOne;boolean hardUnlocked,hardOn,legacyRoster;   /* difficulty (user 2026-12-07): Normal for everybody, Hard after one cleared run */long elvesRemoved,graveyardPlays,creaturesSacrificed;boolean killedAngel,killedDemon,killedDragon;long landsDestroyed;long castWhite,castBlue,castRed,castGreen;List<String> recentOffers=new ArrayList<>();int bestScoreAll;}
 
@@ -166,10 +166,11 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    try{content=GSON.fromJson(Files.readString(new File(DIR+"content.json").toPath(),StandardCharsets.UTF_8),Content.class);}
    catch(Exception e){System.err.println("[Rogue] content: "+e);content=null;}
    if(content==null)content=new Content();
-   if(content.commanders==null)content.commanders=new Cmd[0];if(content.generic==null)content.generic=new Generic[0];
+   if(content.commanders==null)content.commanders=new Cmd[0];content.commanders=rosterOrder(content.commanders);if(content.generic==null)content.generic=new Generic[0];
    if(content.unlocks==null)content.unlocks=new CardRef[0];if(content.legendary==null)content.legendary=new CardRef[0];
    refs=new HashMap<>();
    for(CardRef r:content.unlocks){r.s=switch(r.tier==null?"":r.tier){case "stark"->75;case "gut"->65;default->55;};refs.put(r.n,r);}
+   content.unlocks=withMetaLegendary(content.unlocks);for(CardRef r:content.unlocks)if("legendary".equals(r.tier)){r.s=85;refs.put(r.n,r);}
    for(CardRef r:content.legendary)refs.putIfAbsent(r.n,r);
    for(Generic g:content.generic)for(CardRef r:g.cards)refs.putIfAbsent(r.n,r);
    Set<String> available=new HashSet<>(refs.keySet());for(Cmd c:content.commanders){available.add(c.name);available.addAll(Arrays.asList(c.starter));available.addAll(Arrays.asList(c.lands));for(CardRef x:c.specific)available.add(x.n);for(Theme t:c.themes)for(CardRef x:t.cards)available.add(x.n);}
@@ -315,7 +316,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  }
  static List<String> unlockedFor(Cmd c){List<String> out=heirloomsFor(c);for(String s:signaturesFor(c))if(!out.contains(s))out.add(s);return out;}
  /** general heirlooms (shared pool) that fit this commander's colours */
- static List<String> heirloomsFor(Cmd c){List<String> out=new ArrayList<>();for(CardRef r:content().unlocks)if(profile().general.contains(r.n)&&fits(r.c,c.colors))out.add(r.n);return out;}
+ static List<String> heirloomsFor(Cmd c){List<String> out=new ArrayList<>();for(CardRef r:content().unlocks)if(ownedFor(profile(),c,r.n)&&fits(r.c,c.colors))out.add(r.n);return out;}   // + Shrine unlocks of this commander
  /** every signature card already unlocked anywhere - overlap counts: a card unlocked for Azula is also unlocked for
   *  Shang-Chi when it is one of his signature cards too (user 2026-10-17) */
  static Set<String> unlockedSignatures(Profile p){Set<String> all=new HashSet<>(p.general);for(List<String> l:p.signature.values())all.addAll(l);return all;}
@@ -392,6 +393,15 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   *  einfachen unlocks"). Profiles from before keep everything they could play (legacyRoster). */
  static final String[] LADDER={"Fire Lord Azula","Y'shtola, Night's Blessed","Cloud, Ex-SOLDIER","Teval, the Balanced Scale","Ureni of the Unwritten","Pantlaza, Sun-Favored","The Wise Mothman","Jace, Multiverse Architect","Karolina Dean, Runaway"};
  static final int[] LADDER_WINS={2,4,6,8,10,12,14,17,20};
+ /** roster order (user 2026-12-09 "mono colored starting commander at the start"): the five mono starters in WUBRG order,
+  *  then the win ladder in unlock order, then everything else as in content.json */
+ static final String[] STARTERS={"Heliod, Sun-Crowned","Talrand, Sky Summoner","Sephiroth, Fabled SOLDIER","Krenko, Mob Boss","Shang-Chi, Master of Kung Fu"};
+ static Cmd[] rosterOrder(Cmd[] all){
+  List<String> order=new ArrayList<>(Arrays.asList(STARTERS));order.addAll(Arrays.asList(LADDER));
+  List<Cmd> out=new ArrayList<>(Arrays.asList(all));
+  out.sort(Comparator.comparingInt(c->{int i=order.indexOf(c.name);return i<0?order.size():i;}));   // stable: the rest keeps its order
+  return out.toArray(new Cmd[0]);
+ }
  static int ladderWins(String name){for(int i=0;i<LADDER.length;i++)if(LADDER[i].equals(name))return LADDER_WINS[i];return 0;}
  static int ladderProgress(Profile p){return p.totalWins+(p.run!=null?p.run.wins:0);}
  /** every commander unlocked by an achievement is a Bonus commander - label only, no extra power (user via Codex 2026-10-17) */
@@ -428,7 +438,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   }}catch(Exception e){log(e);}
   return out;
  }
- private boolean achievementScreen;private int achievementPage;
+ private boolean achievementScreen;private int achievementPage;private boolean metaShopOpen;private int metaShopPage;
  /** which golden icon an achievement gets (achievement-icons/<name>.png, drawn by make_achievement_icons.py) */
  static String goalIcon(RogueGoal g){
   String t=((g.name==null?"":g.name)+" "+(g.description==null?"":g.description)).toLowerCase(Locale.ROOT);
@@ -601,6 +611,8 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
 
  // ------------------------------------------------------------------ package progression and the run-only shop
  static void initProgression(Profile p){
+  if(p.shrineUnlocks!=null&&!p.shrineUnlocks.isEmpty()){for(List<String> l:p.shrineUnlocks.values())for(String n:l)if(!p.general.contains(n))p.general.add(n);p.shrineUnlocks.clear();}   // per-commander Shrine unlocks became global (user 2026-12-09)
+  if(!p.favorMerged){p.goldBalance+=Math.max(0,p.progressionPoints);p.progressionPoints=0;p.favorMerged=true;}   // Ancient Relics -> Divine Favor 1:1 (user 2026-12-09: Divine Favor is the only meta currency)
   if(p.packageUnlocks==null)p.packageUnlocks=new ArrayList<>();
   if(p.packageChoices==null)p.packageChoices=new HashMap<>();if(p.neutralExcluded==null)p.neutralExcluded=new HashMap<>();
   if(p.achievements==null)p.achievements=new ArrayList<>();
@@ -626,8 +638,8 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  static boolean packageOpen(Profile p,Cmd c,Theme t){return !t.progression||t.cost==0||p.packageUnlocks.contains(packageId(c,t));}
  static boolean unlockPackage(Profile p,Cmd c,Theme t){
   initProgression(p);
-  if(packageOpen(p,c,t)||p.progressionPoints<t.cost||!p.achievements.contains("package-ready:"+packageId(c,t)))return false;
-  p.progressionPoints-=t.cost;p.packageUnlocks.add(packageId(c,t));return true;
+  if(packageOpen(p,c,t)||p.goldBalance<t.cost||!p.achievements.contains("package-ready:"+packageId(c,t)))return false;
+  p.goldBalance-=t.cost;p.packageUnlocks.add(packageId(c,t));return true;
  }
  /** Unknown, duplicated and newly locked choices are removed; missing baseline slots are restored. */
  static boolean isNeutral(Theme t){return t!=null&&t.key!=null&&t.key.startsWith("neutral-");}
@@ -723,7 +735,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  /** hide / show a package for the next run; one hidden package per kind (a second one replaces the first) */
  static String toggleHidden(Profile p,Cmd c,Theme t){
   List<String> h=hiddenPackages(p,c);if(h.remove(t.key))return null;
-  if(!packageOpen(p,c,t))return "Unlock with "+t.cost+" Ancient Relics after "+t.requiredWins+" wins in one run.";
+  if(!packageOpen(p,c,t))return "Unlock with "+t.cost+" Divine Favor after "+t.requiredWins+" wins in one run.";
   boolean n=isNeutral(t);long open=Arrays.stream(c.themes).filter(x->isNeutral(x)==n&&packageOpen(p,c,x)).count();
   if(open<=1)return "Keep at least one "+(n?"neutral":"commander")+" package in the run.";
   h.removeIf(k->{Theme x=findTheme(c,k);return x!=null&&isNeutral(x)==n;});h.add(t.key);return null;
@@ -780,12 +792,15 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   for(Theme t:c.themes)if(r.selectedPackages==null?!t.progression:r.selectedPackages.contains(t.key))out.add(t);
   return out;
  }
+ static final int DEEP_RUN_WINS=9;static final double DEEP_RUN_BONUS=1.35;   // runs that reach floor 10 earn 35 % more Divine Favor
  static void progressionAfterRun(Profile p,Run r){
   initProgression(p);int earned=r.wins*5;
   String[] ids={"first-victory","boss-five","boss-ten","complete-run","three-wins:"+r.commander};
   boolean[] done={r.wins>=1,r.wins>=5,r.wins>=10,r.completed,r.wins>=3};int[] bonus={5,10,15,25,5};
   for(int i=0;i<ids.length;i++)if(done[i]&&!p.achievements.contains(ids[i])){p.achievements.add(ids[i]);earned+=bonus[i];}
-  p.progressionPoints+=(int)Math.round(earned*UNLOCK_PERCENT/100.0*completionRewardMultiplier(r));
+  int favor=(int)Math.round(earned*UNLOCK_PERCENT/100.0*completionRewardMultiplier(r));
+  if(r.wins>=DEEP_RUN_WINS)favor=(int)Math.round(favor*DEEP_RUN_BONUS)+(int)Math.round(r.goldEarned*(DEEP_RUN_BONUS-1));   // floor 10 reached: +35 % on the whole run, boss Favor included (user 2026-12-09)
+  p.goldBalance+=favor;
  }
  /** Selection is drawn directly, with a persistent filled checkbox, coloured surface and status text. */
  static final Map<String,Texture> roomTextures=new HashMap<>();static final Set<String> missingRooms=new HashSet<>();
@@ -884,7 +899,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    float em=Math.min(30,Math.min(w,h)*.16f);drawSprite(b,spec.room,x+w-em/2-5,y+h-em/2-5,em,a);
    float top=y+h-7;
    top-=text(b,side+(selected?"  ·  SELECTED":""),x+6,top,6.6f,selected?GOLD:Color.valueOf("c9c1b0"),a,w-12,Align.center,true)+5;
-   float size=Math.min(w*.52f,h*.40f);
+   float size=Math.min(w*.52f,h*(info.size()>=4?.30f:.40f));   // final gate cards carry 4+ info lines: smaller portrait so they fit (long test 2026-12-09)
    Texture own=enemyPortrait(spec.enemy);
    if(own!=null||avatar!=null){float px=cx-size/2,py=top-size;rect(b,px-2,py-2,size+4,size+4,Color.BLACK,a*.55f);
     Color o=b.getColor().cpy();b.setColor(1,1,1,a);if(own!=null)b.draw(own,px,py,size,size);else b.draw(avatar,px,py,size,size);b.setColor(o);frame(b,px-1,py-1,size+2,size+2,1,selected?GOLD:DIM,a*.9f);top=py-6;}
@@ -903,7 +918,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
      top-=lifeLine(b,life,cut<0?"":rest.substring(cut),x+6,top,w-12,l.size()+1,lc,a,true)+3;}
     else if(l.label().startsWith("Starts with:"))top-=boxedText(b,l.label(),x+6,top,w-12,l.size()+1,Color.valueOf("ffb43c"),Color.valueOf("ffc766"),a,true)+4;
     else top-=text(b,l.label(),x+6,top,l.size()+1,lc,a,w-12,Align.center,l.heading())+3;}
-   if(!selected)text(b,"Tap to choose this path",x+6,y+12,6.2f,Color.valueOf("c9c1b0"),a*(.55f+.35f*(float)Math.sin(time*2.5f)),w-12,Align.center,false);
+   if(!selected&&top>y+24)text(b,"Tap to choose this path",x+6,y+12,6.2f,Color.valueOf("c9c1b0"),a*(.55f+.35f*(float)Math.sin(time*2.5f)),w-12,Align.center,false);
   }
  }
  // Optional hand-authored metadata. Keys are commander slug + "/" + theme key.
@@ -1024,7 +1039,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   long cmdHidden=hidden.stream().filter(k->!isNeutral(findTheme(c,k))).count(),neuHidden=hidden.size()-cmdHidden;
   title("PACKAGES FOR THIS RUN","All unlocked packages are in");
   {Btn hb=button("Hunting list ("+huntList(p,c).size()+")",W()-14-122-120,H()-40,116,15,()->{huntPage=0;showHuntList(c);});hb.gold=true;}   // own button instead of hidden in the Compendium (user 2026-10-18)
-  root.addActor(new Painter((b,a)->{relicAmount(b,p.progressionPoints,W()-14,H()-10,8,a);text(b,"Ancient Relics",W()-160,H()-24,5.4f,Color.valueOf("c9c1b0"),a,146,Align.right,false);}));
+  root.addActor(new Painter((b,a)->{relicAmount(b,p.goldBalance,W()-14,H()-10,8,a);text(b,"Divine Favor",W()-160,H()-24,5.4f,Color.valueOf("c9c1b0"),a,146,Align.right,false);}));
   float tabW=(W()-30)/2;
   Btn tabC=button("Commander packages  "+(cmdOpen-cmdHidden)+"/"+cmdOpen,12,H()-56,tabW,15,()->{packageTab=0;packagePage=0;rebuild();});tabC.gold=packageTab==0;
   Btn tabN=button("Neutral packages  "+(neuOpen-neuHidden)+"/"+neuOpen,18+tabW,H()-56,tabW,15,()->{packageTab=1;packagePage=0;rebuild();});tabN.gold=packageTab==1;
@@ -1043,7 +1058,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    if(open)button("Cards",x+tw-TILE_CARDS_W-4,y+3,TILE_CARDS_W,11,()->showPackageCards(c,t));   // smaller (tester 2026-10-19)
    else if(!isNeutral(t))button("Unlock "+t.cost+" relics",x+tw-TILE_UNLOCK_W-4,y+3,TILE_UNLOCK_W,11,()->{
     if(unlockPackage(p,c,t)){save();toast("Package unlocked. You can now select it.");rebuild();}
-    else toast("Needs "+t.cost+" Ancient Relics and "+t.requiredWins+" wins in one run with this commander.");
+    else toast("Needs "+t.cost+" Divine Favor and "+t.requiredWins+" wins in one run with this commander.");
    });
    // exclusions have their own tab now
   }
@@ -1051,7 +1066,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    button("<",W()/2-112,58,66,22,()->{packagePage=Math.max(0,pg-1);rebuild();}).disabled=pg==0;   // bigger arrows (user 2026-10-17)
    root.addActor(new Painter((b,a)->centerText(b,"Page "+(pg+1)+" / "+pc,W()/2-42,60,84,18,7.4f,Color.valueOf("c9c1b0"),a,false)));
    button(">",W()/2+46,58,66,22,()->{packagePage=Math.min(pc-1,pg+1);rebuild();}).disabled=pg>=pc-1;}
-  root.addActor(new Painter((b,a)->hintLine(b,"Tap a package to hide it for this run (1 commander + 1 neutral). MORE PACKAGES unlock with Ancient Relics + achievements.",12,46,GOLD,a)));
+  root.addActor(new Painter((b,a)->hintLine(b,"Tap a package to hide it for this run (1 commander + 1 neutral). MORE PACKAGES unlock with Divine Favor + achievements.",12,46,GOLD,a)));
   button("Back",12,10,84,22,()->{packageConfig=null;compendiumOpen=false;rebuild();});
   button("Help",202,10,48,22,this::explainPackages);   // right after Compendium   // wide enough for the painted caps
   Btn start=button("START RUN",W()-130,10,118,22,()->{packageConfig=null;compendiumOpen=false;startRun(c);});start.gold=true;
@@ -1075,7 +1090,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   {"ALL PACKAGES","Every run uses all unlocked packages: Commander packages (built around your commander's strategy) and Neutral packages (ramp, removal, card draw ...). If you like, hide 1 Commander and 1 Neutral package for the run - tap it."},
   {"REWARDS","After every won battle you choose one reward package. Its cards go to your bench - open Edit deck to put them into your deck."},
   {"RARITY","Normal, Rare, Epic and Legendary cards. Skipping a reward upgrades the next one. Tap Cards on a package to see everything it can give you."},
-  {"UNLOCKS & FAVORITES","More packages unlock with Ancient Relics and achievements. On the reward screen, Add to favorites keeps a neutral package always in your choice; Never again hides it for this commander."},
+  {"UNLOCKS & FAVORITES","More packages unlock with Divine Favor and achievements. On the reward screen, Add to favorites keeps a neutral package always in your choice; Never again hides it for this commander."},
   {"THE CLIMB","15 floors, bosses on floors 5, 10 and 15. One loss ends the run - relics and unlocks stay."}};
  /** controls tour in the first battle (ArenaBattleHudMod.Tour): due once per profile, only in a Rogue run */
  public static boolean battleTourDue(){Profile p=profile;return p!=null&&p.run!=null&&!p.battleTourDone;}
@@ -1119,7 +1134,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    {"START RUN","Next you pick 4 packages - the themes your rewards come from."}},
   "map",new String[][]{{"THE CLIMB","You climb from the bottom to the next boss at the top. Every place is one opponent; the lit roads show where you can go next."},
    {"CHOOSE","Tap a place to see the opponent: deck style, starting life and why it stands in your way. Take this path decides."},
-   {"SYMBOLS","? unknown event, $ treasure, S shop (strong neutral cards for Divine Favor), E elite (harder: 2 Legendary cards before the fight, reward one tier better), ^ campfire (True Rogue-like only). Every room still has its fight."},
+   {"SYMBOLS","? unknown event, $ treasure, S shop (cards and relics for Gold), E elite (harder: 2 Legendary cards before the fight, reward one tier better), ^ campfire (True Rogue-like only). Every room still has its fight."},
    {"BOSSES","Bosses wait on floors 5, 10 and 15. Edit deck opens your deck at any time."}},
   "run",new String[][]{{"NEXT OPPONENT","Its deck style, starting life and hand size. Bosses talk back and some start with extra cards."},
    {"FIGHT","Starts the battle. One loss ends the run."},
@@ -1527,7 +1542,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   return text(b,s,x,y+h/2+cap/2,size,c,a,w,Align.center,title);
  }
  private static Texture relicTex;
- /** Ancient Relics icon: a gold-set relic crystal (procedural) */
+ /** Divine Favor icon (formerly Ancient Relics): a gold-set crystal (procedural) */
  static Texture relicTexture(){
   if(relicTex!=null)return relicTex;int n=96;Pixmap p=new Pixmap(n,n,Pixmap.Format.RGBA8888);p.setBlending(Pixmap.Blending.None);
   for(int y=0;y<n;y++)for(int x=0;x<n;x++){
@@ -1643,13 +1658,14 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   GREEN=Color.valueOf("6fd08f"),RED=Color.valueOf("ef6b6b");
  static Color pip(char ch){return switch(ch){case 'W'->Color.valueOf("f4efd2");case 'U'->Color.valueOf("3d8fd6");case 'B'->Color.valueOf("4a3f45");case 'R'->Color.valueOf("e0483c");case 'G'->Color.valueOf("2f9a5a");default->Color.GRAY;};}
  static Color rarityColor(String r){return switch(r==null?"":r){case "Selten"->Color.valueOf("5aa7ff");case "Episch"->Color.valueOf("b46cff");case "Legendär"->Color.valueOf("ff9a2e");default->Color.valueOf("c8c8c8");};}
- static Color tierColor(String t){return switch(t==null?"":t){case "stark"->Color.valueOf("ffb43c");case "gut"->Color.valueOf("5aa7ff");case "signatur"->Color.valueOf("c77dff");default->Color.valueOf("cfcfcf");};}
+ static Color tierColor(String t){return switch(t==null?"":t){case "legendary"->Color.valueOf("ff7a3c");case "stark"->Color.valueOf("ffb43c");case "gut"->Color.valueOf("5aa7ff");case "signatur"->Color.valueOf("c77dff");default->Color.valueOf("cfcfcf");};}
 
  // Translate only display text; machine keys and saved profile text keep their original values.
  static String displayText(String value){
   if(value==null)return null;
   return switch(value){
    case "signatur"->"Signature";
+   case "legendary"->"Legendary";
    case "stark"->"Strong";
    case "gut"->"Good";
    case "mittel"->"Solid";
@@ -1711,12 +1727,14 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    case "Lebensquelle (50+ Leben)"->"Life Source (50+ life)";
    case "Blitzsieg (bis Zug 7)"->"Blitz win (by turn 7)";
    case "Marathon (20+ Züge)"->"Marathon (20+ turns)";
-   case "Am seidenen Faden (≤ 5 Leben)"->"Close Call (≤ 5 life)";
+   case "Am seidenen Faden (≤ 5 Leben)"->"Close Call (5 life or less)";
    case "Commander-Schaden-Sieg"->"Commander damage win";
    case "Giftsieg"->"Poison win";
    case "Mill-Sieg"->"Mill win";
    case "Alternativer Sieg"->"Alternate win";
-   case "Überwältigend (−10 Leben)"->"Overkill (−10 life)";
+   case "Überwältigend (−10 Leben)"->"Overkill (-10 life)";
+   case "Schnellsieg (unter 4 Minuten)"->"Quick win (under 4 minutes)";
+   case "Ausdauer (über 20 Minuten)"->"Endurance (over 20 minutes)";
    case "Gegen alle Widrigkeiten (2+ Mulligans)"->"Against the Odds (2+ mulligans)";
    case "Zaubersturm (20+ Zauber)"->"Spellstorm (20+ spells)";
    case "Armee (10+ Kreaturen)"->"Army (10+ creatures)";
@@ -1812,18 +1830,24 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  public static RogueCommandersScene instance(){if(object==null)object=new RogueCommandersScene();return object;}
  /** test tools for the dev instance (DevModeMod /scene?action=&arg=, user 2026-10-17). Only reachable through the
   *  dev-mode HTTP port, which exists only with -Dforge.devmode. */
- private void clearScreens(){displayScreen=false;mainMenu=false;achievementScreen=false;packageConfig=null;compendiumOpen=false;shopOpen=false;wardrobe=null;}
+ private void clearScreens(){displayScreen=false;mainMenu=false;achievementScreen=false;packageConfig=null;compendiumOpen=false;shopOpen=false;wardrobe=null;metaShopOpen=false;}
  public static String dev(String action,String arg){
   if(System.getProperty("forge.devmode")==null)return "dev mode only";
   Profile p=profile();Run r=p.run;RogueCommandersScene s=instance();int n=0;try{String dg=arg.replaceAll("[^0-9]","");if(!dg.isEmpty())n=Integer.parseInt(dg);}catch(Exception ignored){}
   switch(action){
    case "state"->{return r==null?"no run; result="+(p.result!=null)+" runs="+p.runs:"commander="+r.commander+" round="+r.round+" wins="+r.wins+" phase="+r.phase+" opponent="+r.opponent+" storyAct="+r.storyAct+" mapPos="+r.mapPos+" life="+r.life;}
    case "reward"->{if(r==null)return "no run";r.phase="package";r.offers=makeOffers(r);}
+   case "relic"->{if(r==null)return "no run";r.relicOptions=relicOffer(r,n>=2);if(!r.relicOptions.isEmpty())r.phase="relic";}
+   case "giverelic"->{if(r==null)return "no run";if(relic(arg)==null)return "unknown relic";if(!hasRelic(r,relicBase(arg)))relics(r).add(arg);}
+   case "gold"->{if(r==null)return "no run";r.gold+=n;}
    case "map"->{if(r==null)return "no run";r.phase="fight";}
    case "round"->{if(r==null)return "no run";r.round=Math.max(1,Math.min(15,n));r.wins=r.round-1;r.mapPos=-1;r.phase="fight";r.storyAct=storyAct(r);}
    case "story"->{if(r==null)return "no run";p.storyOff=false;r.storyAct=Math.max(0,n-1);if(n>=1&&n<=3&&storyAct(r)<n){r.round=(n-1)*5+1;r.mapPos=-1;}}
-   case "relics"->p.progressionPoints+=Math.max(1,n);
+   case "relics"->p.goldBalance+=Math.max(1,n);
    case "favor"->p.goldBalance+=Math.max(1,n);
+   case "shrine"->{s.clearScreens();s.metaShopOpen=true;s.metaShopPage=Math.max(0,n);}
+   case "restock"->{p.metaShopBy=null;p.metaShopSeed=System.nanoTime();}
+   case "rerolls"->p.shrineRerolls+=Math.max(1,n);
    case "tour"->p.battleTourDone=false;
    case "roomshop"->{if(r==null)return "no run";ensureMap(r);MapNode m0=r.map.get(Math.min(r.map.size()-1,5));r.roomShop=rollRoomShop(r,m0);r.roomShopBought=new ArrayList<>();r.phase="shop";}
    case "elitespoils"->{if(r==null)return "no run";r.phase="fight";r.eliteCards=eliteSpoils(r);r.eliteSpoilsPending=!r.eliteCards.isEmpty();}
@@ -1860,6 +1884,20 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    case "snapshot"->{try{File f=new File(DIR+"dev-snapshots/"+(arg.isBlank()?"last":arg.trim())+".json");f.getParentFile().mkdirs();Files.writeString(f.toPath(),GSON.toJson(p),StandardCharsets.UTF_8);return "saved "+f.getName();}catch(Exception e){return "error "+e;}}
    case "restore"->{try{File f=new File(DIR+"dev-snapshots/"+(arg.isBlank()?"last":arg.trim())+".json");if(!f.isFile())return "no snapshot "+f.getName();
     Profile loaded=GSON.fromJson(Files.readString(f.toPath(),StandardCharsets.UTF_8),Profile.class);if(loaded==null)return "unreadable";profile=loaded;s.clearScreens();}catch(Exception e){return "error "+e;}}
+   // ---- long test (Claude 2026-12-09, dev only): run state as JSON, enter a reachable map room like a click, set the phase
+   case "teststate"->{Map<String,Object> m=new LinkedHashMap<>();m.put("run",r!=null);m.put("runs",p.runs);m.put("result",p.result!=null);m.put("unlocked",new ArrayList<>(unlockedRelics(p)));
+    if(r!=null){m.put("gold",r.gold);m.put("round",r.round);m.put("wins",r.wins);m.put("phase",r.phase);m.put("relics",new ArrayList<>(relics(r)));m.put("relicOptions",new ArrayList<>(relicOptions(r)));
+     m.put("deck",r.deck.size());m.put("bench",bench(r).size());m.put("opponent",r.opponent);m.put("elite",r.eliteFight);m.put("extraFight",r.extraFight);m.put("encounter",r.encounter);m.put("mapPos",r.mapPos);
+     m.put("lost",r.lost);m.put("completed",r.completed);m.put("trueRogue",r.trueRogue);m.put("life",r.life);m.put("commander",r.commander);
+     try{ensureMap(r);MapNode cn=currentNode(r);m.put("node",cn==null?null:Map.of("id",cn.id,"floor",cn.floor,"type",String.valueOf(cn.type),"pre",String.valueOf(cn.pre)));
+      List<Map<String,Object>> reach=new ArrayList<>();if(mapActive(r)&&cn==null)for(MapNode nd:reachable(r)){Map<String,Object> e=new LinkedHashMap<>();e.put("id",nd.id);e.put("floor",nd.floor);e.put("type",nd.type);e.put("pre",nd.pre);e.put("preDone",nd.preDone);reach.add(e);}
+      m.put("reachable",reach);}catch(Throwable t){m.put("mapError",String.valueOf(t));}
+     if(r.roomShop!=null){List<String> shop=new ArrayList<>();for(CardRef x:r.roomShop)shop.add(x.n+"|"+x.tier+"|"+roomShopPrice(r,x));m.put("shop",shop);}
+     if(r.roomRelics!=null){List<String> rr=new ArrayList<>();for(String id:r.roomRelics)rr.add(id+"|"+relicShopPrice(r,id));m.put("shopRelics",rr);}
+     if(r.offers!=null)m.put("offers",r.offers.size());}
+    return GSON.toJson(m);}
+   case "goto"->{if(r==null)return "no run";MapNode t=null;for(MapNode nd:reachable(r))if(nd.id==n)t=nd;if(t==null)return "not reachable: "+n;s.clearScreens();s.enterNode(r,t);return "entered "+t.id+" "+t.type+" pre="+t.pre+" phase="+r.phase;}
+   case "phase"->{if(r==null)return "no run";r.phase=arg.trim();}
    default->{return "actions: state, newrun CMD, opponent DECKID, fight, deck CARD, bench CARD, life N, endrun [win], screen NAME, snapshot NAME, restore NAME, reward, map, round N, story N(1-3), relics N, favor N, tour, explain, flags, unlock, failed 0|1";}
   }
   save();s.rebuild();return "ok "+action+(arg.isEmpty()?"":" "+arg);
@@ -1924,7 +1962,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   try{profile();content();if(editing!=null)finishEditing();if(!menuShown){menuShown=true;mainMenu=true;if("lan".equalsIgnoreCase(System.getProperty("rogue.start"))){openLan();return;}}rebuild();}catch(Throwable t){log(t);}   // rogue.start=lan: "Rogue Commanders 1v1" shortcut opens 1v1 LAN (user 2026-11-14)
  }
  @Override public boolean leave(){save();return super.leave();}
- @Override public boolean back(){if(lanScreen){closeLan();return true;}if(displayScreen){displayScreen=false;rebuild();return true;}
+ @Override public boolean back(){if(lanScreen){closeLan();return true;}if(displayScreen){displayScreen=false;rebuild();return true;}if(metaShopOpen){metaShopOpen=false;rebuild();return true;}
   if(mainMenu&&naming){naming=false;rebuild();return true;}
   if(mainMenu){if(standalone())confirm("Quit Rogue Commanders?","Your progress is saved.","Quit","Stay",()->Gdx.app.exit());else Forge.switchScene(StartScene.instance());return true;}if(achievementScreen){achievementScreen=false;rebuild();return true;}if(!overlays.isEmpty()){closeOverlay();return true;}if(packageConfig!=null){packageConfig=null;rebuild();return true;}if(shopOpen){shopOpen=false;rebuild();return true;}if(wardrobe!=null){wardrobe=null;rebuild();return true;}if(standalone()){confirm("Quit Rogue Commanders?","Your run is saved automatically.","Quit","Keep playing",()->Gdx.app.exit());return true;}Forge.switchScene(StartScene.instance());return true;}
  @Override public void act(float delta){
@@ -1945,6 +1983,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   else if(lanScreen)buildLan();
   else if(mainMenu)buildMainMenu(p);
   else if(achievementScreen)buildAchievements(p);
+  else if(metaShopOpen)buildMetaShop(p);
   else if(packageConfig!=null)buildPackages(packageConfig);
   else if(shopOpen&&p.run!=null&&"fight".equals(p.run.phase))buildShop(p.run);
   else if(wardrobe!=null)buildSkins(wardrobe);
@@ -1954,6 +1993,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   else if(p.result==null&&p.run!=null&&!p.storyOff&&p.run.round==15&&p.run.cursed&&"Emrakul".equals(p.run.opponent)&&p.run.storyAct<5&&"fight".equals(p.run.phase)&&storyChapter(p,5)!=null)buildStory(p,5);   // Codex curse beat, only when Emrakul is revealed
   else if(p.result==null&&p.run!=null&&!p.storyOff&&storyAct(p.run)>p.run.storyAct&&!"package".equals(p.run.phase))buildStory(p,storyAct(p.run));   // Portal Mage: run start + act change
   else if(p.run!=null&&"curse".equals(p.run.phase))buildCurse(p.run);
+  else if(p.run!=null&&"relic".equals(p.run.phase))buildRelic(p.run);
   else if(p.run!=null&&"treasure".equals(p.run.phase))buildTreasure(p.run);
   else if(p.run!=null&&"rest".equals(p.run.phase))buildRest(p.run);
   else if(p.run!=null&&"shop".equals(p.run.phase))buildRoomShop(p.run);
@@ -2365,15 +2405,16 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    text(b,p.playerName==null?"ROGUE COMMANDERS":(p.runs>0?"Welcome back, ":"Welcome, ")+p.playerName+"!",12,H()-6,12,GOLD,a,W()-24,Align.left,true);
    if(p.playerName!=null)text(b,"Which adventure do you choose today?",12+W()*.42f,H()-9,7,Color.valueOf("c9c1b0"),a,W()*.58f-24,Align.right,false);
    String status="General unlocks "+p.general.size()+"/"+content().unlocks.length+"   ·   Playtime "+hours(p.activeMs);
-   relicAmount(b,p.progressionPoints,W()-14,H()-22,8,a);
+   relicAmount(b,p.goldBalance,W()-14,H()-22,8,a);
    text(b,status,12,H()-24,5.5f,DIM,a,W()-24,Align.left,false);bar(b,12,H()-36,W()-24,3,generalShare(),GOLD,a);
   }));
   boolean diff=hardAvailable(p);   // Normal / Hard after one cleared run (user 2026-12-07)
-  String[] labels=diff?new String[]{"Achievements","Collection","True Rogue: "+(p.trueRogueOn?"On":"Off"),"Difficulty: "+(p.hardOn?"Hard":"Normal"),"Settings","Main menu"}
-   :new String[]{"Achievements","Collection","True Rogue: "+(p.trueRogueOn?"On":"Off"),"Settings","Main menu"};   // True Rogue-like in the header (user 2026-10-17)
-  Runnable[] actions=diff?new Runnable[]{()->{achievementScreen=true;rebuild();},()->showCollection(cmd(p.selected)),this::toggleTrueRogue,()->{Profile q=profile();q.hardOn=!q.hardOn;save();toast(q.hardOn?"Hard: the original balance - for new runs.":"Normal: easier first 10 floors - for new runs.");rebuild();},this::openDisplay,()->{mainMenu=true;rebuild();}}
-   :new Runnable[]{()->{achievementScreen=true;rebuild();},()->showCollection(cmd(p.selected)),this::toggleTrueRogue,this::openDisplay,()->{mainMenu=true;rebuild();}};
-  for(int i=0;i<labels.length;i++){float[] position=selectHeaderButton(W(),i,labels.length);Btn hb=button(labels[i],position[0],H()-57,position[1],16,actions[i]);if(i==2)hb.gold=p.trueRogueOn;}
+  String[] labels=diff?new String[]{"Shrine","Achievements","Collection","True Rogue: "+(p.trueRogueOn?"On":"Off"),"Difficulty: "+(p.hardOn?"Hard":"Normal"),"Settings","Main menu"}
+   :new String[]{"Shrine","Achievements","Collection","True Rogue: "+(p.trueRogueOn?"On":"Off"),"Settings","Main menu"};   // True Rogue-like in the header (user 2026-10-17)
+  Runnable openShrine=()->{metaShopOpen=true;metaShopPage=0;rebuild();};
+  Runnable[] actions=diff?new Runnable[]{openShrine,()->{achievementScreen=true;rebuild();},()->showCollection(cmd(p.selected)),this::toggleTrueRogue,()->{Profile q=profile();q.hardOn=!q.hardOn;save();toast(q.hardOn?"Hard: the original balance - for new runs.":"Normal: easier first 10 floors - for new runs.");rebuild();},this::openDisplay,()->{mainMenu=true;rebuild();}}
+   :new Runnable[]{openShrine,()->{achievementScreen=true;rebuild();},()->showCollection(cmd(p.selected)),this::toggleTrueRogue,this::openDisplay,()->{mainMenu=true;rebuild();}};
+  for(int i=0;i<labels.length;i++){float[] position=selectHeaderButton(W(),i,labels.length);Btn hb=button(labels[i],position[0],H()-57,position[1],16,actions[i]);if(i==3)hb.gold=p.trueRogueOn;if(i==0)hb.gold=true;}
  }
 
  private static boolean restoredDisplay;
@@ -2392,9 +2433,9 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
 
  // ------------------------------------------------------------------ main menu (user 2026-10-16)
  private static boolean menuShown;private boolean mainMenu,naming,namingNew;
- static boolean hasProgress(Profile p){return p.runs>0||p.run!=null||!p.general.isEmpty()||!p.achievements.isEmpty()||p.progressionPoints>0;}
+ static boolean hasProgress(Profile p){return p.runs>0||p.run!=null||!p.general.isEmpty()||!p.achievements.isEmpty()||p.goldBalance>0;}
  /** shown in the main menu; bump with every release and add an entry to _mods/release/PATCH-NOTES.md */
- static final String GAME_VERSION="0.2.12.18";
+ static final String GAME_VERSION="0.2.12.19";
  static final String ITCH_PAGE="https://kingnishi.itch.io/card-force-rogue-lite-mode";
  private static volatile String latestVersion;private static boolean updateAsked;
  /** once per game start: ask itch.io (public build API, no account) which version the windows channel has; silent offline */
@@ -3077,7 +3118,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   }
  }
  // ------------------------------------------------------------------ Slay-the-Spire style dungeon map (user 2026-10-16)
- static final int MAP_VERSION=3,TREASURE_FAVOR=5;
+ static final int MAP_VERSION=3;
  static boolean mapActive(Run r){return r!=null&&r.map!=null&&!r.map.isEmpty();}
  static MapNode mapNode(Run r,int id){return r.map!=null&&id>=0&&id<r.map.size()?r.map.get(id):null;}
  static MapNode currentNode(Run r){MapNode n=mapNode(r,r.mapPos);return n!=null&&n.floor==r.round?n:null;}
@@ -3172,7 +3213,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
     case "rest"->r.phase="rest";
     case "shop"->{r.roomShop=rollRoomShop(r,n);r.roomShopBought=new ArrayList<>();r.phase="shop";}
     default->{Random rnd=new Random(r.seed^((long)n.id*0x2545F491L));
-     List<String> kinds=new ArrayList<>(List.of("relics","favor","offer","merchant"));kinds.removeAll(r.encounterTypes);if(merchantCards(r).isEmpty())kinds.remove("merchant");
+     List<String> kinds=new ArrayList<>(List.of("offer","merchant"));kinds.removeAll(r.encounterTypes);if(merchantCards(r).isEmpty())kinds.remove("merchant");
      if(!kinds.isEmpty()&&rnd.nextBoolean()){String enc=kinds.get(rnd.nextInt(kinds.size()));r.encounter=enc;r.encounters++;r.encounterTypes.add(enc);r.phase="encounter";merchantPick.clear();}
      else{List<OpponentSpec> pool=tierDecks(r,r.round,false);pool.removeIf(d->d.id.equals(n.deck));
       if(!pool.isEmpty()){r.extraFight=true;r.extraDeck=pool.get(rnd.nextInt(pool.size())).id;resumeOpponent(r);toast("Ambush! An extra fight blocks the way - it gives a normal reward.");}}}
@@ -3715,30 +3756,29 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
     top-=lifeLine(b,life,"   ·   Hand "+opponentStartCards(pv),px+6,top,pw-12,7f,TEXT,a,true)+5;
     if(!bn.isEmpty())top-=boxedText(b,"Starts with: "+String.join(", ",bn),px+6,top,pw-12,6.4f,Color.valueOf("ffb43c"),Color.valueOf("ffc766"),a,true)+5;
     // (elite hint removed: "ELITE" is in the panel header and the legend says "Elite +1 tier" - it overflowed the button)
-    if(sel.pre!=null&&!sel.preDone)text(b,"Before this room: "+("treasure".equals(sel.pre)?"a treasure chest (free Epic card + "+TREASURE_FAVOR+" Divine Favor)":"rest".equals(sel.pre)?"a campfire (heal or pray)":"shop".equals(sel.pre)?"a shop (8 strong neutral cards for Divine Favor)":"something unknown (?)"),px+6,top,6.2f,Color.valueOf("d9c4ff"),a,pw-12,Align.center,false);
+    if(sel.pre!=null&&!sel.preDone)text(b,"Before this room: "+("treasure".equals(sel.pre)?"a treasure chest (free Epic card + "+TREASURE_GOLD+" Gold)":"rest".equals(sel.pre)?"a campfire (heal or pray)":"shop".equals(sel.pre)?"a shop (cards and relics for Gold)":"something unknown (?)"),px+6,top,6.2f,Color.valueOf("d9c4ff"),a,pw-12,Align.center,false);
    }));
    Btn enter=button(sel.floor==15?"Final gate":"Take this path",px-4,12,pw+8,24,()->enterNode(r,sel));enter.gold=true;
   }
   button("Edit deck",W-86-80,H-22,74,16,()->showRunDeck(r));   // top right next to Settings, like on the run screen (user 2026-10-18)
-  button("Main menu",W-12-Math.max(112,W*.235f)-96,12,84,18,()->{save();mainMenu=true;rebuild();});   // run stays saved: "Continue run" (user 2026-12-07); bottom row, the title needs the top (smoke test 2026-12-07)
+  button("Main menu",W-12-Math.max(112,W*.235f)-96,12,84,18,()->{save();mainMenu=true;rebuild();});
+  button("Relics ("+relics(r).size()+")",12,36,84,16,()->showRelics(r));root.addActor(new Painter((b,a)->text(b,r.gold+" Gold",13,H()-38,8,GOLD,a,120,Align.left,true)));   // relics (user 2026-12-09); Gold under the subtitle: next to Relics it covered the left path caption (smoke test 2026-12-09); above the legend, the bottom row is full (smoke test)   // run stays saved: "Continue run" (user 2026-12-07); bottom row, the title needs the top (smoke test 2026-12-07)
   button("Settings",W-86,H-22,74,16,this::openDisplay);
  }
  private void buildTreasure(Run r){
   root.addActor(new Painter((b,a)->{float w=W(),h=H();Texture t=roomTexture("dragon-lair");if(t!=null)drawCover(b,t,0,0,w,h,a);else rect(b,0,0,w,h,DARK,a);rect(b,0,0,w,h,DARK,a*.4f);}));
-  title("TREASURE","A forgotten chest - a free Epic card for your bench and "+TREASURE_FAVOR+" Divine Favor.");
+  title("TREASURE","A forgotten chest - a free Epic card for your bench and "+TREASURE_GOLD+" Gold.");
   float cw=118,ch=cw/.716f;
   if(r.treasureCard!=null){CardView v=new CardView(r.treasureCard,W()/2-cw/2,H()/2-ch/2+4,cw,ch);v.selected=true;root.addActor(v);}
   root.addActor(new Painter((b,a)->{
    if(r.treasureCard==null)text(b,"The chest holds no card you are missing.",0,H()/2+10,8,TEXT,a,W(),Align.center,false);
-   boxedText(b,"+"+TREASURE_FAVOR+" Divine Favor",W()/2-60,52,120,7f,GOLD,GOLD,a,true);}));
+   boxedText(b,"+"+TREASURE_GOLD+" Gold",W()/2-60,52,120,7f,GOLD,GOLD,a,true);}));
   Btn take=button("Take it",W()/2-70,12,140,24,()->{if(r.treasureCard!=null&&!r.deck.contains(r.treasureCard)&&!bench(r).contains(r.treasureCard))r.bench.add(r.treasureCard);
-   profile().goldBalance+=TREASURE_FAVOR;r.treasureCard=null;r.phase="fight";resumeOpponent(r);save();rebuild();});take.gold=true;
+   r.gold+=TREASURE_GOLD;r.treasureCard=null;r.phase="fight";resumeOpponent(r);save();rebuild();});take.gold=true;
  }
  // ------------------------------------------------------------------ shop room + elite spoils (user 2026-11-05)
  // Shop: 8 random strong cards from ALL neutral packages of the commander (not only the run's), Divine Favor, then the fight.
  static int tierRank(String t){return "legendary".equals(t)?3:"epic".equals(t)?2:"rare".equals(t)?1:0;}
- static final int[] ROOM_SHOP_PRICE={0,4,7,12};
- static int roomShopPrice(CardRef x){return ROOM_SHOP_PRICE[tierRank(x.tier)];}
  static List<CardRef> rollRoomShop(Run r,MapNode n){
   Cmd c=cmd(r.commander);List<CardRef> out=new ArrayList<>();if(c==null)return out;
   Set<String> own=new HashSet<>(r.deck);own.addAll(bench(r));Set<String> seen=new HashSet<>();Map<Integer,List<CardRef>> pools=new HashMap<>();
@@ -3751,24 +3791,79 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    if(!pool.isEmpty())out.add(pool.remove(rnd.nextInt(pool.size())));}
   out.sort(Comparator.comparingInt(x->tierRank(x.tier)));return out;
  }
+ static int roomShopPrice(Run r,CardRef x){int p=shopPrice(r,CARD_GOLD[tierRank(x.tier)],x.n);return x.n.equals(saleCard(r))?Math.max(1,p/2):p;}
+ /** one card per shop is on sale (-50 %), like Slay the Spire */
+ static String saleCard(Run r){if(r.roomShop==null||r.roomShop.isEmpty())return null;return r.roomShop.get(new Random(r.seed^((long)r.round*0x5A1EL)).nextInt(r.roomShop.size())).n;}
+ static int relicShopPrice(Run r,String id){return shopPrice(r,RELIC_PRICE,id);}
  private void buildRoomShop(Run r){
   root.addActor(new Painter((b,a)->{float w=W(),h=H();Texture t=roomTexture("library");if(t!=null)drawCover(b,t,0,0,w,h,a);else rect(b,0,0,w,h,DARK,a);rect(b,0,0,w,h,DARK,a*.45f);}));
   if(r.roomShop==null)r.roomShop=new ArrayList<>();if(r.roomShopBought==null)r.roomShopBought=new ArrayList<>();
-  Profile p=profile();
-  title("THE WANDERING SHOP · "+p.goldBalance+" DIVINE FAVOR","Eight strong neutral cards for Divine Favor - bought cards go to your bench for this run. Your fight still waits behind the door.");
-  int n=r.roomShop.size(),cols=Math.max(1,Math.min(8,n));float gap=6,cw=Math.min((W()-24-gap*(cols-1))/cols,(H()-118)*.716f),ch=cw/.716f;
-  float x0=(W()-(cw*cols+gap*(cols-1)))/2,y=H()-64-ch;
-  for(int i=0;i<n;i++){CardRef x=r.roomShop.get(i);float xx=x0+i*(cw+gap);int price=roomShopPrice(x);boolean bought=r.roomShopBought.contains(x.n);
+  if(r.roomRelics==null)r.roomRelics=relicPool(r,false,9000L+r.round*13L,2,true);   // two normal relics; a locked one unlocks when bought
+  title("THE WANDERING SHOP · "+r.gold+" GOLD","Strong neutral cards for your bench, relics for the whole run - and the shopkeeper buys your spare cards.");
+  int n=r.roomShop.size(),cols=Math.max(1,Math.min(8,n));float gap=6,cw=Math.min((W()-24-gap*(cols-1))/cols,(H()-64-124)*.716f),ch=cw/.716f;
+  float x0=(W()-(cw*cols+gap*(cols-1)))/2,y=H()-64-ch;String sale=saleCard(r);
+  for(int i=0;i<n;i++){CardRef x=r.roomShop.get(i);float xx=x0+i*(cw+gap);int price=roomShopPrice(r,x);boolean bought=r.roomShopBought.contains(x.n),onSale=x.n.equals(sale);
    CardView v=new CardView(x.n,xx,y,cw,ch);v.selected=bought;root.addActor(v);
-   String tier=x.tier==null?"":x.tier.toUpperCase(Locale.ROOT);Color tc=tierRank(x.tier)==3?Color.valueOf("ff9f43"):tierRank(x.tier)==2?Color.valueOf("c79bff"):Color.valueOf("6fb7ff");
+   String tier=(x.tier==null?"":x.tier.toUpperCase(Locale.ROOT))+(onSale&&!bought?"  ·  SALE":"");Color tc=onSale?Color.valueOf("7dff8a"):tierRank(x.tier)==3?Color.valueOf("ff9f43"):tierRank(x.tier)==2?Color.valueOf("c79bff"):Color.valueOf("6fb7ff");
    root.addActor(new Painter((b,a)->text(b,tier,xx,y+ch+8,5.2f,tc,a,cw,Align.center,true)));
-   Btn buy=button(bought?"Bought":price+" favor",xx,y-15,cw,13,()->{Profile q=profile();
-    if(r.roomShopBought.contains(x.n)||q.goldBalance<price)return;q.goldBalance-=price;r.roomShopBought.add(x.n);
+   Btn buy=button(bought?"Bought":price+" gold",xx,y-15,cw,13,()->{
+    if(r.roomShopBought.contains(x.n)||r.gold<price)return;r.gold-=price;r.roomShopBought.add(x.n);
     if(!r.deck.contains(x.n)&&!bench(r).contains(x.n))bench(r).add(x.n);save();toast("Bought "+x.n+" - on your bench.");rebuild();});
-   buy.disabled=bought||p.goldBalance<price;buy.gold=!buy.disabled;}
-  if(n==0)root.addActor(new Painter((b,a)->text(b,"The shelves are empty today.",0,H()/2,8,TEXT,a,W(),Align.center,false)));
-  root.addActor(new Painter((b,a)->text(b,"Rare 4 · Epic 7 · Legendary 12 Divine Favor",0,62,6,DIM,a,W(),Align.center,false)));
-  Btn go=button("Leave the shop",W()/2-70,12,140,22,()->{r.phase="fight";r.roomShop=null;resumeOpponent(r);save();rebuild();});go.gold=true;
+   buy.disabled=bought||r.gold<price;buy.gold=!buy.disabled;}
+  if(n==0)root.addActor(new Painter((b,a)->text(b,"The shelves are empty today.",0,H()-64-ch/2,8,TEXT,a,W(),Align.center,false)));
+  int rn=r.roomRelics.size();float rgap=10,rw=Math.min(230,(W()-24-rgap*Math.max(0,rn-1))/Math.max(1,rn)),rh=58,ry=42,rx0=(W()-(rw*rn+rgap*Math.max(0,rn-1)))/2;
+  List<String> open=unlockedRelics(profile());
+  for(int i=0;i<rn;i++){String id=r.roomRelics.get(i);Relic x=relic(id);if(x==null)continue;float px=rx0+i*(rw+rgap);boolean owned=hasRelic(r,x.id()),locked=!open.contains(x.id());Color col=Color.valueOf(relicColorHex(x));int price=relicShopPrice(r,id);
+   float is=rh-10;
+   root.addActor(new Painter((b,a)->{Color o=b.getColor().cpy();b.setColor(1,1,1,a*.94f);panel().draw(b,px,ry,rw,rh);b.setColor(o);
+    frame(b,px+2,ry+2,rw-4,rh-4,.7f,col,a*.6f);drawRelicIcon(b,x.id(),px+5,ry+5,is,a);
+    float tx=px+is+10,tw=rw-is-16;
+    text(b,x.name()+(locked?"  ·  NEW":""),tx,ry+rh-6,fitSingleLine(x.name()+(locked?"  ·  NEW":""),7,tw,true),col,a,tw,Align.left,true);
+    text(b,x.desc(),tx,ry+rh-17,5.3f,TEXT,a,tw,Align.left,false);}));
+   Btn rb=button(owned?"Bought":price+" gold",px+rw-74,ry+4,68,13,()->{
+    if(hasRelic(r,x.id())||r.gold<price)return;
+    Runnable done=()->{r.gold-=price;markUnlocked(profile(),x.id());save();toast("Relic: "+x.name()+" - "+x.desc());rebuild();};
+    if(needsColor(x))pickRelicColor(r,x,done);else{relics(r).add(x.id());done.run();}});
+   rb.disabled=owned||r.gold<price;rb.gold=!rb.disabled;}
+  if(rn==0)root.addActor(new Painter((b,a)->text(b,"You own every relic the shopkeeper had.",0,ry+rh/2+3,6.4f,DIM,a,W(),Align.center,false)));
+  root.addActor(new Painter((b,a)->text(b,"Cards: Rare ~"+CARD_GOLD[1]+" · Epic ~"+CARD_GOLD[2]+" · Legendary ~"+CARD_GOLD[3]+" (one on sale)   ·   Relics ~"+RELIC_PRICE+"   ·   The shopkeeper pays Rare "+SELL_GOLD[1]+" · Epic "+SELL_GOLD[2]+" · Legendary "+SELL_GOLD[3],0,ry+rh+10,5.6f,DIM,a,W(),Align.center,false)));
+  Btn sell=button("Sell cards",12,12,110,22,()->showSellCards(r));sell.gold=true;
+  Btn go=button("Leave the shop",W()/2-70,12,140,22,()->{r.phase="fight";r.roomShop=null;r.roomRelics=null;resumeOpponent(r);save();rebuild();});go.gold=true;
+ }
+ /** the shopkeeper buys rare+ package cards from the deck or the bench (user 2026-12-09: sell cards to afford a relic) */
+ private void showSellCards(Run r){
+  Cmd c=cmd(r.commander);int[] tab={0};
+  java.util.function.Supplier<List<Item>> items=()->{
+   Map<String,Integer> counts=new LinkedHashMap<>();
+   if(tab[0]==0){for(String n:bench(r))if(!r.deck.contains(n)&&sellPrice(c,n)>0)counts.merge(n,1,Integer::sum);}
+   else for(String n:r.deck)if(!n.equals(r.commander)&&sellPrice(c,n)>0)counts.merge(n,1,Integer::sum);
+   List<Item> out=new ArrayList<>();
+   for(var e:counts.entrySet()){Item i=new Item();i.name=e.getKey();i.count=e.getValue();int pr=sellPrice(c,i.name);
+    i.tag=pr+" gold";i.tagColor=pr>=SELL_GOLD[3]?Color.valueOf("ff9f43"):pr>=SELL_GOLD[2]?Color.valueOf("c79bff"):Color.valueOf("6fb7ff");out.add(i);}
+   return out;
+  };
+  BrowserEdit edit=new BrowserEdit(){
+   int benchCount(){int k=0;for(String n:bench(r))if(!r.deck.contains(n)&&sellPrice(c,n)>0)k++;return k;}
+   int deckCount(){int k=0;for(String n:r.deck)if(!n.equals(r.commander)&&sellPrice(c,n)>0)k++;return k;}
+   public String[] tabs(){return new String[]{"Bench  ("+benchCount()+")","Deck  ("+deckCount()+")"};}
+   public int tab(){return tab[0];}
+   public void tab(int t){tab[0]=t;}
+   public void act(Item i){
+    int pr=sellPrice(c,i.name);if(pr<=0)return;
+    if(tab[0]==0){if(!bench(r).remove(i.name))return;}else{if(!r.deck.remove(i.name))return;}
+    r.gold+=pr;save();toast("Sold "+i.name+" for "+pr+" Gold  -  you have "+r.gold+".");
+   }
+   public void closed(){
+    if(r.deck.size()<DECK&&c!=null){int miss=DECK-r.deck.size();r.deck=normalize(c,r.deck);save();
+     toast(miss+" basic land(s) added to reach the minimum of "+DECK+" cards.");}
+    Gdx.app.postRunnable(()->{if(overlays.isEmpty())rebuild();});   // the shop's favor and buttons follow
+   }
+  };
+  showBrowser("Sell cards  ·  the shopkeeper pays Gold",items,
+   new String[]{"Alle","Kreaturen","Zauber","Artefakte","Verzauberungen","Planeswalker","Länder"},
+   new String[]{"Rating","Mana","Typ","Farbe","Name"},
+   list->"You have "+r.gold+" Gold   ·   Rare "+SELL_GOLD[1]+" · Epic "+SELL_GOLD[2]+" · Legendary "+SELL_GOLD[3]+tx("   ·   right-click a card: sell","   ·   long-press a card: sell")+(tab[0]==1?"   ·   the deck is filled up with basic lands to "+DECK+" cards":""),
+   null,null,edit);
  }
  /** Elite room: two Legendary cards (from the run's packages, Epic if none are left) before the fight */
  static List<String> eliteSpoils(Run r){
@@ -3793,7 +3888,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   final int from=r.life>0?r.life:LIFE,to=Math.min(LIFE,from+Math.max(1,Math.round(LIFE*.4f)));
   root.addActor(new Painter((b,a)->lifeLine(b,from,"  of "+LIFE+" life",0,H()*.62f,W(),9,TEXT,a,true)));
   Btn rest=button("Rest: heal to "+to+" life",W()/2-120,H()/2-4,240,26,()->{r.life=to;r.phase="fight";resumeOpponent(r);save();rebuild();});rest.gold=true;rest.disabled=from>=LIFE;
-  button("Pray: +4 Divine Favor",W()/2-120,H()/2-38,240,26,()->{profile().goldBalance+=4;r.phase="fight";resumeOpponent(r);save();rebuild();});
+  button("Pray: +30 Gold",W()/2-120,H()/2-38,240,26,()->{r.gold+=30;r.phase="fight";resumeOpponent(r);save();rebuild();});
  }
  private void buildRun(Run r){
   ensureMap(r);if(mapActive(r)&&currentNode(r)==null&&r.round<=15){buildSpireMap(r);return;}
@@ -3874,6 +3969,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    float isz2=isz;
    if(!r.curses.isEmpty()){List<String> names=new ArrayList<>();for(String id:r.curses){Curse cu=curse(id);if(cu!=null)names.add(displayText(cu.name()));}
     text(b,"Run curses: "+String.join("  ·  ",names),px,iy+isz2+9,5.6f,RED,a,pw,Align.right,false);}
+   if(!relics(r).isEmpty()&&r.curses.isEmpty()){String rl="Relics: "+relicNames(r);float rw=pw*.62f;text(b,rl,px+pw-rw,iy+isz2+9,fitSingleLine(rl,5.6f,rw,false),GOLD,a,rw,Align.right,false);}   // right side: "Packages" sits on the left
    Curse path=routeCurse(r,r.routeChoice);if(path!=null){text(b,"Path curse · this encounter: "+displayText(path.name())+"  -  "+pathCurseEffect(path),px,iy+isz2+18,5.6f,RED,a,pw,Align.left,true);}
   }));
   if(!mapActive(r)&&routedRound(r.round)&&segmentStart(r.round))button("Dungeon route",12,38,86,18,()->{r.routeConfirmed=false;save();rebuild();});
@@ -3882,6 +3978,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   button("Settings",W-86,H-22,74,16,this::openDisplay);   // top right on the run screen (user 2026-10-16)
   button("Edit deck",W-86-80,H-22,74,16,()->showRunDeck(r));   // top right next to Settings, small (user 2026-10-17)
   button("Main menu",W-86-160,H-22,74,16,()->{save();mainMenu=true;rebuild();});   // run stays saved: "Continue run" (user 2026-12-07)
+  button("Relics ("+relics(r).size()+")",108,10,74,18,()->showRelics(r));root.addActor(new Painter((b,a)->text(b,r.gold+" Gold",188,23,7,GOLD,a,80,Align.left,true)));   // relics (user 2026-12-09)
   button("Abandon run",12,10,90,18,()->confirm("Abandon run?","The run ends with "+r.wins+(r.wins==1?" win":" wins")+" and "+r.ruhm+" Glory. Unlocks and points are awarded as for a loss.","Abandon","Keep playing",this::endRun));
  }
  // ------------------------------------------------------------------ dungeon routes and permanent boss achievements
@@ -4209,8 +4306,183 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  }
  private void chooseCurse(Curse c){
   Run r=profile().run;r.curses.add(c.id());r.curseOptions.clear();
-  r.phase=r.offers.isEmpty()?"fight":"package";if(r.offers.isEmpty())resumeOpponent(r);save();rebuild();
+  if(!r.offers.isEmpty())r.phase="package";else if(!relicOptions(r).isEmpty())r.phase="relic";else{r.phase="fight";resumeOpponent(r);}
+  save();rebuild();
  }
+ // ------------------------------------------------------------------ relics (user 2026-12-09, reviewed relic by relic with the user)
+ // After boss 1 a choice of three normal relics, after boss 2 three legendary ones; normal relics are also sold in the
+ // Wandering Shop. 9 relics are open from the start, the rest unlock through Elite fights or by buying them in the shop.
+ // Battle relics are custom cards (_mods/rogue-commanders/relics -> res/adventure/common/custom_cards) that start every
+ // battle in your command zone; Lucky Coin and Bargain Seal only work on the map. Icons: relics/icons/<id>.png (Codex).
+ record Relic(String id,String name,String desc,boolean legendary,boolean battle){}
+ static final List<Relic> RELICS=List.of(
+  new Relic("satchel","Wayfarer's Satchel","Start every battle with one more card in your opening hand.",false,true),
+  new Relic("banner","Siege Banner","Your creatures can attack as though they didn't have defender.",false,true),
+  new Relic("purse","Glittering Purse","Start every battle with a Treasure token.",false,true),
+  new Relic("crown_return","Crown of Return","Your first commander tax doesn't apply: recasting your commander costs {2} less.",false,true),
+  new Relic("locket","Heartstone Locket","Whenever you cast your commander, you gain 5 life.",false,true),
+  new Relic("idol","Prismatic Idol","Choose a colour when you take it: your lands that make colorless mana can tap for that colour - then they don't untap during your next untap step.",false,true),
+  new Relic("lens","Seeker's Lens","Start every battle with a Clue token.",false,true),
+  new Relic("lantern","Sage's Lantern","At the beginning of your upkeep, scry 1.",false,true),
+  new Relic("lucky_coin","Lucky Coin","Every battle you win pays 10 more Gold.",false,false),
+  new Relic("bargain","Bargain Seal","Everything in the Wandering Shop costs 20 % less.",false,false),
+  new Relic("spyglass","Spyglass","You play every battle with your opponent's hand revealed.",false,true),
+  new Relic("hollow","Hollow Crown","Start every battle with half your life - but with a Mind Stone on the battlefield.",true,true),
+  new Relic("signet","Wanderer's Signet","Start every battle with a signet: {T}: one mana of any colour, then it gets a stun counter (usable every second turn).",true,true),
+  new Relic("mantle","Mantle of Command","Choose a colour when you take it: the first time you cast your commander each battle, it costs one mana of that colour less.",true,true),
+  new Relic("valor","Crown of Valor","Your commander gets +1/+1 and vigilance - or first strike if it already has vigilance.",true,true),
+  new Relic("spurs","Swiftwind Spurs","Your commander has haste.",true,true),
+  new Relic("chalice","Bloodstone Chalice","Your commander has lifelink.",true,true),
+  new Relic("second_wind","Second Wind","The first time each battle your life drops to 5 or less, you gain 10 life.",true,true),
+  new Relic("soulstone","Soulstone","Whenever your commander deals combat damage to a player, draw a card.",true,true),
+  new Relic("aegis","Aegis Pendant","Your commander has ward {2}.",true,true),
+  new Relic("last_rites","Last Rites","Whenever your commander dies, draw two cards.",true,true));
+ static final List<String> START_RELICS=List.of("satchel","purse","crown_return","locket","lens","lantern","valor","spurs","chalice");
+ static final String[] COLOR_CODES={"W","U","B","R","G"},COLOR_WORDS={"White","Blue","Black","Red","Green"},
+  IDOL_NAMES={"Radiant Idol","Azure Idol","Obsidian Idol","Ember Idol","Verdant Idol"},
+  MANTLE_NAMES={"Mantle of the Dawn","Mantle of the Tides","Mantle of the Night","Mantle of the Flame","Mantle of the Wilds"};
+ // run Gold, Slay the Spire style (user 2026-12-09: relic ~150, cards 25-75)
+ static final int RELIC_PRICE=150,START_GOLD=75,TREASURE_GOLD=50;
+ static final int[] CARD_GOLD={0,25,50,75},SELL_GOLD={0,8,16,25};   // by tier: -, rare, epic, legendary
+ static String relicBase(String id){if(id==null)return null;int i=id.indexOf(':');return i<0?id:id.substring(0,i);}
+ static int relicColor(String id){if(id==null)return -1;int i=id.indexOf(':');return i<0?-1:Arrays.asList(COLOR_CODES).indexOf(id.substring(i+1));}
+ static Relic relic(String id){String b=relicBase(id);if(b==null)return null;for(Relic x:RELICS)if(x.id().equals(b))return x;return null;}
+ static boolean needsColor(Relic x){return x!=null&&(x.id().equals("idol")||x.id().equals("mantle"));}
+ static String relicName(String id){Relic x=relic(id);if(x==null)return "?";int k=relicColor(id);if(k<0)return x.name();return x.id().equals("idol")?IDOL_NAMES[k]:MANTLE_NAMES[k];}
+ static List<String> relics(Run r){if(r.relics==null)r.relics=new ArrayList<>();
+  for(int i=r.relics.size()-1;i>=0;i--){String id=r.relics.get(i);   // runs from before the relic review (user 2026-12-09)
+   if("idol".equals(id))r.relics.set(i,"idol:G");
+   else if("mantle".equals(id)){Cmd c=cmd(r.commander);String cc=c==null||c.colors==null||c.colors.isEmpty()?"W":c.colors.substring(0,1);r.relics.set(i,"mantle:"+cc);}
+   else if(relic(id)==null)r.relics.remove(i);}
+  return r.relics;}
+ static List<String> relicOptions(Run r){if(r.relicOptions==null)r.relicOptions=new ArrayList<>();return r.relicOptions;}
+ static boolean hasRelic(Run r,String base){if(r==null)return false;for(String id:relics(r))if(base.equals(relicBase(id)))return true;return false;}
+ static List<String> unlockedRelics(Profile p){if(p.relicsUnlocked==null)p.relicsUnlocked=new ArrayList<>(START_RELICS);return p.relicsUnlocked;}
+ static void markUnlocked(Profile p,String base){if(!unlockedRelics(p).contains(base))p.relicsUnlocked.add(base);}
+ static List<String> relicPool(Run r,boolean legendary,long salt,int count,boolean lockedToo){
+  List<String> open=unlockedRelics(profile());List<String> pool=new ArrayList<>();
+  for(Relic x:RELICS)if(x.legendary()==legendary&&!hasRelic(r,x.id())&&(lockedToo||open.contains(x.id())))pool.add(x.id());
+  Collections.shuffle(pool,new Random(r.seed*131+salt));return new ArrayList<>(pool.subList(0,Math.min(count,pool.size())));
+ }
+ static List<String> relicOffer(Run r,boolean legendary){return relicPool(r,legendary,r.round*7L+(legendary?3:1),3,false);}
+ /** Elite win: one locked relic opens for every future run */
+ static String unlockRelic(Profile p,Run r){
+  List<String> locked=new ArrayList<>();for(Relic x:RELICS)if(!unlockedRelics(p).contains(x.id()))locked.add(x.id());
+  if(locked.isEmpty())return null;String id=locked.get(new Random(r.seed^((long)r.round*0xE1E7L)).nextInt(locked.size()));markUnlocked(p,id);return id;
+ }
+ static String relicColorHex(Relic x){return x.legendary()?"ff9f43":"6fd3ff";}
+ static String relicNames(Run r){List<String> l=new ArrayList<>();for(String id:relics(r))if(relic(id)!=null)l.add(relicName(id));return String.join("  ·  ",l);}
+ /** Gold a card sells for: by its reward tier in the commander's packages (no tier = not sellable) */
+ static int sellPrice(Cmd c,String name){   // lowest tier the card has, so it never sells above its shop tier (long test 2026-12-09)
+  if(c==null||name==null||isBasic(name))return 0;int low=9;
+  for(Theme t:c.themes)if(t.cards!=null)for(CardRef x:t.cards)if(name.equals(x.n)){int k=tierRank(x.tier);if(k>0)low=Math.min(low,k);}
+  return low==9?0:SELL_GOLD[Math.min(3,low)];
+ }
+ /** shop price with +-10 % like Slay the Spire, fixed per run, floor and item; Bargain Seal -20 % */
+ static int shopPrice(Run r,int base,String key){
+  float v=base*(.9f+.2f*new Random(r.seed^((long)key.hashCode()*31L)^((long)r.round*0x5409L)).nextFloat());
+  if(hasRelic(r,"bargain"))v*=.8f;return Math.max(1,Math.round(v));
+ }
+ static int battleGold(Run r,boolean elite,boolean boss){
+  Random rnd=new Random(r.seed^((long)r.round*0x601DL)^r.extraWins);int g=boss?100:elite?30+rnd.nextInt(11):15+rnd.nextInt(6);
+  return g+(hasRelic(r,"lucky_coin")?10:0);
+ }
+ static boolean commanderHasVigilance(Run r){
+  try{PaperCard pc=paper(r.commander);if(pc==null)return false;for(String k:pc.getRules().getMainPart().getKeywords())if(k.equalsIgnoreCase("Vigilance"))return true;}catch(Throwable t){log(t);}
+  return false;
+ }
+ /** what the relics do in a battle: relic cards to the command zone, start tokens/cards to the battlefield */
+ static void applyRelics(Run r,EffectData player){
+  List<String> field=new ArrayList<>(),zone=new ArrayList<>();
+  if(player.startBattleWithCard!=null)field.addAll(Arrays.asList(player.startBattleWithCard));
+  for(String id:relics(r)){Relic x=relic(id);if(x==null||!x.battle())continue;
+   switch(x.id()){
+    case "satchel"->{player.changeStartCards+=1;zone.add(x.name());}
+    case "purse"->{field.add("c_a_treasure_sac");zone.add(x.name());}
+    case "lens"->{field.add("c_a_clue_draw");zone.add(x.name());}
+    case "hollow"->{field.add("Mind Stone");zone.add(x.name());}
+    case "signet"->field.add("Wanderer's Signet");
+    case "valor"->zone.add(commanderHasVigilance(r)?"Honed Crown of Valor":"Crown of Valor");
+    case "idol","mantle"->{if(relicColor(id)>=0)zone.add(relicName(id));}
+    case "second_wind"->zone.add("Second Wind Talisman");
+    case "last_rites"->zone.add("Last Rites Wreath");
+    default->zone.add(x.name());
+   }}
+  if(hasRelic(r,"hollow")){int start=LIFE+player.lifeModifier;player.lifeModifier-=Math.max(0,start/2);}   // after every other life change
+  if(!field.isEmpty())player.startBattleWithCard=field.toArray(new String[0]);
+  if(!zone.isEmpty())player.startBattleWithCardInCommandZone=zone.toArray(new String[0]);
+ }
+ static final Map<String,Texture> relicIcons=new HashMap<>();static final Set<String> missingRelicIcons=new HashSet<>();
+ static Texture relicIcon(String id){
+  String b=relicBase(id);if(b==null||missingRelicIcons.contains(b))return null;Texture t=relicIcons.get(b);if(t!=null)return t;
+  var f=Gdx.files.absolute(DIR+"relics/icons/"+b+".png");if(!f.exists()){missingRelicIcons.add(b);return null;}
+  try{t=new Texture(f,true);t.setFilter(Texture.TextureFilter.MipMapLinearLinear,Texture.TextureFilter.Linear);relicIcons.put(b,t);return t;}
+  catch(Exception e){log(e);missingRelicIcons.add(b);return null;}
+ }
+ static void drawRelicIcon(Batch b,String id,float x,float y,float s,float a){
+  Texture t=relicIcon(id);Relic q=relic(id);Color col=q==null?DIM:Color.valueOf(relicColorHex(q));
+  if(t!=null){Color o=b.getColor().cpy();b.setColor(1,1,1,a);b.draw(t,x,y,s,s);b.setColor(o);}
+  else{disc(b,x+s/2,y+s/2,s/2,col,a*.55f);disc(b,x+s/2,y+s/2,s/2-2,Color.valueOf("0e1119"),a);}
+  frame(b,x,y,s,s,.6f,col,a*.7f);
+ }
+ /** colour choice for Prismatic Idol / Mantle of Command: the commander's colours (all five for a colorless one) */
+ private void pickRelicColor(Run r,Relic x,Runnable then){
+  Group g=pushOverlay();Cmd c=cmd(r.commander);String cc=c==null||c.colors==null?"":c.colors;
+  List<Integer> opts=new ArrayList<>();for(int k=0;k<5;k++)if(cc.isEmpty()||cc.contains(COLOR_CODES[k]))opts.add(k);
+  float w=Math.min(W()-40,300),h=78,x0=(W()-w)/2,y0=(H()-h)/2;   // compact: title, text, one row of colour buttons (long test 2026-12-09)
+  g.addActor(new Painter((b,a)->{rect(b,0,0,W(),H(),Color.BLACK,a*.62f);
+   Color o=b.getColor().cpy();b.setColor(1,1,1,a);panel().draw(b,x0,y0,w,h);b.setColor(o);frame(b,x0+2,y0+2,w-4,h-4,.7f,GOLD,a*.5f);
+   text(b,"Choose a colour",x0,y0+h-8,10,GOLD,a,w,Align.center,true);
+   text(b,x.name()+": "+x.desc(),x0+12,y0+h-26,5.8f,TEXT,a,w-24,Align.center,false);}));
+  float bw=Math.min(70,(w-20-(opts.size()-1)*4)/Math.max(1,opts.size())),bx=x0+(w-(bw*opts.size()+4*(opts.size()-1)))/2;
+  for(int i=0;i<opts.size();i++){int k=opts.get(i);
+   Btn cb=new Btn(COLOR_WORDS[k],bx+i*(bw+4),y0+10,bw,18,()->{relics(r).add(x.id()+":"+COLOR_CODES[k]);closeOverlay();then.run();});cb.gold=true;g.addActor(cb);}
+ }
+ private void buildRelic(Run r){
+  background(r.commander,.78f);
+  List<String> opts=relicOptions(r);boolean legendary=!opts.isEmpty()&&relic(opts.get(0))!=null&&relic(opts.get(0)).legendary();
+  title(legendary?"Legendary Relic":"Relic","The boss guarded a relic. Choose one - it works in every battle until the run ends.");
+  float W=W(),H=H();int n=opts.size();float gap=10,pw=Math.min(170,(W-24-gap*(n-1))/Math.max(1,n)),ph=Math.min(170,H-100),py=(H-ph)/2-8;
+  float x0=(W-(pw*n+gap*(n-1)))/2;
+  for(int i=0;i<n;i++){
+   Relic x=relic(opts.get(i));if(x==null)continue;float px=x0+i*(pw+gap);Color col=Color.valueOf(relicColorHex(x));float is=Math.min(62,pw*.42f);
+   root.addActor(new Painter((b,a)->{Color o=b.getColor().cpy();b.setColor(1,1,1,a*.95f);panel().draw(b,px,py,pw,ph);b.setColor(o);
+    frame(b,px+2,py+2,pw-4,ph-4,.8f,col,a*(.45f+.3f*(float)Math.sin(time*2.2f)));
+    text(b,x.name(),px,py+ph-10,fitSingleLine(x.name(),9.5f,pw-12,true),col,a,pw,Align.center,true);
+    text(b,x.legendary()?"legendary relic":"relic",px,py+ph-25,5.6f,DIM,a,pw,Align.center,false);
+    drawRelicIcon(b,x.id(),px+(pw-is)/2,py+ph-33-is,is,a);
+    text(b,x.desc(),px+8,py+ph-40-is,6.2f,TEXT,a,pw-16,Align.center,false);}));
+   Btn take=button("Take",px+pw/2-40,py+8,80,17,()->chooseRelic(x));take.gold=true;
+  }
+  if(!relics(r).isEmpty())root.addActor(new Painter((b,a)->text(b,"Your relics: "+relicNames(r),12,30,6,GOLD,a,W()-24,Align.center,false)));
+ }
+ private void chooseRelic(Relic x){
+  Run r=profile().run;if(r==null||!relicOptions(r).contains(x.id()))return;
+  Runnable done=()->{relicOptions(r).clear();toast(x.name()+" - "+x.desc());afterReward(r);save();rebuild();};
+  if(needsColor(x))pickRelicColor(r,x,done);else{relics(r).add(x.id());done.run();}
+ }
+ /** relic collection: every relic, owned (this run) / unlocked / locked (user 2026-12-09 "man kann seine relics ansehen") */
+ private void showRelics(Run r){
+  Group g=pushOverlay();Profile p=profile();List<String> open=new ArrayList<>(unlockedRelics(p));
+  int cols=3,rows=(RELICS.size()+cols-1)/cols;float w=Math.min(W()-20,520),h=Math.min(H()-16,46+rows*31f),x=(W()-w)/2,y=(H()-h)/2;
+  float cw=(w-20)/cols,chh=(h-46)/rows;
+  g.addActor(new Painter((b,a)->{
+   rect(b,0,0,W(),H(),Color.BLACK,a*.66f);
+   Color o=b.getColor().cpy();b.setColor(1,1,1,a);panel().draw(b,x,y,w,h);b.setColor(o);
+   frame(b,x+2,y+2,w-4,h-4,.7f,GOLD,a*.5f);
+   text(b,"Relics",x,y+h-7,10,GOLD,a,w,Align.center,true);
+   text(b,(r==null?"":"This run: "+relics(r).size()+"   ·   ")+"Unlocked "+open.size()+" / "+RELICS.size()+"   ·   locked relics open by beating Elite fights or buying them in the Wandering Shop",x+10,y+h-21,5.4f,DIM,a,w-20,Align.center,false);
+   for(int i=0;i<RELICS.size();i++){Relic q=RELICS.get(i);float cx=x+10+(i%cols)*cw,cy=y+h-34-(i/cols+1)*chh;
+    boolean owned=hasRelic(r,q.id()),unlocked=owned||open.contains(q.id());float is=Math.min(24,chh-4),la=unlocked?a:a*.45f;
+    if(owned){rect(b,cx-2,cy-1,cw-2,chh-1,Color.valueOf("2a2410"),a*.8f);frame(b,cx-2,cy-1,cw-2,chh-1,.6f,GOLD,a*.8f);}
+    drawRelicIcon(b,q.id(),cx,cy+(chh-is)/2,is,la);
+    String nm=owned?relicOwnedName(r,q.id()):q.name();float tw=cw-is-10;
+    text(b,nm+(owned?"  ✓":""),cx+is+4,cy+chh-3,fitSingleLine(nm,6,tw,true),unlocked?Color.valueOf(relicColorHex(q)):DIM,a,tw,Align.left,true);
+    text(b,unlocked?q.desc():"Locked",cx+is+4,cy+chh-11,4.8f,unlocked?TEXT:DIM,la,tw,Align.left,false);}
+  }));
+  Btn ok=new Btn("Close",x+w/2-40,y+5,80,15,this::closeOverlay);ok.gold=true;g.addActor(ok);
+ }
+ static String relicOwnedName(Run r,String base){for(String id:relics(r))if(base.equals(relicBase(id)))return relicName(id);return relic(base)==null?base:relic(base).name();}
  /** opponents' starting life rises from 15 (round 1) to 60 (round 15); bosses get 5 more */
  // curve instead of a straight line (user 2026-10-16: early floors too hard): 15,16,17,19,30(boss),25,28,31,34,43(boss),42,46,51,55,65(boss)
  static int enemyLife(int round){return 15+Math.round(45f*(float)Math.pow((Math.max(1,round)-1)/(float)(MAX_ROUNDS-1),1.5))+(round==5?8:round%5==0?5:0);}   // first boss 30 life (user 2026-10-17)
@@ -4239,7 +4511,8 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   if(r.trueRogue&&r.life>0&&r.life<LIFE)cursed.lifeModifier+=r.life-LIFE;
   if("half".equals(r.nextFightPenalty))cursed.lifeModifier-=((r.trueRogue&&r.life>0?r.life:LIFE)+1)/2;   // An Offer You Can't Refuse
   if("hand4".equals(r.nextFightPenalty))cursed.changeStartCards-=3;   // true rogue-like: start with the life you ended the last battle with
-  if(cursed.lifeModifier!=0||cursed.changeStartCards!=0)bonus.opponent=cursed;
+  applyRelics(r,cursed);
+  if(cursed.lifeModifier!=0||cursed.changeStartCards!=0||cursed.startBattleWithCard!=null||cursed.startBattleWithCardInCommandZone!=null)bonus.opponent=cursed;
   return bonus;
  }
  private void startRound(){
@@ -4286,9 +4559,14 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   return "ROGUE COMMANDERS  ·  ROUND "+p.run.round+"/"+runLimit(p.run)+(p.run.round%5==0?"  ·  BOSS":"")+(bestOfThree(p.run)?"  ·  BEST OF 3":"");}
  /** the commander's card image (selected illustration) for the result screen */
  public static Texture duelArt(){Profile p=profile;if(p==null||p.run==null)return null;try{return cardTexture(p.run.commander);}catch(Throwable t){return null;}}
+ static boolean lastGameDraw(){try{var gv=forge.screens.match.MatchController.instance.getGameView();var g=gv==null?null:gv.getGame();
+  return g!=null&&g.getOutcome()!=null&&g.getOutcome().getWinCondition()==forge.game.GameEndReason.Draw;}catch(Throwable t){return false;}}
  @Override public void setWinner(boolean winner,boolean isArena){
   restoreGuiName();
   Run r=profile().run;if(r==null||!"fight".equals(r.phase))return;
+  if(!winner&&lastGameDraw()){   // CR 104.4b draw (endless loop guard / Forge loop rule): replay this fight, no loss (user 2026-12-09)
+   if(r.duelStart>0){profile().activeMs+=Math.min(45*60_000L,Math.max(0,System.currentTimeMillis()-r.duelStart));r.duelStart=0;}
+   toast("Draw - the fight starts again.");save();startRound();return;}
   finishDuelAchievements(profile(),r,winner);
   if(r.savedBlessing!=null){try{Current.player().clearBlessing();Current.player().addBlessing(r.savedBlessing);}catch(Exception e){log(e);}r.savedBlessing=null;}
   long duelMs=r.duelStart>0?Math.max(0,System.currentTimeMillis()-r.duelStart):-1;   // real time of this duel
@@ -4305,14 +4583,18 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    if(r.trueRogue){int end=humanLife();if(end>0)r.life=Math.max(1,Math.min(LIFE,end));}   // healing never above the starting life
    if(duelMs>0&&duelMs<4*60_000L)r.quickWin++;else if(duelMs>20*60_000L)r.longWin++;   // score: won in < 4 min / > 20 min
    if(r.round%5==0&&bossVoiceId(r.opponent)!=null){long ms=bossVoice(r.opponent,"defeat",0);voiceLater(r.commander,"victory",ms+500);}else voice(r.commander,"victory");
-   if(r.extraFight){r.extraFight=false;r.extraDeck=null;r.extraWins++;r.ruhm+=Math.max(1,r.round/2);   // ambush from a ? room: normal reward, the floor stays
+   if(r.extraFight){int eg=battleGold(r,false,false);r.gold+=eg;toast("+"+eg+" Gold");r.extraFight=false;r.extraDeck=null;r.extraWins++;r.ruhm+=Math.max(1,r.round/2);   // ambush from a ? room: normal reward, the floor stays
     r.phase="package";r.offers=makeOffers(r);if(r.offers.isEmpty())afterReward(r);save();rebuild();return;}
-   if(r.eliteFight){r.eliteFight=false;r.eliteBonus=1;r.ruhm+=2;}
+   int bg=battleGold(r,r.eliteFight,r.round%5==0);r.gold+=bg;String goldMsg="+"+bg+" Gold";   // run Gold, Slay the Spire style (user 2026-12-09)
+   if(r.eliteFight){r.eliteFight=false;r.eliteBonus=1;r.ruhm+=2;String ur=unlockRelic(profile(),r);if(ur!=null)goldMsg+="  ·  Relic unlocked: "+relic(ur).name();}   // Elite wins open locked relics
+   toast(goldMsg);
    int won=r.round;recordDungeonWin(profile(),r,won);
    if(won%5==0&&won<15){Profile pr=profile();pr.packageRerolls++;toast("Boss beaten - you earned a package reroll ("+pr.packageRerolls+", kept over runs).");}   // one reroll per boss (user 2026-10-18)
    creditBossGold(profile(),r,r.round);
    r.wins++;r.ruhm+=r.round;r.round++;updateCommanderAchievements(profile());
-   if(r.wins>=runLimit(r)){r.completed=true;profile().hardUnlocked=true;save();endRun();return;}r.phase="package";r.offers=makeOffers(r);if(r.offers.isEmpty())afterReward(r);
+   if(r.wins>=runLimit(r)){r.completed=true;profile().hardUnlocked=true;save();endRun();return;}
+   if(won==5||won==10)r.relicOptions=relicOffer(r,won==10);   // relic after boss 1 (normal) and boss 2 (legendary)
+   r.phase="package";r.offers=makeOffers(r);if(r.offers.isEmpty())afterReward(r);
    if(r.cursed&&(won==5||won==10||won==14)){r.curseOptions=curseOffer(r,won>=10);if(!r.curseOptions.isEmpty())r.phase="curse";}   // + one before the final boss
    save();rebuild();}
   else{r.lost=true;if(r.round%5==0&&bossVoiceId(r.opponent)!=null){long ms=bossVoice(r.opponent,"victory",0);voiceLater(r.commander,"defeat",ms+500);}else voice(r.commander,"defeat");endRun();}
@@ -4746,6 +5028,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    if(!r.offers.isEmpty()){r.phase="package";toast("The bargain is kept: choose your BONUS Epic package.");return;}
    r.forcedTier=-1;
   }
+  if(!relicOptions(r).isEmpty()){r.phase="relic";return;}   // boss relic after the package reward
   String enc=mapActive(r)?null:rollEncounter(r);   // with the Spire map, encounters sit on the map (? rooms)
   if(enc!=null){r.encounter=enc;r.encounters++;r.encounterTypes.add(enc);r.phase="encounter";merchantPick.clear();return;}
   r.phase="fight";resumeOpponent(r);
@@ -4753,7 +5036,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  static String rollEncounter(Run r){
   if(r.wins<2||r.encounters>=MAX_ENCOUNTERS||r.round%5==0||r.round>=15)return null;
   Random rnd=new Random(r.seed^((long)r.round*0x51ED27L)^0x3E7L);if(rnd.nextDouble()>=ENCOUNTER_CHANCE)return null;
-  List<String> kinds=new ArrayList<>(List.of("relics","favor","offer","merchant"));kinds.removeAll(r.encounterTypes);
+  List<String> kinds=new ArrayList<>(List.of("offer","merchant"));kinds.removeAll(r.encounterTypes);
   if(merchantCards(r).isEmpty())kinds.remove("merchant");
   if(kinds.isEmpty())return null;return kinds.get(rnd.nextInt(kinds.size()));
  }
@@ -4772,23 +5055,114 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    }
   }
  }
- // ---- Heirloom shop: permanent general unlocks (heirlooms) for Ancient Relics
- static int heirloomPrice(CardRef x){return "stark".equals(x.tier)?15:"gut".equals(x.tier)?10:6;}
+ // ---- Shrine of Divine Favor: the meta shop outside runs (user 2026-12-09). 25 permanent unlocks per commander (heirlooms +
+ //      a curated legendary pool), paid with Divine Favor; new wares after every run with at least one win.
+ //      The wares fit the selected commander; every unlock counts for all commanders (user 2026-12-09).
+ static final String[][] META_LEGENDARY={   // name, colour identity - only sold in the Shrine, never a random Glory unlock
+  {"Tundra","WU"},{"Underground Sea","UB"},{"Badlands","BR"},{"Taiga","RG"},{"Savannah","GW"},
+  {"Scrubland","WB"},{"Volcanic Island","UR"},{"Bayou","BG"},{"Plateau","RW"},{"Tropical Island","GU"},
+  {"Mana Crypt",""},{"Mana Vault",""},{"Grim Monolith",""},{"Chrome Mox",""},{"Mox Diamond",""},
+  {"Lotus Petal",""},{"Jeweled Lotus",""},{"The One Ring",""},{"Mox Opal",""},{"Mox Amber",""},
+  {"Ancient Tomb",""},{"Cavern of Souls",""},{"Urza's Saga",""},{"City of Traitors",""}};   // no Gaea's Cradle (user 2026-12-09)
+ static final Map<String,Integer> META_LEGENDARY_PRICE=Map.of("Mana Crypt",40,"The One Ring",40,"Jeweled Lotus",35);   // duals 25, the rest 30
+ static final int META_SLOTS=16,META_LEGENDARY_SLOTS=5,META_PER_PAGE=16,META_COLS=8;   // 16 wares per rotation on one page (user 2026-12-09)
+ static final String[][] META_FETCH={   // fetch lands: Shrine-only heirlooms, per commander (user 2026-12-09)
+  {"Flooded Strand","WU"},{"Polluted Delta","UB"},{"Bloodstained Mire","BR"},{"Wooded Foothills","RG"},{"Windswept Heath","GW"},
+  {"Marsh Flats","WB"},{"Scalding Tarn","UR"},{"Verdant Catacombs","BG"},{"Arid Mesa","RW"},{"Misty Rainforest","GU"}};
+ static boolean isFetch(String n){for(String[] e:META_FETCH)if(e[0].equals(n))return true;return false;}
+ static final Set<String> SHOCKS=Set.of("Hallowed Fountain","Watery Grave","Blood Crypt","Stomping Ground","Temple Garden","Godless Shrine","Steam Vents","Overgrown Tomb","Sacred Foundry","Breeding Pool");
+ static boolean shrineOnly(CardRef x){return "legendary".equals(x.tier)||isFetch(x.n);}
+ static CardRef[] withMetaLegendary(CardRef[] base){
+  List<CardRef> out=new ArrayList<>(Arrays.asList(base));Set<String> have=new HashSet<>();for(CardRef x:base)have.add(x.n);
+  for(String[] e:META_LEGENDARY)if(have.add(e[0])){CardRef x=new CardRef();x.n=e[0];x.c=e[1];x.tier="legendary";x.cat="Legendary";out.add(x);}
+  for(String[] e:META_FETCH)if(have.add(e[0])){CardRef x=new CardRef();x.n=e[0];x.c=e[1];x.tier="stark";x.cat="lands";out.add(x);}
+  return out.toArray(new CardRef[0]);
+ }
+ static boolean isDual(String n){for(int i=0;i<10;i++)if(META_LEGENDARY[i][0].equals(n))return true;return false;}
+ static final int META_PRICE_FACTOR=2;   // Shrine prices doubled (user 2026-12-09): heirlooms 12/20/30, duals 50, legendary 60-80
+ static int metaPrice(CardRef x){if("legendary".equals(x.tier)&&!isDual(x.n)&&isArtifactCard(x.n))return 100;   // legendary artifacts 100 (user 2026-12-09)
+  return META_PRICE_FACTOR*("legendary".equals(x.tier)?META_LEGENDARY_PRICE.getOrDefault(x.n,isDual(x.n)?25:30):heirloomPrice(x));}
+ static CardRef unlockRef(String n){for(CardRef x:content().unlocks)if(x.n.equals(n))return x;return null;}
+ static List<String> shrineFor(Profile p,String commander){if(p.shrineUnlocks==null)p.shrineUnlocks=new HashMap<>();return p.shrineUnlocks.computeIfAbsent(commander,k->new ArrayList<>());}
+ static boolean ownedFor(Profile p,Cmd c,String n){return p.general.contains(n)||c!=null&&p.shrineUnlocks!=null&&p.shrineUnlocks.getOrDefault(c.name,List.of()).contains(n);}
+ /** this commander's 16 wares (user 2026-12-09): 2 random original duals, 2 fetch + 2 shock lands, the rest completely
+  *  random (heirlooms and the legendary pool) with at least one artifact - all fitting its colours */
+ static boolean isArtifactCard(String n){PaperCard pc=paper(n);return pc!=null&&pc.getRules().getType().isArtifact()&&!pc.getRules().getType().isLand();}
+ static List<String> metaShop(Profile p,Cmd c){
+  if(c==null)return List.of();if(p.metaShopBy==null)p.metaShopBy=new HashMap<>();
+  List<String> have=p.metaShopBy.get(c.name);if(have!=null&&!have.isEmpty()&&have.size()<=META_SLOTS)return have;   // older, larger stocks are rolled again
+  if(p.metaShopSeed==0)p.metaShopSeed=System.nanoTime();
+  Random rng=new Random(p.metaShopSeed^((long)c.name.hashCode()*0x9e3779b9L)^((long)(p.shrineRerollCount==null?0:p.shrineRerollCount.getOrDefault(c.name,0))*0x51afd7edL));
+  List<CardRef> pool=new ArrayList<>();
+  for(CardRef x:content().unlocks)if(!ownedFor(p,c,x.n)&&fits(x.c,c.colors)&&paper(x.n)!=null)pool.add(x);
+  Collections.shuffle(pool,rng);
+  List<CardRef> fixed=new ArrayList<>(),rest=new ArrayList<>();int duals=0,fetch=0,shock=0;
+  for(CardRef x:pool){
+   if(isDual(x.n)){if(duals<2){fixed.add(x);duals++;}}
+   else if(isFetch(x.n)){if(fetch<2){fixed.add(x);fetch++;}}
+   else if(SHOCKS.contains(x.n)){if(shock<2){fixed.add(x);shock++;}}
+   else rest.add(x);
+  }
+  List<CardRef> picked=new ArrayList<>(rest.subList(0,Math.max(0,Math.min(rest.size(),META_SLOTS-fixed.size()))));
+  if(picked.stream().noneMatch(x->isArtifactCard(x.n)))for(CardRef x:rest)if(!picked.contains(x)&&isArtifactCard(x.n)){if(!picked.isEmpty())picked.remove(picked.size()-1);picked.add(x);break;}   // always at least 1 artifact
+  picked.sort(Comparator.comparingInt((CardRef x)->-metaPrice(x)));
+  List<String> out=new ArrayList<>();for(CardRef x:fixed)out.add(x.n);for(CardRef x:picked)out.add(x.n);
+  p.metaShopBy.put(c.name,out);return out;
+ }
+ static boolean buyMeta(Profile p,Cmd c,String n){
+  CardRef x=unlockRef(n);if(c==null||x==null||ownedFor(p,c,n)||!metaShop(p,c).contains(n))return false;int price=metaPrice(x);
+  if(p.goldBalance<price)return false;
+  p.goldBalance-=price;p.general.add(n);noteUnlock(p,n);   // every Shrine unlock is for all commanders (user 2026-12-09: "sonst zu confusing")
+ award(p,"card:"+n);return true;
+ }
+ private void buildMetaShop(Profile p){
+  artBackground("favor",.42f);Cmd c=p.selected==null?null:cmd(p.selected);
+  List<String> wares=metaShop(p,c);int pages=Math.max(1,(wares.size()+META_PER_PAGE-1)/META_PER_PAGE);metaShopPage=Math.max(0,Math.min(metaShopPage,pages-1));
+  String who=c==null?"your commander":c.name.split(",")[0];
+  title("SHRINE OF DIVINE FAVOR","Wares for "+who+"  ·  every unlock counts for all commanders");
+  root.addActor(new Painter((b,a)->{relicAmount(b,p.goldBalance,W()-14,H()-10,8,a);text(b,"Divine Favor",W()-160,H()-24,5.4f,Color.valueOf("c9c1b0"),a,146,Align.right,false);}));
+  if(c==null)root.addActor(new Painter((b,a)->text(b,"Choose a commander first.",0,H()*.55f,9,GOLD,a,W(),Align.center,true)));
+  float top=H()-40,bottom=38,gap=8;
+  float ch=Math.min((top-bottom-2*15)/2,((W()-24-(META_COLS-1)*gap)/META_COLS)/.716f),cw=ch*.716f;
+  float x0=(W()-(cw*META_COLS+gap*(META_COLS-1)))/2;
+  for(int i=metaShopPage*META_PER_PAGE,k=0;i<Math.min(wares.size(),(metaShopPage+1)*META_PER_PAGE);i++,k++){
+   String n=wares.get(i);CardRef x=unlockRef(n);if(x==null)continue;
+   int col=k%META_COLS,row=k/META_COLS;float xx=x0+col*(cw+gap),yy=top-ch-row*(ch+15);
+   root.addActor(new CardView(n,xx,yy,cw,ch));
+   boolean owned=ownedFor(p,c,n),legend="legendary".equals(x.tier);int price=metaPrice(x);
+   Btn buy=button(owned?"Unlocked":(legend?"Legendary · ":"")+price+" favor",xx,yy-12,cw,11,()->{
+    Profile q=profile();if(buyMeta(q,c,n)){save();toast(n+" is unlocked for every commander - add it with \"Prepare deck\".");rebuild();}
+    else if(!ownedFor(q,c,n))toast("Not enough Divine Favor ("+q.goldBalance+" / "+price+").");});
+   buy.disabled=owned||p.goldBalance<price;buy.gold=!buy.disabled;
+  }
+  button("Back",12,10,84,21,()->{metaShopOpen=false;rebuild();});
+  if(c!=null){Btn rr=button("Free reroll ("+p.shrineRerolls+")",104,10,96,21,()->{Profile q=profile();if(q.shrineRerolls<=0)return;q.shrineRerolls--;
+    if(q.shrineRerollCount==null)q.shrineRerollCount=new HashMap<>();q.shrineRerollCount.merge(c.name,1,Integer::sum);if(q.metaShopBy!=null)q.metaShopBy.remove(c.name);metaShopPage=0;save();toast("New wares for "+who+".");rebuild();});
+   rr.disabled=p.shrineRerolls<=0;rr.gold=!rr.disabled;}   // earned by reaching the 2nd boss in a run
+  if(pages>1){
+   Btn prev=button("< Prev",W()/2-110,12,70,18,()->{metaShopPage--;rebuild();});prev.disabled=metaShopPage==0;
+   Btn next=button("Next >",W()/2+40,12,70,18,()->{metaShopPage++;rebuild();});next.disabled=metaShopPage>=pages-1;
+   int pg=metaShopPage+1;root.addActor(new Painter((b,a)->text(b,"Page "+pg+" / "+pages,W()/2-40,24,6,TEXT,a,80,Align.center,false)));
+  }
+  root.addActor(new Painter((b,a)->text(b,"New wares after a won run  ·  free reroll for reaching the 2nd boss.",W()/2+118,24,5.5f,DIM,a,W()/2-130,Align.right,false)));
+ }
+ // ---- Heirloom shop: permanent general unlocks (heirlooms) for Divine Favor (old saves only; the Shrine replaces it)
+ static int heirloomPrice(CardRef x){return "legendary".equals(x.tier)?META_LEGENDARY_PRICE.getOrDefault(x.n,30):"stark".equals(x.tier)?15:"gut".equals(x.tier)?10:6;}
  static List<CardRef> heirloomStock(Run r){
   Profile p=profile();Cmd c=cmd(r.commander);List<CardRef> pool=new ArrayList<>();
-  for(CardRef x:content().unlocks)if(!p.general.contains(x.n)&&c!=null&&fits(x.c,c.colors)&&paper(x.n)!=null)pool.add(x);
+  for(CardRef x:content().unlocks)if(!p.general.contains(x.n)&&!shrineOnly(x)&&c!=null&&fits(x.c,c.colors)&&paper(x.n)!=null)pool.add(x);
   Collections.shuffle(pool,new Random(r.seed^((long)r.round*0x77L)));return pool.subList(0,Math.min(6,pool.size()));
  }
  private void buildHeirloomShop(Run r){
-  Profile p=profile();title("THE HEIRLOOM VAULT · "+p.progressionPoints+" ANCIENT RELICS","Heirlooms are unlocked forever for every future run. Prices in Ancient Relics.");
+  Profile p=profile();title("THE HEIRLOOM VAULT · "+p.goldBalance+" DIVINE FAVOR","Heirlooms are unlocked forever for every future run. Prices in Divine Favor.");
   List<CardRef> stock=heirloomStock(r);int n=Math.max(1,stock.size());float gap=8,cw=Math.min((W()-24-gap*(n-1))/n,(H()-120)*.716f),ch=cw/.716f;
   float x0=(W()-(cw*n+gap*(n-1)))/2,y=H()-60-ch;
   for(int i=0;i<stock.size();i++){CardRef x=stock.get(i);float xx=x0+i*(cw+gap);
    root.addActor(new CardView(x.n,xx,y,cw,ch));int price=heirloomPrice(x);boolean owned=p.general.contains(x.n);
-   Btn buy=button(owned?"Unlocked":price+" relics",xx,y-14,cw,12,()->{
-    Profile q=profile();if(q.general.contains(x.n)||q.progressionPoints<price)return;
-    q.progressionPoints-=price;q.general.add(x.n);noteUnlock(q,x.n);save();toast(x.n+" is now an heirloom - add it with \"Prepare deck\".");rebuild();});
-   buy.disabled=owned||p.progressionPoints<price;buy.gold=!buy.disabled;}
+   Btn buy=button(owned?"Unlocked":price+" favor",xx,y-14,cw,12,()->{
+    Profile q=profile();if(q.general.contains(x.n)||q.goldBalance<price)return;
+    q.goldBalance-=price;q.general.add(x.n);noteUnlock(q,x.n);save();toast(x.n+" is now an heirloom - add it with \"Prepare deck\".");rebuild();});
+   buy.disabled=owned||p.goldBalance<price;buy.gold=!buy.disabled;}
   Btn go=button("Leave the vault",W()/2-70,12,140,22,()->leaveEncounter(r));go.gold=true;
  }
  // ---- An Offer You Can't Refuse: a penalty for the next fight, an extra Epic package after it
@@ -4798,8 +5172,8 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    text(b,"Refusing costs nothing.",0,H()*.62f,7,DIM,a,W(),Align.center,false);
    text(b,"Reward for winning the next fight: +1 Epic package (on top of the normal reward)",0,H()*.55f,6.5f,GOLD,a,W(),Align.center,false);}));
   float bw=Math.min(220,(W()-40)/2);
-  Btn half=button("Sign: start the next fight with HALF your life",W()/2-bw-6,H()*.38f,bw,22,()->{r.nextFightPenalty="half";r.bonusEpicPending=true;toast("Signed. Next fight: half life.");leaveEncounter(r);});
-  Btn hand=button("Sign: next fight opening hand of only 4 cards",W()/2+6,H()*.38f,bw,22,()->{r.nextFightPenalty="hand4";r.bonusEpicPending=true;toast("Signed. Next fight: 4-card opening hand.");leaveEncounter(r);});
+  Btn half=button("Sign: next fight at half life",W()/2-bw-6,H()*.38f,bw,22,()->{r.nextFightPenalty="half";r.bonusEpicPending=true;toast("Signed. Next fight: half life.");leaveEncounter(r);});
+  Btn hand=button("Sign: next fight with a 4-card hand",W()/2+6,H()*.38f,bw,22,()->{r.nextFightPenalty="hand4";r.bonusEpicPending=true;toast("Signed. Next fight: 4-card opening hand.");leaveEncounter(r);});
   half.gold=true;hand.gold=true;
   button("Refuse",W()/2-60,H()*.38f-34,120,18,()->leaveEncounter(r));
  }
@@ -4858,7 +5232,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  static double completionRewardMultiplier(Run r){return r.completed&&r.wins>=15?1.5:1.0;}
  /** easy first unlocks: until a profile owns 12 heirlooms/signature cards, every run gives at least 2 (3 with 2+ wins,
   *  4 after reaching the first boss) - then the normal Glory-based pace takes over (user 2026-10-17) */
- static final int STARTER_UNLOCK_CAP=12;
+ static final int STARTER_UNLOCK_CAP=8;   // was 12; the Shrine of Divine Favor sells the rest (user 2026-12-09)
  static int starterUnlocks(Profile p,Run r){
   int owned=p.general.size();for(List<String> l:p.signature.values())owned+=l.size();
   if(owned>=STARTER_UNLOCK_CAP)return 0;
@@ -4882,7 +5256,9 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    }
    String g=generalUnlock(c,r.wins,rnd);if(g==null)break;p.general.add(g);noteUnlock(p,g);award(p,"card:"+g);res.unlocked.add(g);
   }
-  int beforeProgression=p.progressionPoints;progressionAfterRun(p,r);res.progressionEarned=p.progressionPoints-beforeProgression;
+  if(r.wins>=1){p.metaShopBy=null;p.metaShopSeed=r.seed^0x5321eL;}
+  if(r.wins>=9)p.shrineRerolls++;   // reached the 2nd boss: one free Shrine reroll   // the Shrine restocks after a run with a win (user 2026-12-09)
+  int beforeProgression=p.goldBalance;progressionAfterRun(p,r);res.progressionEarned=p.goldBalance-beforeProgression;
   res.completed=r.completed;scoreRun(p,r,res);
   int previousBest=p.best.getOrDefault(r.commander,0);
   syncDungeonUnlock(p);
@@ -4902,7 +5278,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   for(int attempt=0;attempt<4;attempt++){
    List<String> cand=new ArrayList<>();
    for(CardRef r:content().unlocks){
-    if(profile().general.contains(r.n))continue;
+    if(profile().general.contains(r.n)||shrineOnly(r))continue;   // legendary heirlooms only from the Shrine
     if(attempt<2&&!tier.equals(r.tier))continue;
     if((attempt==0||attempt==2)&&own&&!fits(r.c,c.colors))continue;
     cand.add(r.n);
@@ -4957,7 +5333,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   Result res=p.result;Cmd c=cmd(res.commander);
   background(res.commander,.74f);
   int total=res.unlocked.size()+res.signature.size();
-  title((res.completed||res.wins>=MAX_ROUNDS?(res.completed&&res.wins>=15?"Run completed! · Rewards x1.5":"Run completed!"):"Run ended")+"  ·  "+wins(res.wins),res.ruhm+" Glory   ·   "+total+" new cards   ·   +"+res.progressionEarned+" progression points"+(res.skins.isEmpty()?"":"   ·   "+res.skins.size()+" new artwork")+"   ·   General "+p.general.size()+"/"+content().unlocks.length);
+  title((res.completed||res.wins>=MAX_ROUNDS?(res.completed&&res.wins>=15?"Run completed! · Rewards x1.5":"Run completed!"):"Run ended")+"  ·  "+wins(res.wins),res.ruhm+" Glory   ·   "+total+" new cards   ·   +"+res.progressionEarned+" Divine Favor"+(res.skins.isEmpty()?"":"   ·   "+res.skins.size()+" new artwork")+"   ·   General "+p.general.size()+"/"+content().unlocks.length);
   float W=W(),H=H();
   // score panel (left)
   float px=12,py=36,pw=Math.min(206,W*.43f),ph=H-36-40;
@@ -5515,7 +5891,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   int fitting=0,fittingOpen=0;
   for(CardRef r:content().unlocks){
    if(!fits(r.c,c.colors))continue;
-   Item i=new Item();i.name=r.n;i.tier=r.tier;i.locked=!p.general.contains(r.n);i.tagColor=tierColor(r.tier);i.tag=i.locked?"locked":displayText(r.tier);items.add(i);
+   Item i=new Item();i.name=r.n;i.tier=r.tier;i.locked=!ownedFor(p,c,r.n);i.tagColor=tierColor(r.tier);i.tag=i.locked?"locked":displayText(r.tier);items.add(i);
    fitting++;if(!i.locked)fittingOpen++;
   }
   final int f=fitting,fo=fittingOpen;

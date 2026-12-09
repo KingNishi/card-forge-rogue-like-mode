@@ -16,3 +16,17 @@ Four new original built-in OpenAI ImageGen calls supplied sheets 9..12, each nat
 All 24 new portraits are lossless crops at integer cell coordinates. portraits.json now contains 72 portraits, and preview.png has twelve columns. Original 48 portrait file hashes were frozen before work and verified byte-identical afterwards. Existing portal assets were untouched. prepare_assets.py has the extended NAMES and protects existing original portraits from rewriting; the actual extension used act-opponents-20261018/prepare_new_portraits.py to avoid touching portal files. Metadata backup: act-opponents-20261018/metadata-before/.
 
 Visual QA: sheet subject/order/style and 512px crops reviewed; raptor/dragon/imp and three demon archetypes distinct, celestial and alien silhouettes distinct, all six new bosses present, no labels/frames/grid lines. validation.json records each new crop rectangle, dimensions, hash and lossless result. Original dark-fantasy painted style retained. This delivery stays local; no public release changes.
+
+
+## Free, non-AI replacements - 2026-12-09
+
+Four portraits were replaced with human-made paintings (the old AI versions are kept in `../backups/portraits-ai-20261209/`). Each is a square bust crop of the original, resized to 512 x 512 and darkened with a vignette to fit the other portraits. Originals are in `free-src/` (not shipped).
+
+| File | Painting | Artist | Licence | Source |
+|---|---|---|---|---|
+| dragon.png | Confront the Dragon (2022) | David Revoy | CC BY 4.0, changed (cropped, resized, darkened). Not for AI training or img2img | https://www.davidrevoy.com/article935/confront-the-dragon |
+| guardian-angel.png | Angel (1887) | Abbott Handerson Thayer | CC0 (Smithsonian American Art Museum) | https://commons.wikimedia.org/wiki/File:Angel-saam_1929.6.112.jpg |
+| angel-warrior.png | Archangel Michael defeating Satan (c. 1635) | Guido Reni | Public domain | https://commons.wikimedia.org/wiki/File:GuidoReni_MichaelDefeatsSatan.jpg |
+| fallen-angel.png | Fallen Angel (1847) | Alexandre Cabanel | Public domain (cropped, darkened sky and colour grade) | https://commons.wikimedia.org/wiki/File:Alexandre_Cabanel_-_Fallen_Angel.jpg |
+
+validation.json has the new hashes and sources for these four files. The other 68 portraits are unchanged.

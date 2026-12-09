@@ -269,11 +269,13 @@
     },
     {
       "file": "guardian-angel.png",
-      "sha256": "18ce35c4e4343c8a850f4f438e824798443da20406db4d237bb0cd53968f983d",
+      "sha256": "7ed452c8dc9c18283b00b0a8a823f6e9c0ed36c40dadaa3259950cf67843a255",
       "size": [
         512,
         512
-      ]
+      ],
+      "source": "free-src/guardian-angel.jpg (Abbott H. Thayer, \"Angel\", 1887, CC0 SAAM)",
+      "replaced": "2026-12-09 crop+resize+dark vignette, not AI"
     },
     {
       "file": "orthodoxy-angel.png",
@@ -459,19 +461,13 @@
     },
     {
       "file": "dragon.png",
-      "sha256": "59a4ed8458feb57e9a02f59844c7e98cb8bd406cb6f31d9f1bfc59d92168f911",
+      "sha256": "82efd4ba25e7c43f110ea538ff9a291588b33a5995c9e96373b87f5850fa9276",
       "size": [
         512,
         512
       ],
-      "sheet": "sheets/sheet_9.png",
-      "crop": [
-        512,
-        0,
-        1024,
-        512
-      ],
-      "lossless_crop": true
+      "source": "free-src/dragon.jpg (David Revoy, \"Confront the Dragon\", CC-BY 4.0)",
+      "replaced": "2026-12-09 crop+resize+dark vignette, not AI"
     },
     {
       "file": "minor-demon.png",
@@ -555,19 +551,13 @@
     },
     {
       "file": "angel-warrior.png",
-      "sha256": "033f73d9ead2bdd8e1e17cfae2f1b61b7cfcb3e05a63ebcbf1be0efccff44b94",
+      "sha256": "996d13b9f6bbb174137b60980b40636590746699dd7119d755ea421a45f0c790",
       "size": [
         512,
         512
       ],
-      "sheet": "sheets/sheet_10.png",
-      "crop": [
-        512,
-        0,
-        1024,
-        512
-      ],
-      "lossless_crop": true
+      "source": "free-src/angel-warrior.jpg (Guido Reni, \"Archangel Michael\", c.1635, public domain)",
+      "replaced": "2026-12-09 crop+resize+dark vignette, not AI"
     },
     {
       "file": "sphinx.png",
@@ -667,19 +657,13 @@
     },
     {
       "file": "fallen-angel.png",
-      "sha256": "1327748ad4207659d71c810631d340dd4f38ac4451d28d383202d6021cf34eef",
+      "sha256": "7fcf572da6661fc06215912a9227c3ec4c4cf124a536e5505813abf78c31a077",
       "size": [
         512,
         512
       ],
-      "sheet": "sheets/sheet_11.png",
-      "crop": [
-        1024,
-        0,
-        1536,
-        512
-      ],
-      "lossless_crop": true
+      "source": "free-src/fallen-angel.jpg (Alexandre Cabanel, \"Fallen Angel\", 1847, public domain)",
+      "replaced": "2026-12-09 crop+resize+dark vignette, not AI"
     },
     {
       "file": "wilhelt.png",

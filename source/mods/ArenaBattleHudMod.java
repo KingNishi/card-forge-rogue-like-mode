@@ -94,6 +94,7 @@ public final class ArenaBattleHudMod {
    else tab.setBounds(tabsX+(index++)*(tw+6*scale),l.bandY()+(l.bandHeight()-th)/2,tw,th);
    tab.setDisplayBounds(w*.12f,l.displayY(),w*.76f,Math.max(1,l.displayHeight()));
   }
+  zs.place();   // again now that the zone rows have their final bounds (the first call above saw the old ones)
   if(!bottom)for(FDisplayObject o:new FDisplayObject[]{toggles.get(p),boardZooms.get(p),folds.get(p),zooms.get(p)})if(o!=null)o.setVisible(false);   // made while Forge called it a bottom panel
   else{LogButton old=logButtons.get(p);if(old!=null)old.setVisible(false);}
   if(!bottom){   // game log behind a scroll icon right under the opponent's portrait + life (user 2026-10-16)
@@ -1057,13 +1058,48 @@ public final class ArenaBattleHudMod {
   Gdx.graphics.requestRendering();
   return t<.25f?t/.25f:t<1.7f?1:Math.max(0,1-(t-1.7f)/.5f);
  }
+ /** Graveyard / exile tile with a pulsing gold-teal frame while it holds a card the local player may cast or play from there
+  *  (user 2026-12-09 "Umrandung, damit man merkt, dass man dort etwas casten kann"): flashback, escape, foretell, adventure,
+  *  "you may play it this turn" ... Forge's own list PlayerView.getFlashback() (= Player.getCardsActivatableInExternalZones,
+  *  refreshed on zone changes, phase steps and stack resolution) - also cards in an opponent's zone, framed on that zone.
+  *  No local player (spectator) or no views: nothing. Drawn in the panel background, so the opaque tile covers its middle. */
+ private static final Color CAST_GOLD=Color.valueOf("ffd76a"),CAST_TEAL=Color.valueOf("4fe3d2"),castTint=new Color();
+ static void castableOutline(VPlayerPanel p,Graphics g){
+  try{
+   var ui=forge.screens.match.MatchController.instance;if(ui==null)return;
+   forge.game.player.PlayerView me=ui.getCurrentPlayer(),owner=p.getPlayer();
+   if(me==null||owner==null||!ui.isLocalPlayer(me))return;
+   var cast=me.getFlashback();if(cast==null||cast.isEmpty())return;
+   var gy=owner.getGraveyard();var ex=owner.getExile();boolean grave=false,exile=false;
+   for(int i=0,n=cast.size();i<n&&!(grave&&exile);i++){CardView c=cast.get(i);if(c==null)continue;ZoneType z=c.getZone();
+    if(z==ZoneType.Graveyard){if(!grave&&gy!=null&&gy.contains(c))grave=true;}
+    else if(z==ZoneType.Exile){if(!exile&&ex!=null&&ex.contains(c))exile=true;}}
+   if(!grave&&!exile)return;
+   float pulse=.5f+.5f*(float)Math.sin(System.currentTimeMillis()/260.0);
+   for(var tab:p.getTabs()){
+    if(!tab.isVisible()||tab.getWidth()<=0||tab.getHeight()<=0||!(tab.getDisplayArea() instanceof VZoneDisplay z))continue;
+    ZoneType zt=z.getZoneType();if(!(zt==ZoneType.Graveyard&&grave||zt==ZoneType.Exile&&exile))continue;
+    float x=tab.getLeft(),y=tab.getTop(),w=tab.getWidth(),h=tab.getHeight(),r=Math.min(h*.22f,9),lw=Math.max(2,h*.07f);
+    Color from=zt==ZoneType.Exile?CAST_TEAL:CAST_GOLD,to=zt==ZoneType.Exile?CAST_GOLD:CAST_TEAL;
+    for(int k=3;k>=1;k--){float e=lw+k*lw*1.2f;   // soft outer glow
+     castTint.set(from).lerp(to,.4f*pulse);castTint.a=.08f+.14f*pulse;g.fillRoundRect(castTint,x-e,y-e,w+2*e,h+2*e,r+e);}
+    castTint.set(BG).lerp(from,.7f+.3f*pulse).lerp(to,.25f*pulse);castTint.a=1;   // crisp opaque ring right around the tile
+    g.fillRoundRect(castTint,x-lw,y-lw,w+2*lw,h+2*lw,r+lw);
+   }
+   if(!BattleUiSettings.touch())Gdx.graphics.requestRendering();   // keep the pulse moving (phones: no forced frames)
+  }catch(Throwable ignored){}
+ }
  /** drawn after the panel's children. The bottom panel is drawn last, so it owns the plaque and the banner. */
  public static void overlay(VPlayerPanel p,Graphics g){
   forge.adventure.scene.RogueCommandersScene.trackDuel();
   TopCardSlot top=topCards.get(p);
   if(top!=null){boolean visible=enabled(p,p.getWidth(),p.getHeight())&&visibleTopCard(p)!=null;
    if(top.isVisible()!=visible){top.setVisible(visible);p.revalidate();}}
-  if(!enabled(p,p.getWidth(),p.getHeight())||!(Boolean)member(p,"isBottomPlayer"))return;
+  if(!enabled(p,p.getWidth(),p.getHeight()))return;
+  // every frame, not only on a panel layout: a hidden bar is never drawn, so a row that starts to overflow while it is open
+  // (more cards exiled / milled) never got its bar - mostly the exile row, opened early with few cards (user 2026-12-09)
+  ZoneScroll zs=zoneScrolls.get(p);if(zs!=null)zs.place();
+  if(!(Boolean)member(p,"isBottomPlayer"))return;
   GameView game=game();if(game==null||game.getPlayerTurn()==null)return;
   float w=p.getWidth(),s=uiScale;boolean mine=isTurnOf(game,p);
   float ps=s*BattleUiSettings.size(0);   // Settings > Battle UI: turn panel + Skip (user 2026-10-17)
@@ -1080,6 +1116,7 @@ public final class ArenaBattleHudMod {
  }
  public static void background(VPlayerPanel p,Graphics g){
   if(!enabled(p,p.getWidth(),p.getHeight())){try{Method m=VPlayerPanel.class.getDeclaredMethod("arenaOriginalBackground",Graphics.class);m.setAccessible(true);m.invoke(p,g);}catch(ReflectiveOperationException e){throw new IllegalStateException(e);}return;}
+  castableOutline(p,g);   // behind the zone tiles: only the frame around them shows
   var a=p.getAvatar();float s=a.getWidth()/(AVATAR*BIG),bx=a.getLeft()-8*s,by=a.getTop()-6*s,bw=a.getWidth()+16*s,bh=a.getHeight()+(LIFE+12)*s;
   boolean active=isTurnOf(game(),p);Color accent=(Boolean)member(p,"isBottomPlayer")?MINE:ENEMY;
   if(active){   // glowing frame around the portrait of the player whose turn it is

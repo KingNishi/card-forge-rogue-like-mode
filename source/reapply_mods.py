@@ -1091,6 +1091,36 @@ def patch_rogue_commanders():
         if not CHECK_ONLY and (not os.path.exists(path) or json.load(open(path, encoding='utf-8')) != layout):
             json.dump(layout, open(path, 'w', encoding='utf-8'), indent=2)
             say('ok', f'common/ui/{fname} written')
+    # relics (user 2026-12-09): one custom card per relic, put into the player's command zone at the start of a battle
+    relic_src = os.path.join(folder, 'relics')
+    relic_dst = os.path.join(adv, 'common', 'custom_cards')
+    if os.path.isdir(relic_src) and os.path.isdir(relic_dst):
+        changed = 0
+        for fname in sorted(os.listdir(relic_src)):
+            if not fname.startswith('rogue_relic_') or not fname.endswith('.txt'):
+                continue
+            data = open(os.path.join(relic_src, fname), 'rb').read()
+            dst = os.path.join(relic_dst, fname)
+            if os.path.exists(dst) and open(dst, 'rb').read() == data:
+                continue
+            changed += 1
+            if not CHECK_ONLY:
+                open(dst, 'wb').write(data)
+        wanted = set(f for f in os.listdir(relic_src) if f.startswith('rogue_relic_') and f.endswith('.txt'))
+        for fname in sorted(os.listdir(relic_dst)):   # relics that were dropped (user 2026-12-09 review)
+            if fname.startswith('rogue_relic_') and fname not in wanted:
+                changed += 1
+                if not CHECK_ONLY:
+                    os.remove(os.path.join(relic_dst, fname))
+        say('ok', f'relic cards: {changed} changed' if changed else 'relic cards up to date')
+    # the coin flip asks for a text key that 10.09 lacks -> an error line every frame (long test 2026-12-09)
+    lang = os.path.join(FORGE, 'res', 'languages', 'en-US.properties')
+    if os.path.exists(lang):
+        raw = open(lang, 'rb').read()
+        if b'\nlblTapSpaceToContinue=' not in raw:
+            if not CHECK_ONLY:
+                open(lang, 'ab').write((b'' if raw.endswith(b'\n') else b'\n') + b'lblTapSpaceToContinue=Tap/Space to continue\n')
+            say('ok', 'language key lblTapSpaceToContinue added')
     install_java_mod('Rogue Commanders', 'RogueCommandersScene.java', [],
                      [('forge/adventure/scene/StartScene.class', 'PatchRogueCommanders.java'),
                       ('forge/gamemodes/net/client/NetGameController.class', 'PatchRogueLanNet.java'),
@@ -1245,7 +1275,61 @@ CARD_SCRIPT_FIXES = {
     # Jace's combat tax: the AI only pays {2} when it would actually attack this turn (Forge's UnlessAI$ WillAttack)
     'j/jace_multiverse_architect.txt': [('UnlessPayer$ TriggeredPlayer | RememberObjects$ TriggeredPlayer',
                                          'UnlessPayer$ TriggeredPlayer | UnlessAI$ WillAttack | RememberObjects$ TriggeredPlayer')],
+    # upstream card-script fixes that go with the engine backports of 2026-12-09 (upstream-fixes/backports): #12770 cast-only
+    # MayPlay statics get nonLand (Grenzo, Aluren ... no longer let lands be played), #13133 Uro/Grist/Hoarding Dragon/...
+    'a/aluren.txt': [   # upstream #12770
+        ('S:Mode$ Continuous | Affected$ Creature.cmcLE3 | MayPlay$ True | MayPlayPlayer$ Player | MayPlayWithoutManaCost$ True | MayPlayWithFlash$ True | MayPlayDontGrantZonePermissions$ True | AffectedZone$ Hand,Graveyard,Library,Exile,Command | Description$ Any player may cast creature spells with mana value 3 or less without paying their mana costs and as though they had flash.',
+         'S:Mode$ Continuous | Affected$ Creature.nonLand+cmcLE3 | MayPlay$ True | MayPlayPlayer$ Player | MayPlayWithoutManaCost$ True | MayPlayWithFlash$ True | MayPlayDontGrantZonePermissions$ True | AffectedZone$ Hand,Graveyard,Library,Exile,Command | Description$ Any player may cast creature spells with mana value 3 or less without paying their mana costs and as though they had flash.')],
+    'e/eye_of_ojer_taq_apex_observatory.txt': [   # upstream #12770
+        ('SVar:Play:Mode$ Continuous | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayDontGrantZonePermissions$ True | Affected$ Card.ChosenType | AffectedZone$ Hand,Graveyard,Library,Exile,Command | Description$ The next spell you cast this turn of the chosen type can be cast without paying its mana cost.',
+         'SVar:Play:Mode$ Continuous | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayDontGrantZonePermissions$ True | Affected$ Card.ChosenType+nonLand | AffectedZone$ Hand,Graveyard,Library,Exile,Command | Description$ The next spell you cast this turn of the chosen type can be cast without paying its mana cost.')],
+    'g/grenzo_crooked_jailer.txt': [   # upstream #12770
+        ("S:Mode$ Continuous | MayPlay$ True | MayPlayAltManaCost$ 0 | MayPlayLimit$ 1 | MayPlayDontGrantZonePermissions$ True | Affected$ Card.YouDontOwn+cmcLE3 | AffectedZone$ Hand,Graveyard,Library,Exile,Command | Description$ Once each turn, you may pay {0} rather than pay the mana cost for a spell you cast that you don't own with mana value 3 or less.",
+         "S:Mode$ Continuous | MayPlay$ True | MayPlayAltManaCost$ 0 | MayPlayLimit$ 1 | MayPlayDontGrantZonePermissions$ True | Affected$ Card.nonLand+YouDontOwn+cmcLE3 | AffectedZone$ Hand,Graveyard,Library,Exile,Command | Description$ Once each turn, you may pay {0} rather than pay the mana cost for a spell you cast that you don't own with mana value 3 or less.")],
+    'p/primal_prayers.txt': [   # upstream #12770
+        ('S:Mode$ Continuous | Affected$ Creature.cmcLE3 | MayPlay$ True | MayPlayAltManaCost$ PayEnergy<1> | MayPlayDontGrantZonePermissions$ True | MayPlayWithFlash$ True | AffectedZone$ Hand,Graveyard,Exile,Library,Command | Description$ You may cast creature spells with mana value 3 or less by paying {E} rather than paying their mana costs. If you cast a spell this way, you may cast it as though it had flash.',
+         'S:Mode$ Continuous | Affected$ Creature.nonLand+cmcLE3 | MayPlay$ True | MayPlayAltManaCost$ PayEnergy<1> | MayPlayDontGrantZonePermissions$ True | MayPlayWithFlash$ True | AffectedZone$ Hand,Graveyard,Exile,Library,Command | Description$ You may cast creature spells with mana value 3 or less by paying {E} rather than paying their mana costs. If you cast a spell this way, you may cast it as though it had flash.')],
+    't/tlincalli_hunter_retrieve_prey.txt': [   # upstream #12770
+        ('S:Mode$ Continuous | MayPlay$ True | MayPlayAltManaCost$ 0 | MayPlayLimit$ 1 | MayPlayDontGrantZonePermissions$ True | Affected$ Creature | AffectedZone$ Exile | Description$ Once each turn, you may pay {0} rather than pay the mana cost for a creature spell you cast from exile.',
+         'S:Mode$ Continuous | MayPlay$ True | MayPlayAltManaCost$ 0 | MayPlayLimit$ 1 | MayPlayDontGrantZonePermissions$ True | Affected$ Creature.nonLand | AffectedZone$ Exile | Description$ Once each turn, you may pay {0} rather than pay the mana cost for a creature spell you cast from exile.')],
+    'w/world_war_hulk.txt': [   # upstream #12770
+        ('SVar:FreeCast:Mode$ Continuous | Affected$ Creature.Red,Creature.Green | ValidSA$ Spell | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayDontGrantZonePermissions$ True | AffectedZone$ Hand,Graveyard,Library,Exile,Command | Description$ The next red or green creature spell you cast this turn can be cast without paying its mana cost.',
+         'SVar:FreeCast:Mode$ Continuous | Affected$ Creature.Red+nonLand,Creature.Green+nonLand | ValidSA$ Spell | MayPlay$ True | MayPlayWithoutManaCost$ True | MayPlayDontGrantZonePermissions$ True | AffectedZone$ Hand,Graveyard,Library,Exile,Command | Description$ The next red or green creature spell you cast this turn can be cast without paying its mana cost.')],
+    'c/charred_foyer_warped_space.txt': [   # upstream #13133
+        ('S:Mode$ Continuous | MayPlay$ True | MayPlayAltManaCost$ 0 | MayPlayLimit$ 1 | MayPlayDontGrantZonePermissions$ True | Affected$ Card.YouCtrl+nonLand | AffectedZone$ Exile | Description$ Once each turn, you may pay {0} rather than pay the mana cost for a spell you cast from exile.',
+         'S:Mode$ Continuous | MayPlay$ True | MayPlayAltManaCost$ 0 | MayPlayLimit$ 1 | MayPlayDontGrantZonePermissions$ True | Affected$ Card.nonLand | AffectedZone$ Exile | Description$ Once each turn, you may pay {0} rather than pay the mana cost for a spell you cast from exile.')],
+    'd/deepway_navigator.txt': [   # upstream #13133
+        ('SVar:RaidTest:Count$AttackersDeclared',
+         'SVar:RaidTest:Count$CreaturesAttackedThisTurn Creature.Merfolk')],
+    'd/doors_of_durin.txt': [   # upstream #13133
+        ('SVar:DBDig:DB$ Dig | DigNum$ 1 | ChangeNum$ All | RevealOptional$ True | RememberRevealed$ True | ChangeValid$ Creature.IsRemembered | DestinationZone$ Battlefield | Tapped$ True | Attacking$ True | SubAbility$ DBPumpTrample',
+         'SVar:DBDig:DB$ Dig | DigNum$ 1 | ChangeNum$ All | RevealOptional$ True | RememberRevealed$ True | ChangeValid$ Creature.IsRemembered | DestinationZone$ Battlefield | Tapped$ True | Attacking$ True | DestinationZone2$ Library | LibraryPosition2$ 0 | SubAbility$ DBPumpTrample')],
+    'g/grist_voracious_larva_grist_the_plague_swarm.txt': [   # upstream #13133
+        ('SVar:DBPutCounter:DB$ PutCounter | Defined$ Imprinted | CounterType$ Deathtouch | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.Black | ConditionCompare$ EQ1 | SubAbility$ DBCleanup',
+         'SVar:DBPutCounter:DB$ PutCounter | Defined$ Imprinted | CounterType$ Deathtouch | CounterNum$ 1 | ConditionDefined$ Remembered | ConditionPresent$ Card.Black | ConditionCompare$ GE1 | SubAbility$ DBCleanup')],
+    'h/hoarding_dragon.txt': [   # upstream #13133
+        ('SVar:TrigChange:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Artifact | ChangeNum$ 1 | RememberChanged$ True | ShuffleNonMandatory$ True',
+         'SVar:TrigChange:DB$ ChangeZone | Origin$ Library | Destination$ Exile | ChangeType$ Artifact | ChangeNum$ 1 | ShuffleNonMandatory$ True'),
+        ('SVar:TrigReturn:DB$ ChangeZone | Defined$ Remembered | Origin$ Exile | Destination$ Hand',
+         'SVar:TrigReturn:DB$ ChangeZone | Defined$ ExiledWith | Origin$ Exile | Destination$ Hand')],
+    'p/psychic_battle.txt': [   # upstream #13133
+        ('SVar:CMCImprintedCard:Count$ImprintedCardManaCost',
+         'SVar:CMCImprintedCard:Imprinted$GreatestCardManaCost')],
+    's/see_beyond.txt': [   # upstream #13133
+        ('SVar:DBShuffle:DB$ ChangeZone | Origin$ Hand | Destination$ Library | Shuffle$ True | ChangeType$ Card.YouOwn | ChangeNum$ 1 | Mandatory$ True',
+         'SVar:DBShuffle:DB$ ChangeZone | Origin$ Hand | Destination$ Library | Shuffle$ True | ChangeType$ Card | ChangeNum$ 1 | Mandatory$ True')],
+    'u/uro_titan_of_natures_wrath.txt': [   # upstream #13133
+        ('T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigGainLife | TriggerZones$ Battlefield | OptionalDecider$ You | Secondary$ True | TriggerDescription$ When NICKNAME enters or attacks, you gain 3 life and draw a card, then you may put a land card from your hand onto the battlefield.',
+         'T:Mode$ Attacks | ValidCard$ Card.Self | Execute$ TrigGainLife | TriggerZones$ Battlefield | Secondary$ True | TriggerDescription$ When NICKNAME enters or attacks, you gain 3 life and draw a card, then you may put a land card from your hand onto the battlefield.')],
 }
+
+
+def patch_loop_guard():
+    # user 2026-12-09: runaway loops (e.g. infinite unstoppable tokens) ask "Quit (draw) / Keep going" instead of running
+    # until Forge crashes; hook = first line of MagicStack.resolveStack, see LoopGuardMod.java
+    print('49) Endless loop guard: quit a runaway loop as a draw (CR 104.4b) or keep going')
+    install_java_mod('endless loop guard', 'LoopGuardMod.java', [],
+                     [('forge/game/zone/MagicStack.class', 'PatchLoopGuard.java')])
 
 
 def patch_upstream_fixes():
@@ -1297,9 +1381,21 @@ def patch_upstream_fixes():
     else:
         say('ok', 'card scripts up to date')
     # 2. engine / AI classes compiled from the fixed upstream sources against our JAR
-    POST_PATCH = {'forge/player/PlayerControllerHuman.class': 'PatchReplacementAuto.java'}   # our own ASM patch on that class
+    POST_PATCH = {'forge/player/PlayerControllerHuman.class': 'PatchReplacementAuto.java',   # our own ASM patch on that class
+                  'forge/game/player/Player.class': 'PatchRogueLifeLoss.java'}   # Rogue life-loss observer (backports #12419 #12448 #12465 #12298)
     java = find_jdk_java(); javac = os.path.join(os.path.dirname(java), 'javac.exe')
-    srcs = [os.path.join(up, 'java', j['file']) for j in man['java']]
+    srcs = {j['file']: os.path.join(up, 'java', j['file']) for j in man['java']}
+    # hand backports of small upstream PRs (2026-12-09, upstream-fixes/backports/backports.json, changes marked
+    # "// upstream #NNNNN (backport ...)"): made on our base source or on top of a fetched file of the same name; used
+    # only while that source is unchanged, so a later fetch_upstream.py run never gets silently overridden
+    bp_dir = os.path.join(up, 'backports'); bp_json = os.path.join(bp_dir, 'backports.json')
+    for b in (json.load(open(bp_json, encoding='utf-8'))['java'] if os.path.exists(bp_json) else []):
+        fetched = srcs.get(b['file'])
+        ok = fetched is None if b['source'] == 'base' else (fetched is not None and digest(open(fetched, 'rb').read()) == b['source_sha'])
+        if not ok:
+            say('!!', f"backport {b['file']} (#{', #'.join(map(str, b['prs']))}): its source changed in upstream-fixes - skipped, redo the backport"); continue
+        srcs[b['file']] = os.path.join(bp_dir, b['file'])
+    srcs = list(srcs.values())
     for jar in adventure_jars():
         name = os.path.basename(jar); tmp = tempfile.mkdtemp()
         try:
@@ -1336,7 +1432,7 @@ def patch_upstream_fixes():
 
 
 def patch_card_scripts():
-    print('47c) Card scripts: AI hints (Jace, Multiverse Architect: pay the attack tax only when attacking)')
+    print('47c) Card scripts: AI hints (Jace, Multiverse Architect: pay the attack tax only when attacking) + upstream script fixes #12770 #13133')
     path = os.path.join(FORGE, 'res', 'cardsfolder', 'cardsfolder.zip')
     if not os.path.exists(path):
         say('--', 'cardsfolder.zip not found'); return
@@ -1504,7 +1600,7 @@ if __name__ == '__main__':
     if running:
         print('\nForge is running: JARs and preferences are skipped (Forge has them open/would overwrite them).')
         print('Data files are patched now and take effect after the next Forge start.\n')
-    for step in (patch_jars, patch_enemies, patch_config, patch_prefs, patch_quest_reputation, patch_shops, patch_rotation, patch_arenas, patch_avatars, patch_autowin, patch_shop_hour, patch_portraits, patch_art_avatars, patch_world_sprites, patch_highres_downloads, patch_token_images, patch_map_zoom, patch_shop_signs, patch_upscaled_shop_signs, patch_witcher_music, patch_modern_hud, patch_draft_rating, patch_floating_mage, patch_achievement_rewards, patch_enemy_sprite_detail, patch_librarium_enemies, patch_combat_style, patch_modern_atmosphere, patch_combat_preferences, patch_arena_motion, patch_map_style, patch_map_light, patch_dungeon_run, patch_world_content, patch_starter_decks, patch_commander_rating, patch_rogue_commanders, patch_dev_mode, patch_modern_skin, patch_modern_results, patch_stack_clearance, patch_mana_pool_layout, patch_zone_tabs, patch_match_menu, patch_transition_style, patch_card_art_pref, patch_digital_sets, patch_card_scripts, patch_upstream_fixes, patch_ai_aggression, patch_rogue_sounds):
+    for step in (patch_jars, patch_enemies, patch_config, patch_prefs, patch_quest_reputation, patch_shops, patch_rotation, patch_arenas, patch_avatars, patch_autowin, patch_shop_hour, patch_portraits, patch_art_avatars, patch_world_sprites, patch_highres_downloads, patch_token_images, patch_map_zoom, patch_shop_signs, patch_upscaled_shop_signs, patch_witcher_music, patch_modern_hud, patch_draft_rating, patch_floating_mage, patch_achievement_rewards, patch_enemy_sprite_detail, patch_librarium_enemies, patch_combat_style, patch_modern_atmosphere, patch_combat_preferences, patch_arena_motion, patch_map_style, patch_map_light, patch_dungeon_run, patch_world_content, patch_starter_decks, patch_commander_rating, patch_rogue_commanders, patch_dev_mode, patch_modern_skin, patch_modern_results, patch_stack_clearance, patch_mana_pool_layout, patch_zone_tabs, patch_match_menu, patch_transition_style, patch_card_art_pref, patch_digital_sets, patch_card_scripts, patch_upstream_fixes, patch_loop_guard, patch_ai_aggression, patch_rogue_sounds):
         if running and step in (patch_jars, patch_prefs, patch_rotation, patch_card_art_pref, patch_card_scripts):
             print(f'{step.__name__}: skipped - close Forge and run again to apply'); continue
         try:

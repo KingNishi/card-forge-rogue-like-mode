@@ -76,7 +76,9 @@ public final class ModernWinLose {
   for(PlayerView p:game.getPlayers()){if(me==null&&!p.isAI())me=p;else if(p!=me)others.add(p.getName());}
   String winner=game.getWinningPlayerName();
   String meName=me==null?"":me.getName();
-  s.draw=winner==null;s.won=!s.draw&&winner.equals(meName);
+  boolean endedInDraw=false;   // the loop guard ends the game as a draw, but Forge still names a winner (long test 2026-12-09)
+  try{var g=game.getGame();endedInDraw=g!=null&&g.getOutcome()!=null&&(g.getOutcome().isDraw()||g.getOutcome().getWinCondition()==forge.game.GameEndReason.Draw);}catch(Throwable ignored){}
+  s.draw=winner==null||endedInDraw;s.won=!s.draw&&winner.equals(meName);
   s.result=forge.adventure.util.BattleUiSettings.tr(s.draw?"DRAW":s.won?"VICTORY":"DEFEAT");
   s.accent=s.draw?SILVER:s.won?GOLD:RED;
   String loser=s.draw?null:s.won?String.join(", ",others):meName;
@@ -92,6 +94,7 @@ public final class ModernWinLose {
   }
   String label=(String)rogue("duelLabel");
   s.rogue=label!=null;
+  if(s.rogue&&s.draw)s.subtitle="Draw  -  the fight starts again with the same opponent";
   int games=game.getNumGamesInMatch();
   int gameNo=game.getNumPlayedGamesInMatch()+1;   // played games before this one (it showed "GAME 0" after the first)
   s.kicker=label!=null?label+(games>1?"  ·  GAME "+gameNo+(game.isMatchOver()?"":"  ·  NEXT GAME FOLLOWS"):""):games>1?"GAME "+gameNo+" OF "+games:"";
@@ -135,6 +138,7 @@ public final class ModernWinLose {
    if(s.rogue&&!game.isMatchOver()&&game.getNumGamesInMatch()>1)quit.setVisible(false);   // best of 3: only "next game" between games (quitting would lose the match)
    else buttons.add(quit);
    if(s.rogue&&game.isMatchOver())quit.setText("Continue");
+   if(s.rogue&&s.draw)quit.setText("Fight again");   // a Rogue draw replays the fight - never "counts as a loss"
   }else{
    for(FButton b:new FButton[]{cont,restart,quit}){if(b.isEnabled()&&b.isVisible())buttons.add(b);else b.setBounds(-10,-10,0,0);}
   }

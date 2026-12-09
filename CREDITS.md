@@ -23,6 +23,11 @@ Both use the SIL Open Font License 1.1; their exact licence texts ship under `_m
 - Zone icons: lorc, faithtoken, badges and delapouite, https://game-icons.net/, CC BY 3.0. Individual icon credits are retained in `_mods/zone-icons/CREDITS.txt`. PNGs were rendered/recoloured for this HUD.
 - Terrain materials: rubberduck, GGBotNet and Poly Haven. CC0 source URLs and checksums are preserved in `_mods/calm-terrain/external/sources.json` and `extra-sources.json`.
 - Additional enemy sprite inputs: Ækashics / Librarium, https://www.akashics.moe/. Original asset rights remain with their creators.
+- Opponent portraits: four are human-made paintings, cropped, resized and darkened for the mod (details in `_mods/rogue-commanders/enemy-portraits/SOURCES.md`):
+  `dragon.png` "Confront the Dragon" by David Revoy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://www.davidrevoy.com/article935/confront-the-dragon;
+  `guardian-angel.png` "Angel" (1887) by Abbott Handerson Thayer, CC0, Smithsonian American Art Museum;
+  `angel-warrior.png` "Archangel Michael defeating Satan" (c. 1635) by Guido Reni, public domain;
+  `fallen-angel.png` "Fallen Angel" (1847) by Alexandre Cabanel, public domain. The other opponent portraits are AI-assisted originals.
 - Other original game illustrations, card art and character designs retain their original credits and rights. Battlefield redesigns and custom presentation include AI-assisted work; no claim is made to the underlying card characters or brands.
 
 ## Synthetic commander voices
