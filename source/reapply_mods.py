@@ -1127,7 +1127,8 @@ def patch_rogue_commanders():
                       ('forge/ImageKeys.class', 'PatchRogueLanNet.java'),
                       ('forge/game/mulligan/MulliganService.class', 'PatchRogueLanNet.java'),
                       ('forge/game/GameRules.class', 'PatchRogueLanNet.java'),
-                      ('forge/card/CardZoom.class', 'PatchRogueLanNet.java')], extra_sources=['RogueForgeAchievements.java','FantasyButtonArt.java','BattleUiSettings.java','RogueLan.java','CardUpscaler.java'])
+                      ('forge/card/CardZoom.class', 'PatchRogueLanNet.java'),
+                      ('forge/adventure/scene/DuelScene.class', 'PatchRogueDuo.java')], extra_sources=['RogueForgeAchievements.java','FantasyButtonArt.java','BattleUiSettings.java','RogueLan.java','CardUpscaler.java'])   # 2v2 hooks (2026-12-10)
     # user 2026-11-16: closing the window ends the game process (LAN netty threads kept invisible games alive)
     install_java_mod('game process ends with its window', 'ExitMod.java', [],
                      [('forge/app/Main.class', 'PatchExitMod.java')])

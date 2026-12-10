@@ -94,7 +94,7 @@ public final class RogueLan {
   *  _mods/rogue-commanders/custom-art (user 2026-11-16 "fuer die commander auch custom artworks zulassen", no online prints) */
  static final boolean PARALLEL_MULLIGAN=false;
  public static final Map<String,String> cmdCustom=new java.util.concurrent.ConcurrentHashMap<>();
- static final String[][] BOARDS={{"SG_Forest","Feenwald"},{"SG_Deepsea","Tiefsee-Tempel"},{"SG_Necropolis","Nekropole"},{"SG_Crystal","Kristallhöhle"},{"SG_Hoard","Drachenhort"},{"SG_Ice","Eis-Ebene"},{"SG_Library","Arkane Bibliothek"},{"SG_Shrine","Herbst-Schrein"},
+ static final String[][] BOARDS={{"SG_Forest","Feenwald"},{"SG_Deepsea","Tiefsee-Tempel"},{"SG_Necropolis","Nekropole"},{"SG_Hoard","Drachenhort"},{"SG_Ice","Eis-Ebene"},{"SG_Library","Arkane Bibliothek"},{"SG_Shrine","Herbst-Schrein"},
   // benched (user 2026-11-15 "nur die animierten"): AKH_Mobile Amonkhet, WOE_Mobile Eldraine, KHM_Mobile Kaldheim, FRA, Fallback Klassisch,
   // MID_Mobile Innistrad, AFR_Mobile Forgotten Realms, AKR_Mobile Amonkhet Remastered, BLB Bloomburrow, DAR_Mobile Dominaria, XLN_Mobile Ixalan, OTJ
   };

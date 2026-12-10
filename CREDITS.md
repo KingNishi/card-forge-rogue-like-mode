@@ -23,6 +23,10 @@ Both use the SIL Open Font License 1.1; their exact licence texts ship under `_m
 - Zone icons: lorc, faithtoken, badges and delapouite, https://game-icons.net/, CC BY 3.0. Individual icon credits are retained in `_mods/zone-icons/CREDITS.txt`. PNGs were rendered/recoloured for this HUD.
 - Terrain materials: rubberduck, GGBotNet and Poly Haven. CC0 source URLs and checksums are preserved in `_mods/calm-terrain/external/sources.json` and `extra-sources.json`.
 - Additional enemy sprite inputs: Ækashics / Librarium, https://www.akashics.moe/. Original asset rights remain with their creators.
+- Opponent portraits in the game show the illustration of a matching Magic card (list in
+  `_mods/rogue-commanders/enemy-portraits/card-art.json`). These images are not included in the download: the game fetches them
+  from Scryfall the first time they are needed, the same way Forge shows card images. The art belongs to Wizards of the
+  Coast and the credited artists. The portraits below are only shown until that art has been downloaded.
 - Opponent portraits: four are human-made paintings, cropped, resized and darkened for the mod (details in `_mods/rogue-commanders/enemy-portraits/SOURCES.md`):
   `dragon.png` "Confront the Dragon" by David Revoy, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), https://www.davidrevoy.com/article935/confront-the-dragon;
   `guardian-angel.png` "Angel" (1887) by Abbott Handerson Thayer, CC0, Smithsonian American Art Museum;

@@ -15,13 +15,13 @@ public final class ModernBattlefieldMod {
   // benched Arena boards: PLAINS AKH_Mobile WOE_Mobile, ISLAND KHM_Mobile FRA, SWAMP Fallback MID_Mobile, MOUNTAIN AFR_Mobile AKR_Mobile,
   // FOREST BLB DAR_Mobile, WASTE XLN_Mobile OTJ, CAVE AFR_Mobile MID_Mobile, COMMON DAR_Mobile XLN_Mobile KHM_Mobile
   "PLAINS",new String[]{"SG_Forest","SG_Hoard","SG_Shrine","SG_Library"},
-  "ISLAND",new String[]{"SG_Deepsea","SG_Crystal","SG_Ice","SG_Library"},
+  "ISLAND",new String[]{"SG_Deepsea","SG_Ice","SG_Library"},
   "SWAMP",new String[]{"SG_Necropolis"},
   "MOUNTAIN",new String[]{"SG_Hoard","SG_Ice"},
   "FOREST",new String[]{"SG_Forest","SG_Shrine"},
   "WASTE",new String[]{"SG_Hoard","SG_Necropolis"},
-  "CAVE",new String[]{"SG_Crystal"},
-  "COMMON",new String[]{"SG_Forest","SG_Deepsea","SG_Necropolis","SG_Crystal","SG_Hoard","SG_Ice","SG_Library","SG_Shrine"});
+  "CAVE",new String[]{"SG_Hoard"},   // SG_Crystal removed (user 2026-12-10 "die ist bugged")
+  "COMMON",new String[]{"SG_Forest","SG_Deepsea","SG_Necropolis","SG_Hoard","SG_Ice","SG_Library","SG_Shrine"});
  private static final Map<String,Color> MOTES=Map.of("PLAINS",new Color(1,.86f,.45f,1),"ISLAND",new Color(.43f,.76f,1,1),"SWAMP",new Color(.65f,1,.4f,1),
   "MOUNTAIN",new Color(1,.5f,.15f,1),"FOREST",new Color(.62f,1,.5f,1),"WASTE",new Color(.95f,.82f,.6f,1),"CAVE",new Color(1,.6f,.25f,1),"COMMON",new Color(.9f,.9f,1,1));
  private static final Map<String,Integer> MODES=Map.of("PLAINS",0,"ISLAND",1,"SWAMP",2,"MOUNTAIN",3,"FOREST",4,"WASTE",5,"CAVE",6,"COMMON",7);

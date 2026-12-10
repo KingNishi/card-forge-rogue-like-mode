@@ -78,11 +78,17 @@ public final class ModernWinLose {
   String meName=me==null?"":me.getName();
   boolean endedInDraw=false;   // the loop guard ends the game as a draw, but Forge still names a winner (long test 2026-12-09)
   try{var g=game.getGame();endedInDraw=g!=null&&g.getOutcome()!=null&&(g.getOutcome().isDraw()||g.getOutcome().getWinCondition()==forge.game.GameEndReason.Draw);}catch(Throwable ignored){}
-  s.draw=winner==null||endedInDraw;s.won=!s.draw&&winner.equals(meName);
+  // team games (Rogue 2v2 / co-op, 2026-12-10): teammates are not "defeated", and a teammate's win is our win
+  List<String> allies=new ArrayList<>();boolean allyWon=false;
+  try{var g=game.getGame();if(g!=null&&me!=null){forge.game.player.Player mine=null;for(var pl:g.getRegisteredPlayers())if(pl.getView()==me)mine=pl;
+   if(mine!=null&&mine.getTeam()>=0)for(var pl:g.getRegisteredPlayers())if(pl!=mine&&pl.getTeam()==mine.getTeam()){allies.add(pl.getName());others.remove(pl.getName());}
+   allyWon=winner!=null&&allies.contains(winner);}}catch(Throwable ignored){}
+  s.draw=winner==null||endedInDraw;s.won=!s.draw&&(winner.equals(meName)||allyWon);
   s.result=forge.adventure.util.BattleUiSettings.tr(s.draw?"DRAW":s.won?"VICTORY":"DEFEAT");
   s.accent=s.draw?SILVER:s.won?GOLD:RED;
-  String loser=s.draw?null:s.won?String.join(", ",others):meName;
-  s.subtitle=s.draw?forge.adventure.util.BattleUiSettings.tr("Nobody wins this game"):(s.won?meName:winner)+"  "+forge.adventure.util.BattleUiSettings.tr("defeats")+"  "+loser;
+  String team=allies.isEmpty()?meName:meName+" + "+String.join(" + ",allies);
+  String loser=s.draw?null:s.won?String.join(", ",others):team;
+  s.subtitle=s.draw?forge.adventure.util.BattleUiSettings.tr("Nobody wins this game"):(s.won?team:winner)+"  "+forge.adventure.util.BattleUiSettings.tr("defeats")+"  "+loser;
   String turn=null,duration=null;
   for(GameLogEntry e:game.getGameLog().getLogEntriesExact(GameLogEntryType.GAME_OUTCOME)){
    String m=e.message();
