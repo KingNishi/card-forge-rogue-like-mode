@@ -7,14 +7,25 @@ import java.nio.file.*;
  *                 LobbyPlayer.setName(name)           -> RogueCommandersScene.duoSetName(lp,name) (own name per seat)
  *                 CharacterSprite.getAvatar(int)      -> RogueCommandersScene.duoAvatar(sprite,i) (no index crash)
  *  addEffects():  returns early for the AI partner (enemy life bonus / start cards are for the enemies only)
- *  GameEnd():     Match.getWinner()                   -> RogueCommandersScene.duoWinner(match)  (your team won = you won) */
+ *  GameEnd():     Match.getWinner()                   -> RogueCommandersScene.duoWinner(match)  (your team won = you won)
+ *  any method:    HostedMatch.startMatch(rules,variants,players,guis,playlist) -> RogueCommandersScene.duoStartMatch(hm,...)
+ *                 (2-player co-op run 2026-12-10: the partner seat becomes the friend at the LAN table)
+ *  Each hook group is added only if it is missing, so an already patched DuelScene just gets the new one. */
 public class PatchRogueDuo {
  static final String H="forge/adventure/scene/RogueCommandersScene";
  public static void main(String[] args)throws Exception{
   ClassNode c=new ClassNode();new ClassReader(Files.readAllBytes(Path.of(args[0]))).accept(c,0);
-  for(MethodNode m:c.methods)for(AbstractInsnNode n:m.instructions)if(n instanceof MethodInsnNode call&&call.owner.equals(H)&&call.name.startsWith("duo")){System.exit(2);return;}
-  int deck=0,name=0,avatar=0,effects=0,winner=0;
-  for(MethodNode m:c.methods){
+  boolean hasBase=false,hasStart=false;
+  for(MethodNode m:c.methods)for(AbstractInsnNode n:m.instructions)if(n instanceof MethodInsnNode call&&call.owner.equals(H)){
+   if(call.name.equals("duoDeck"))hasBase=true;if(call.name.equals("duoStartMatch"))hasStart=true;}
+  if(hasBase&&hasStart){System.exit(2);return;}
+  int deck=0,name=0,avatar=0,effects=0,winner=0,start=0;
+  if(!hasStart)for(MethodNode m:c.methods)for(AbstractInsnNode n:m.instructions.toArray())
+   if(n instanceof MethodInsnNode call&&call.getOpcode()==Opcodes.INVOKEVIRTUAL&&call.owner.equals("forge/gamemodes/match/HostedMatch")&&call.name.equals("startMatch")
+     &&call.desc.startsWith("(Lforge/game/GameRules;Ljava/util/Set;Ljava/util/List;Ljava/util/Map;")){
+    m.instructions.set(call,new MethodInsnNode(Opcodes.INVOKESTATIC,H,"duoStartMatch","(L"+call.owner+";"+call.desc.substring(1),false));start++;}
+  if(!hasStart&&start!=1)throw new IllegalStateException("DuelScene startMatch hook: "+start);
+  if(!hasBase)for(MethodNode m:c.methods){
    if(m.name.equals("enter")&&m.desc.equals("()V")){
     for(AbstractInsnNode n:m.instructions.toArray()){
      if(!(n instanceof MethodInsnNode call))continue;
@@ -39,7 +50,7 @@ public class PatchRogueDuo {
       m.instructions.set(call,new MethodInsnNode(Opcodes.INVOKESTATIC,H,"duoWinner","(Lforge/game/Match;)Lforge/game/player/RegisteredPlayer;",false));winner++;}
    }
   }
-  if(deck!=1||name!=1||avatar!=1||effects!=1||winner!=1)
+  if(!hasBase&&(deck!=1||name!=1||avatar!=1||effects!=1||winner!=1))
    throw new IllegalStateException("DuelScene hooks: deck="+deck+" name="+name+" avatar="+avatar+" effects="+effects+" winner="+winner);
   ClassWriter w=new ClassWriter(ClassWriter.COMPUTE_MAXS);c.accept(w);Files.write(Path.of(args[1]),w.toByteArray());
  }

@@ -329,7 +329,7 @@ public final class RogueLan {
  // ------------------------------------------------------------------ start / stop
  /** Start Game: empty host IP = host the game, otherwise join that IP. Runs in the background. */
  public static void start(){
-  if(busy())return;portBusy=false;
+  if(busy())return;portBusy=false;coopInfo=null;coopAgain=false;
   String n=name.isBlank()?"Commander":name.trim(),ip=hostIp.trim(),text=deckText;
   save();warning=null;
   set(State.LOADING,forge.adventure.util.RogueLan.t("Dein Deck wird geladen...","Loading your deck..."),false);
@@ -617,7 +617,9 @@ public final class RogueLan {
   lobby.setListener(new IUpdateable(){@Override public void update(boolean full){}@Override public void update(int slot,LobbySlotType type){}});
   if(gui instanceof forge.gamemodes.match.AbstractGuiGame agg)agg.setClientLobby(lobby);
   cl.addLobbyListener(new ILobbyListener(){
-   @Override public void message(String source,String message,ChatMessage.MessageType type){if(message!=null&&message.startsWith("Warning"))set(state,message,true);}
+   @Override public void message(String source,String message,ChatMessage.MessageType type){
+    if(message!=null&&message.startsWith("ROGUECOOP|")){coopMessage(message.substring(10));return;}
+    if(message!=null&&message.startsWith("Warning"))set(state,message,true);}
    @Override public void update(GameLobby.GameLobbyData data,int slot){
     lobby.setLocalPlayer(slot);lobby.setData(data);
     List<String> others=new ArrayList<>();
@@ -1374,8 +1376,24 @@ public final class RogueLan {
  }
  static void leaveMatch(){
   boolean connected=client!=null||hostLobby!=null||aiLobby!=null;
-  if(state==State.MATCH||state==State.STARTING)set(connected?State.AFTER:State.IDLE,connected?forge.adventure.util.RogueLan.t("Gutes Spiel! Drück Nochmal spielen für eine Revanche.","Good game! Press Play again for a rematch."):status,!connected&&error);
+  if(state==State.MATCH||state==State.STARTING)set(connected?State.AFTER:State.IDLE,connected?(coopInfo!=null?coopInfo:forge.adventure.util.RogueLan.t("Gutes Spiel! Drück Nochmal spielen für eine Revanche.","Good game! Press Play again for a rematch.")):status,!connected&&error);
   try{Forge.clearScreenStack();}catch(Throwable ignored){}   // no old match screen stays on the stack (rematch freeze 2026-11-20)
   if(backToRogue!=null)backToRogue.run();
+  if(coopAgain&&state==State.AFTER){coopAgain=false;playAgain();}   // 2-player Rogue run: straight back to the host's table
+ }
+ // ------------------------------------------------------------------ joining a friend's 2-player Rogue run (user 2026-12-10)
+ /** the host of a Rogue run talks to this PC with chat lines "ROGUECOOP|again" (reconnect for the next fight),
+  *  "ROGUECOOP|info|text" (what happens next) and "ROGUECOOP|end" (the run is over) */
+ static volatile boolean coopAgain;static volatile String coopInfo;
+ static void coopMessage(String m){
+  try{
+   if(m.startsWith("info|")){coopInfo=m.substring(5);if(state==State.LOBBY||state==State.AFTER)set(state,coopInfo,false);return;}
+   if(m.equals("again")){
+    if(state==State.AFTER){Gdx.app.postRunnable(RogueLan::playAgain);}
+    else coopAgain=true;
+    return;}
+   if(m.equals("end")){coopAgain=false;coopInfo=t("Der Run ist vorbei - danke fürs Mitspielen!","The run is over - thanks for playing!");
+    if(state==State.LOBBY||state==State.AFTER)set(State.AFTER,coopInfo,false);}
+  }catch(Throwable t){System.err.println("[RogueLan] coop "+t);}
  }
 }

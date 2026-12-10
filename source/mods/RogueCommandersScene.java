@@ -28,6 +28,8 @@ import forge.adventure.util.AdventureEventController;
 import forge.adventure.util.Config;
 import forge.adventure.util.Current;
 import forge.adventure.util.FantasyButtonArt;
+import forge.adventure.util.RogueCoop;
+import forge.adventure.util.RogueLan;
 import forge.adventure.world.WorldSave;
 import forge.assets.ImageCache;
 import forge.deck.Deck;
@@ -97,7 +99,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  static class MapNode{int id,floor,lane,count;String type,deck,pre;boolean preDone;List<Integer> next=new ArrayList<>();}   // Spire map room
  /** one card over all runs: taken from rewards, runs + duels in the deck, wins, times played (cast or land drop) */
  static class CardStat{int taken,runs,games,wins,played;}
- static class Run{List<CardRef> roomShop;List<String> roomShopBought,eliteCards;boolean shopsPlaced,eliteSpoilsPending;   /* shop room + elite spoils (user 2026-11-05) */Set<String> statCards;   /* cards whose run count went up this run (card history) */int storyAct;List<MapNode> map;int mapPos=-1,mapVersion,eliteBonus,extraWins;List<Integer> mapPath=new ArrayList<>();boolean eliteFight,extraFight;String extraDeck,treasureCard;String commander,opponent,phase="fight";long seed,duelStart,lastAchievementDuel;int rewardTier,skippedRewards,rewardSchema;boolean skippedThirteen;int round=1,wins,ruhm,bosses,perfect,fast,close,legendary,epic,lifeSource,marathon,cmdrKill,poison,mill,altWin,overkill,mulligan,storm,army,noCommander,heirlooms,quickWin,longWin;int routeCurseRound;Map<String,String> routeCurses;int routeRound;String routeChoice;List<String> routeOptions;boolean routeConfirmed;boolean lost,completed,cursed,trueRogue,hard,duo;String partner;int life,branchSide=-1,branchSegment=-1,encounters,forcedTier=-1;String encounter,nextFightPenalty;boolean bonusEpicPending,bonusEpicReady;List<String> encounterTypes=new ArrayList<>(),lastUsed=new ArrayList<>();EffectData savedBlessing;List<String> curses=new ArrayList<>(),curseOptions=new ArrayList<>(),offered=new ArrayList<>();
+ static class Run{List<CardRef> roomShop;List<String> roomShopBought,eliteCards;boolean shopsPlaced,eliteSpoilsPending;   /* shop room + elite spoils (user 2026-11-05) */Set<String> statCards;   /* cards whose run count went up this run (card history) */int storyAct;List<MapNode> map;int mapPos=-1,mapVersion,eliteBonus,extraWins;List<Integer> mapPath=new ArrayList<>();boolean eliteFight,extraFight;String extraDeck,treasureCard;String commander,opponent,phase="fight";long seed,duelStart,lastAchievementDuel;int rewardTier,skippedRewards,rewardSchema;boolean skippedThirteen;int round=1,wins,ruhm,bosses,perfect,fast,close,legendary,epic,lifeSource,marathon,cmdrKill,poison,mill,altWin,overkill,mulligan,storm,army,noCommander,heirlooms,quickWin,longWin;int routeCurseRound;Map<String,String> routeCurses;int routeRound;String routeChoice;List<String> routeOptions;boolean routeConfirmed;boolean lost,completed,cursed,trueRogue,hard,duo,lan;String partner,mateCmd;List<String> mateDeck,mateOffered;int life,branchSide=-1,branchSegment=-1,encounters,forcedTier=-1;String encounter,nextFightPenalty;boolean bonusEpicPending,bonusEpicReady;List<String> encounterTypes=new ArrayList<>(),lastUsed=new ArrayList<>();EffectData savedBlessing;List<String> curses=new ArrayList<>(),curseOptions=new ArrayList<>(),offered=new ArrayList<>();
   List<String> deck=new ArrayList<>(),picked=new ArrayList<>(),added=new ArrayList<>(),bench=new ArrayList<>(),lastPackage=new ArrayList<>();List<Offer> offers=new ArrayList<>();List<String> selectedPackages,chosenPackages,shopBought;List<CardRef> shopStock;int shopRound,shopRerolls,shopCatalogVersion,creditedBossGold,goldEarned;int packageRerolls,rerollSalt,rewardUpgrades;List<String> rerollAvoid;List<String> relics,relicOptions,roomRelics;int gold=START_GOLD;   /* run Gold, Slay the Spire style */}
  /** cards of this run that are not in the run deck right now (old saves have no bench yet) */
  static List<String> bench(Run r){if(r.bench==null)r.bench=new ArrayList<>();return r.bench;}
@@ -105,7 +107,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  static class Result{String commander,rank,dungeonNotice;boolean dungeonNoticeSeen,storySeen;int wins,ruhm,score,previousBest,progressionEarned;boolean record,completed;List<String> unlocked=new ArrayList<>(),signature=new ArrayList<>(),skins=new ArrayList<>();List<ScoreLine> lines=new ArrayList<>();}
  static class Profile{Set<String> tutorialsSeen,huntSeeded;boolean lastRunFailed,storyOff,packagesExplained,battleTourDone;Map<String,List<String>> neutralFavorites,huntLists,packageHidden;String playerName;Map<String,Map<String,String>> forgeAchievements=new HashMap<>();int voiceVolume=100;String monitorKey;   /* Settings > Display: the monitor to play on (tester 2026-10-19) */Map<String,Integer> packagePicks=new HashMap<>(),packageTaken=new HashMap<>();   /* package statistics over all runs (user 2026-10-18) */Map<String,CardStat> cardStats=new HashMap<>();   /* card history over all runs (user 2026-10-19) */int version=4,counter,runs,totalWins,progressionPoints,goldBalance,packageRerolls;long sacrificedPermanents,artifactCreaturesCast,artifactsCast;boolean artifactCounterMigrated;boolean bossOneDefeated,bossTenDefeated,bossDrainKill;List<String> packageUnlocks=new ArrayList<>(),achievements=new ArrayList<>();Map<String,List<String>> packageChoices=new HashMap<>();Map<String,List<String>> neutralExcluded=new HashMap<>();Map<String,Integer> starterSchema=new HashMap<>();   /* saved decks migrated to this starter version */long activeMs;double carry;List<String> relicsUnlocked;   /* relics open for runs (user 2026-12-09) */boolean favorMerged;List<String> metaShop,metaShopBought;long metaShopSeed;Map<String,List<String>> metaShopBy,shrineUnlocks;int shrineRerolls;Map<String,Integer> shrineRerollCount;   /* free Shrine rerolls: +1 per run that reaches the 2nd boss (user 2026-12-09) */   /* Divine Favor = only meta currency + the Shrine outside runs (user 2026-12-09) */
   List<String> general=new ArrayList<>(),unlockOrder=new ArrayList<>();Map<String,List<String>> signature=new HashMap<>(),loadout=new HashMap<>();
-  Map<String,Integer> best=new HashMap<>(),bestScore=new HashMap<>();Map<String,String> commanderArt=new HashMap<>();Run run;Result result;String selected;boolean cursesUnlocked,cursesOn,trueRogueOn,trueRogueWarned,reachedFinalBoss,trueRogueBossOne;boolean hardUnlocked,hardOn,legacyRoster,duoOn;   /* difficulty (user 2026-12-07): Normal for everybody, Hard after one cleared run */long elvesRemoved,graveyardPlays,creaturesSacrificed;boolean killedAngel,killedDemon,killedDragon;long landsDestroyed;long castWhite,castBlue,castRed,castGreen;List<String> recentOffers=new ArrayList<>();int bestScoreAll;}
+  Map<String,Integer> best=new HashMap<>(),bestScore=new HashMap<>();Map<String,String> commanderArt=new HashMap<>();Run run;Result result;String selected;boolean cursesUnlocked,cursesOn,trueRogueOn,trueRogueWarned,reachedFinalBoss,trueRogueBossOne;boolean hardUnlocked,hardOn,legacyRoster,duoOn,duoLan;   /* difficulty (user 2026-12-07): Normal for everybody, Hard after one cleared run */long elvesRemoved,graveyardPlays,creaturesSacrificed;boolean killedAngel,killedDemon,killedDragon;long landsDestroyed;long castWhite,castBlue,castRed,castGreen;List<String> recentOffers=new ArrayList<>();int bestScoreAll;}
 
  // Real alternate illustrations, not extended-art reprints of the same picture.
  // The first entry is the free standard print; unlocks use this commander's best completed run.
@@ -533,29 +535,29 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   @com.google.common.eventbus.Subscribe public synchronized void zone(forge.game.event.GameEventCardChangeZone e){
    var f=e.from();var t=e.to();var c=e.card();if(c==null||f==null)return;
    boolean leftField=f.zoneType()==forge.game.zone.ZoneType.Battlefield&&(t==null||t.zoneType()!=forge.game.zone.ZoneType.Battlefield);
-   if(leftField&&f.player()!=null&&f.player().isAI()&&c.getCurrentState()!=null&&c.getCurrentState().getType().hasCreatureType("Elf"))elves++;
-   if(leftField&&t!=null&&t.zoneType()==forge.game.zone.ZoneType.Graveyard&&f.player()!=null&&f.player().isAI()&&c.getCurrentState()!=null){   // destroyed enemy angel/demon/dragon (Kaalia)
+   if(leftField&&f.player()!=null&&foe(f.player())&&c.getCurrentState()!=null&&c.getCurrentState().getType().hasCreatureType("Elf"))elves++;
+   if(leftField&&t!=null&&t.zoneType()==forge.game.zone.ZoneType.Graveyard&&f.player()!=null&&foe(f.player())&&c.getCurrentState()!=null){   // destroyed enemy angel/demon/dragon (Kaalia)
     var ty=c.getCurrentState().getType();if(ty.hasCreatureType("Angel"))angel=true;if(ty.hasCreatureType("Demon"))demon=true;if(ty.hasCreatureType("Dragon"))dragon=true;}
    if(leftField&&t!=null&&t.zoneType()==forge.game.zone.ZoneType.Graveyard&&c.getCurrentState()!=null&&c.getCurrentState().getType().isLand())lands++;   // Hearthhull: sacrificed or destroyed lands (both sides)
-   if(f.player()!=null&&f.player().isAI()&&c.isCommander()){Profile pr=profile;   // boss voices: casts itself / dies
+   if(f.player()!=null&&foe(f.player())&&c.isCommander()){Profile pr=profile;   // boss voices: casts itself / dies
     if(pr!=null&&pr.run!=null&&pr.run.round%5==0){String boss=pr.run.opponent;
      if(f.zoneType()==forge.game.zone.ZoneType.Command&&t!=null&&t.zoneType()==forge.game.zone.ZoneType.Stack)bossVoice(boss,"commander",0);
      else if(leftField)bossVoice(boss,"death",0);}}
-   if(leftField&&f.player()!=null&&!f.player().isAI()&&c.isCommander()){Profile pr=profile;   // commander death line (Codex records "death")
+   if(leftField&&f.player()!=null&&mine(f.player())&&c.isCommander()){Profile pr=profile;   // commander death line (Codex records "death")
     if(pr!=null&&pr.run!=null){String cmdName=pr.run.commander;Gdx.app.postRunnable(()->voice(cmdName,"death"));}}
    // a land played from the graveyard (Muldrotha, Crucible of Worlds ...)
-   if(f.zoneType()==forge.game.zone.ZoneType.Graveyard&&t!=null&&t.player()!=null&&!t.player().isAI()&&c.getCurrentState()!=null
+   if(f.zoneType()==forge.game.zone.ZoneType.Graveyard&&t!=null&&t.player()!=null&&mine(t.player())&&c.getCurrentState()!=null
       &&(t.zoneType()==forge.game.zone.ZoneType.Stack||t.zoneType()==forge.game.zone.ZoneType.Battlefield&&c.getCurrentState().getType().isLand()))graveyard++;   // cast or land played from the graveyard
   }
   @com.google.common.eventbus.Subscribe public synchronized void land(forge.game.event.GameEventLandPlayed e){
-   if(e.player()!=null&&!e.player().isAI()&&e.land()!=null&&e.land().getName()!=null)used.add(e.land().getName());
+   if(e.player()!=null&&mine(e.player())&&e.land()!=null&&e.land().getName()!=null)used.add(e.land().getName());
   }
   @com.google.common.eventbus.Subscribe public synchronized void sacrificed(forge.game.event.GameEventCardSacrificed e){
-   var c=e.card();if(c!=null&&c.getController()!=null&&!c.getController().isAI()&&c.getCurrentState().getType().isPermanent()){sacrifices++;if(c.getCurrentState().getType().isCreature())creatureSacs++;}
+   var c=e.card();if(c!=null&&c.getController()!=null&&mine(c.getController())&&c.getCurrentState().getType().isPermanent()){sacrifices++;if(c.getCurrentState().getType().isCreature())creatureSacs++;}
   }
   @com.google.common.eventbus.Subscribe public synchronized void cast(forge.game.event.GameEventSpellAbilityCast e){
-   if(e.si()!=null&&e.si().isTrigger())triggerSound(e.si().getActivatingPlayer()!=null&&!e.si().getActivatingPlayer().isAI());
-   if(e.sa()==null||!e.sa().isSpell()||e.si()==null||e.si().getActivatingPlayer()==null||e.si().getActivatingPlayer().isAI())return;
+   if(e.si()!=null&&e.si().isTrigger())triggerSound(e.si().getActivatingPlayer()!=null&&mine(e.si().getActivatingPlayer()));
+   if(e.sa()==null||!e.sa().isSpell()||e.si()==null||e.si().getActivatingPlayer()==null||!mine(e.si().getActivatingPlayer()))return;
    var c=e.sa().getHostCard();if(c==null||c.isToken()||c.isTokenCard()||c.getGamePieceType()==forge.card.GamePieceType.COPIED_SPELL)return;
    var type=c.getCurrentState().getType();if(type.isArtifact())artifacts++;used.add(c.getName());
    var col=c.getCurrentState()==null?null:c.getCurrentState().getColors();if(col!=null){if(col.hasWhite())castW++;if(col.hasBlue())castU++;if(col.hasRed())castR++;if(col.hasGreen())castG++;}   // Aragorn: spells cast per colour
@@ -565,23 +567,23 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    if(e.player()!=null)lethalDrain.remove(e.player().getId());
   }
   @com.google.common.eventbus.Subscribe public synchronized void damaged(forge.game.event.GameEventPlayerDamaged e){
-   if(e.target()==null||!e.target().isAI()||e.amount()<=0)return;
+   if(e.target()==null||!foe(e.target())||e.amount()<=0)return;
    if(e.infect())return;
    long[] batch=damageBatches.computeIfAbsent(e.target().getId(),k->new long[2]);
-   boolean ours=!e.combat()&&e.source()!=null&&e.source().getController()!=null&&!e.source().getController().isAI();
+   boolean ours=!e.combat()&&e.source()!=null&&e.source().getController()!=null&&mine(e.source().getController());
    batch[ours?0:1]+=e.amount();
   }
  }
  /** Called with the actual LoseLife SpellAbility, after prevention/replacement. Payments and mana burn never qualify. */
  public static void recordLifeLoss(int lost,forge.game.player.Player target,boolean damage,boolean manaBurn,forge.game.spellability.SpellAbility cause){
-  if(target==null||!target.isAI())return;
+  if(target==null||!foe(target))return;
   DuelProgress d=duelProgress.get(target.getGame());if(d==null)return;
   synchronized(d){
    if(damage){long[] batch=d.damageBatches.remove(target.getId());
     if(lost>0&&target.getLife()<=0&&batch!=null&&batch[0]>0&&batch[1]==0)d.lethalDrain.add(target.getId());return;}
    if(lost<=0||manaBurn)return;
    d.lethalDrain.remove(target.getId());
-   if(target.getLife()<=0&&cause!=null&&cause.getApi()==forge.game.ability.ApiType.LoseLife&&cause.getActivatingPlayer()!=null&&!cause.getActivatingPlayer().isAI())d.lethalDrain.add(target.getId());
+   if(target.getLife()<=0&&cause!=null&&cause.getApi()==forge.game.ability.ApiType.LoseLife&&cause.getActivatingPlayer()!=null&&mine(cause.getActivatingPlayer()))d.lethalDrain.add(target.getId());
   }
  }
  static boolean drainBossWin(boolean won,int round,boolean lifeLoss,boolean lethal){return won&&lifeLoss&&lethal;}   // Eriette: any battle now, not only bosses (eased 2026-10-17)
@@ -607,7 +609,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
     }
    }}
    mergeDuelProgress(p,r,r.duelStart,sacs,arts,burn,winner);
-   for(var human:game.getRegisteredPlayers())if(!human.isAI())forge.localinstance.achievements.RogueForgeAchievements.evaluate(human,game,p.forgeAchievements,p.achievements);
+   for(var human:game.getRegisteredPlayers())if(mine(human))forge.localinstance.achievements.RogueForgeAchievements.evaluate(human,game,p.forgeAchievements,p.achievements);
   }catch(Exception e){log(e);}
  }
 
@@ -2401,7 +2403,9 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   pp.trueRogueOn=!pp.trueRogueOn;save();rebuild();
  }
  /** 2v2 on/off for new runs: you + an AI partner commander against two enemies on every floor (user 2026-12-10) */
- private void toggleDuo(){Profile q=profile();q.duoOn=!q.duoOn;save();toast(q.duoOn?"2v2 on: new runs bring an AI partner commander and every floor has two enemies.":"2v2 off: new runs are 1 vs 1 again.");rebuild();}
+ private void toggleDuo(){Profile q=profile();   // Off -> AI partner -> friend over LAN (user 2026-12-10) -> Off
+  if(!q.duoOn){q.duoOn=true;q.duoLan=false;}else if(!q.duoLan)q.duoLan=true;else{q.duoOn=false;q.duoLan=false;}save();
+  toast(!q.duoOn?"2v2 off: new runs are 1 vs 1 again.":q.duoLan?"2v2 with a friend: start a run, your friend joins with Online Mode > Join and your IP. Until they join, an AI partner plays.":"2v2 with an AI partner: new runs bring an AI partner commander and every floor has two enemies.");rebuild();}
  static float[] selectHeaderButton(float width,int index){return selectHeaderButton(width,index,5);}
  static float[] selectHeaderButton(float width,int index,int count){float gap=4,w=(width-24-(count-1)*gap)/count;return new float[]{12+index*(w+gap),w};}
  private void selectHeader(Profile p){
@@ -2413,7 +2417,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    text(b,status,12,H()-24,5.5f,DIM,a,W()-24,Align.left,false);bar(b,12,H()-36,W()-24,3,generalShare(),GOLD,a);
   }));
   boolean diff=hardAvailable(p);   // Normal / Hard after one cleared run (user 2026-12-07)
-  String duoLabel="2v2: "+(p.duoOn?"On":"Off");   // 2v2 with an AI partner (user 2026-12-10)
+  String duoLabel="2v2: "+(!p.duoOn?"Off":p.duoLan?"Friend":"AI");   // 2v2 with an AI partner (user 2026-12-10)
   String[] labels=diff?new String[]{"Shrine","Achievements","Collection","True Rogue: "+(p.trueRogueOn?"On":"Off"),duoLabel,"Difficulty: "+(p.hardOn?"Hard":"Normal"),"Settings","Main menu"}
    :new String[]{"Shrine","Achievements","Collection","True Rogue: "+(p.trueRogueOn?"On":"Off"),duoLabel,"Settings","Main menu"};   // True Rogue-like in the header (user 2026-10-17)
   Runnable openShrine=()->{metaShopOpen=true;metaShopPage=0;rebuild();};
@@ -2440,7 +2444,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  private static boolean menuShown;private boolean mainMenu,naming,namingNew;
  static boolean hasProgress(Profile p){return p.runs>0||p.run!=null||!p.general.isEmpty()||!p.achievements.isEmpty()||p.goldBalance>0;}
  /** shown in the main menu; bump with every release and add an entry to _mods/release/PATCH-NOTES.md */
- static final String GAME_VERSION="0.2.12.20";
+ static final String GAME_VERSION="0.2.12.21";
  static final String ITCH_PAGE="https://kingnishi.itch.io/card-force-rogue-lite-mode";
  private static volatile String latestVersion;private static boolean updateAsked;
  /** once per game start: ask itch.io (public build API, no account) which version the windows channel has; silent offline */
@@ -3042,7 +3046,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   {List<String> saved=profile().packageChoices.get(c.name);if(saved!=null)saved.removeIf(k->isNeutral(findTheme(c,k)));}   // neutral picks: this run only
   r.cursed=profile().cursesUnlocked&&profile().cursesOn;
   r.trueRogue=profile().trueRogueOn;r.life=LIFE;r.hard=hardAvailable(profile())&&profile().hardOn;
-  r.duo=profile().duoOn;if(r.duo)r.partner=pickPartner(c,r.seed);if(r.partner==null)r.duo=false;   // 2v2: an AI partner commander (user 2026-12-10)   // true rogue-like: life carries over between battles
+  r.duo=profile().duoOn;if(r.duo)r.partner=pickPartner(c,r.seed);if(r.partner==null)r.duo=false;r.lan=r.duo&&profile().duoLan;   // 2v2: an AI partner commander (user 2026-12-10)   // true rogue-like: life carries over between battles
   // every run swaps up to eight starter cards for other cards this commander's players like, so early rounds differ
   if(c.alts!=null&&c.alts.length>0){
    Random rv=new Random(r.seed^0xa17L);Set<String> starter=new HashSet<>(Arrays.asList(c.starter));starter.removeAll(List.of("Sol Ring","Arcane Signet"));if(c.protectedStarter!=null)starter.removeAll(Arrays.asList(c.protectedStarter));
@@ -3069,8 +3073,8 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   LoopWatch(forge.game.Game g){game=g;}
   @com.google.common.eventbus.Subscribe public void cast(forge.game.event.GameEventSpellAbilityCast e){
    try{
-    if(e.sa()==null||e.sa().isSpell()||e.si()==null||e.si().getActivatingPlayer()==null||e.si().getActivatingPlayer().isAI())return;
-    forge.game.player.Player me=null,opp=null;for(var pl:game.getRegisteredPlayers()){if(foe(pl))opp=pl;else if(!pl.isAI())me=pl;}if(me==null)return;
+    if(e.sa()==null||e.sa().isSpell()||e.si()==null||e.si().getActivatingPlayer()==null||!mine(e.si().getActivatingPlayer()))return;
+    forge.game.player.Player me=null,opp=null;for(var pl:game.getRegisteredPlayers()){if(foe(pl))opp=pl;else if(mine(pl))me=pl;}if(me==null)return;
     int t=game.getPhaseHandler().getTurn();if(t!=turn){turn=t;snaps.clear();boards.clear();offered.clear();}
     var host=e.sa().getHostCard();String key=(host==null?"?":String.valueOf(host.getId()))+"|"+e.sa().getDescription();
     long[] v=snapshot(me,opp);String board=board(me);
@@ -3939,7 +3943,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    float tx=px+size+14,tw=pw-size-14,y=top-6;
    y-=text(b,foeName,tx,y,13,GOLD,a,tw,Align.left,true)+6;
    if(r.duo&&r.partner!=null){OpponentSpec s2=secondSpec(r,spec);   // 2v2 (user 2026-12-10)
-    y-=text(b,"2v2  ·  + "+(s2==null?"?":s2.enemy)+"   ·   Your partner: "+r.partner,tx,y,7.4f,Color.valueOf("8fd3ff"),a,tw,Align.left,true)+5;}
+    y-=text(b,"2v2  ·  + "+(s2==null?"?":s2.enemy)+"   ·   "+(r.lan?coopLine(r):"Your partner: "+r.partner),tx,y,7.4f,Color.valueOf("8fd3ff"),a,tw,Align.left,true)+5;}
    if(spec.commander!=null)y-=text(b,"Commander: "+spec.commander,tx,y,7.4f,GOLD,a,tw,Align.left,true)+5;
    String[] tags=spec.tags==null?new String[0]:spec.tags;float xx=tx,cs=6.8f,chH=12.5f;
    for(String tag:tags){float cwid=chipWidth(tag,cs);if(xx+cwid>tx+tw){xx=tx;y-=chH+3;}Color tc=tagColor(tag);
@@ -3982,7 +3986,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   }));
   if(!mapActive(r)&&routedRound(r.round)&&segmentStart(r.round))button("Dungeon route",12,38,86,18,()->{r.routeConfirmed=false;save();rebuild();});
   if(r.nextFightPenalty!=null)root.addActor(new Painter((b,a)->text(b,"CONTRACT: "+("half".equals(r.nextFightPenalty)?"you start this fight with half life":"your opening hand has only 4 cards")+"  ·  win for +1 Epic package",cw+30,46,6,RED,a,W-cw-42,Align.left,true)));
-  Btn fight=button("FIGHT",W-130,10,118,24,this::startRound);fight.gold=true;maybeGuide("run");
+  ensureCoop(r);Btn fight=button("FIGHT",W-130,10,118,24,this::startRound);fight.gold=true;maybeGuide("run");
   button("Settings",W-86,H-22,74,16,this::openDisplay);   // top right on the run screen (user 2026-10-16)
   button("Edit deck",W-86-80,H-22,74,16,()->showRunDeck(r));   // top right next to Settings, small (user 2026-10-17)
   button("Main menu",W-86-160,H-22,74,16,()->{save();mainMenu=true;rebuild();});   // run stays saved: "Continue run" (user 2026-12-07)
@@ -4526,6 +4530,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  }
  private void startRound(){
   Run r=profile().run;if(r==null)return;
+  if(r.lan&&RogueCoop.guestReconnecting()){toast(RogueCoop.guestName()+" is reconnecting - press FIGHT again in a moment.");rebuild();return;}   // 2-player run: wait for the friend's fresh connection
   if(r.round>runLimit(r)){r.completed=true;profile().hardUnlocked=true;save();endRun();return;}
   if(routedRound(r.round)&&!routeReady(r)){rebuild();return;}
   if(mapActive(r)&&currentNode(r)==null){rebuild();return;}
@@ -4566,7 +4571,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  // ------------------------------------------------------------------ 2v2 (user 2026-12-10): you + an AI partner vs two enemies
  // DuelScene builds one AI seat per EnemyData in the nextEnemy chain, each with its teamNumber; PatchRogueDuo adds
  // hooks there for the per-seat deck/name/avatar, keeps the enemy boosts off the partner and counts a team win as a win.
- static volatile boolean duoFight;
+ static volatile boolean duoFight,duoFriend;
  static final java.util.ArrayDeque<Deck> duoDecks=new java.util.ArrayDeque<>();
  static final java.util.ArrayDeque<String> duoNames=new java.util.ArrayDeque<>();
  static final Map<String,String> duoPortraits=new java.util.concurrent.ConcurrentHashMap<>();   // lobby name -> "enemy:<figure>" / "cmd:<commander>"
@@ -4594,25 +4599,27 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  }
  /** builds the seat chain for a 2v2 fight; returns data unchanged for 1v1 */
  EnemyData duoSeats(Run r,EnemyData data){
-  duoFight=false;duoDecks.clear();duoNames.clear();duoPortraits.clear();
+  duoFight=false;duoFriend=false;duoDecks.clear();duoNames.clear();duoPortraits.clear();
   if(!r.duo||r.partner==null||cmd(r.partner)==null)return data;
   try{
    OpponentSpec s1=opponentSpec(r),s2=secondSpec(r,s1);
    EnemyData d2=WorldData.getEnemy(s2.enemy);if(d2==null)d2=WorldData.getEnemy(BASE_ENEMY.getOrDefault(s2.enemy,"Dragon"));if(d2==null)d2=data;
-   String n1=data.getName(),n2=s2.enemy.equals(n1)||s2.enemy.equals(r.opponent)?s2.enemy+" II":s2.enemy,mateName=r.partner;
-   if(mateName.equals(n1)||mateName.equals(n2))mateName=r.partner+" (ally)";
+   boolean friend=r.lan&&RogueCoop.guestReady();duoFriend=false;   // 2-player run: the friend at the LAN table takes the partner seat
+   String mateCmd=friend&&RogueCoop.guestCommander()!=null?RogueCoop.guestCommander():r.partner;
+   String n1=data.getName(),n2=s2.enemy.equals(n1)||s2.enemy.equals(r.opponent)?s2.enemy+" II":s2.enemy,mateName=friend&&RogueCoop.guestName()!=null?RogueCoop.guestName():r.partner;
+   if(mateName.equals(n1)||mateName.equals(n2))mateName=mateName+" (ally)";
    EnemyData first=new EnemyData(data);first.teamNumber=1;first.nextEnemy=null;
    EnemyData second=new EnemyData(d2);second.teamNumber=1;second.nextEnemy=null;second.nameOverride=n2;second.boss=false;
    EnemyData mate=new EnemyData(data);mate.teamNumber=0;mate.nextEnemy=null;mate.nameOverride=mateName;mate.boss=false;mate.ai="default";
    first.nextEnemy=second;second.nextEnemy=mate;
-   Deck pd=partnerDeck(r);if(pd==null)return data;
+   Deck pd=friend?friendDeck(r):partnerDeck(r);if(pd==null)return data;
    duoDecks.add(specDeck(s1));duoDecks.add(specDeck(s2));duoDecks.add(pd);
    duoNames.add("");duoNames.add(n2);duoNames.add(mateName);
-   duoPortraits.put(n2,"enemy:"+s2.enemy);duoPortraits.put(mateName,"cmd:"+r.partner);
-   duoFight=true;
-   toast("2v2: you + "+r.partner+" against "+r.opponent+" + "+s2.enemy);
+   duoPortraits.put(n2,"enemy:"+s2.enemy);duoPortraits.put(mateName,"cmd:"+mateCmd);
+   duoFight=true;duoFriend=friend;
+   toast("2v2: you + "+mateName+" against "+r.opponent+" + "+s2.enemy);
    return first;
-  }catch(Exception e){log(e);duoFight=false;duoDecks.clear();duoNames.clear();duoPortraits.clear();return data;}
+  }catch(Exception e){log(e);duoFight=false;duoFriend=false;duoDecks.clear();duoNames.clear();duoPortraits.clear();return data;}
  }
  /** DuelScene hook: the deck of the next seat */
  public static Deck duoDeck(Deck d){if(!duoFight)return d;Deck n=duoDecks.poll();return n==null?d:n;}
@@ -4633,6 +4640,69 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   for(var rp:m.getPlayers()){if(rp.getPlayer()==forge.player.GamePlayerUtil.getGuiPlayer())human=rp;if(rp.getTeamNumber()==0&&o.isWinner(rp))team=true;}
   return team&&human!=null?human:w==human?null:w;
  }
+ /** DuelScene hook around HostedMatch.startMatch: in a 2-player run the partner seat becomes the friend at the LAN table */
+ public static void duoStartMatch(forge.gamemodes.match.HostedMatch hm,forge.game.GameRules rules,Set<GameType> variants,List<forge.game.player.RegisteredPlayer> players,
+   Map<forge.game.player.RegisteredPlayer,forge.gui.interfaces.IGuiGame> guis,forge.sound.MusicPlaylist playlist){
+  boolean friend=duoFight&&duoFriend&&RogueCoop.prepare(hm,players,guis);
+  hm.startMatch(rules,variants,players,guis,playlist);
+  if(friend)RogueCoop.started(hm);
+ }
+ // ------------------------------------------------------------------ 2-player run over LAN (user 2026-12-10 "2 player ... ja bau das")
+ /** run screen: open the LAN table for a 2-player run, close it when the run is not one */
+ void ensureCoop(Run r){
+  if(r!=null&&r.lan){if(!RogueCoop.hosting()&&RogueCoop.error()==null)RogueCoop.host(forge.player.GamePlayerUtil.getGuiPlayer().getName(),deckOf(r.commander,r.deck,"Rogue - "+r.commander));}
+  else if(RogueCoop.hosting())RogueCoop.stop();
+ }
+ static String coopLine(Run r){
+  if(RogueCoop.error()!=null)return RogueCoop.error()+"  (the AI partner "+r.partner+" plays)";
+  if(RogueCoop.guestReady())return "Your partner: "+RogueCoop.guestName()+(RogueCoop.guestCommander()!=null?" ("+RogueCoop.guestCommander()+")":"");
+  if(RogueCoop.guestReconnecting())return RogueCoop.guestName()+" is reconnecting...";
+  return "Friend: Online Mode > Join, IP "+RogueLan.lanIp()+"  ·  until then the AI partner "+r.partner+" plays";
+ }
+ /** the friend's deck: a Rogue commander plays its run deck (starter deck + the packages they picked), any other deck as it is */
+ static Deck friendDeck(Run r){
+  String gc=RogueCoop.guestCommander();Cmd c=gc==null?null:cmd(gc);
+  if(c==null){r.mateCmd=null;return RogueCoop.guestDeck();}
+  if(!c.name.equals(r.mateCmd)||r.mateDeck==null){r.mateCmd=c.name;r.mateDeck=normalize(c,defaultDeck(c));r.mateOffered=new ArrayList<>();}
+  return deckOf(c.name,r.mateDeck,"Rogue co-op - "+c.name);
+ }
+ /** after a fight with the friend: their own reward (packages for their commander), then they reconnect for the next fight */
+ void coopAfter(Run r,boolean reward,boolean over){
+  List<String> labels=new ArrayList<>();List<Offer> offs=new ArrayList<>();
+  Cmd mc=r.mateCmd==null?null:cmd(r.mateCmd);
+  if(reward&&mc!=null&&r.mateDeck!=null)try{
+   Run g=new Run();g.commander=mc.name;g.deck=new ArrayList<>(r.mateDeck);g.seed=r.seed^0x2b2bc0deL;g.round=r.round;g.wins=r.wins;
+   if(r.mateOffered==null)r.mateOffered=new ArrayList<>();g.offered=r.mateOffered;
+   offs=makeOffers(g);
+   for(Offer o:offs)labels.add(o.name+" ("+coopRarity(o)+"): "+String.join(", ",o.cards));
+  }catch(Throwable t){log(t);offs=new ArrayList<>();labels.clear();}
+  final List<Offer> fo=offs;final String who=RogueCoop.guestName();
+  String info=over?"The run is over.":"Floor "+(reward?r.round+1:r.round)+" of "+runLimit(r)+" is next - wait for "+forge.player.GamePlayerUtil.getGuiPlayer().getName()+" to start the fight.";
+  RogueCoop.afterFight(labels,"Pick a package for your deck"+(mc==null?"":" ("+mc.name+")"),i->{
+   Run cur=profile().run;if(cur!=r||i<0||i>=fo.size()||r.mateDeck==null)return;Cmd c=cmd(r.mateCmd);if(c==null)return;
+   for(String card:fo.get(i).cards){if(r.mateDeck.contains(card))continue;
+    for(int k=r.mateDeck.size()-1;k>=0;k--)if(isBasic(r.mateDeck.get(k))){r.mateDeck.remove(k);break;}
+    r.mateDeck.add(card);}
+   r.mateDeck=normalize(c,r.mateDeck);save();toast((who==null?"Your friend":who)+" took "+fo.get(i).name+".");
+  },over,info);
+ }
+ static String coopRarity(Offer o){return o.rarity==null?"":"Legendär".equals(o.rarity)?"Legendary":"Episch".equals(o.rarity)?"Epic":"Rare";}
+ /** zone events carry PlayerViews: the same checks through the running game */
+ static forge.game.player.Player playerOf(forge.game.player.PlayerView pv){
+  try{var hm=forge.screens.match.MatchController.getHostedMatch();if(hm!=null&&hm.getGame()!=null)return hm.getGame().getPlayer(pv);}catch(Throwable ignored){}
+  return null;
+ }
+ static boolean foe(forge.game.player.PlayerView pv){if(pv==null)return false;var pl=playerOf(pv);return pl!=null?foe(pl):pv.isAI();}
+ static boolean mine(forge.game.player.PlayerView pv){if(pv==null)return false;var pl=playerOf(pv);return pl!=null?mine(pl):!pv.isAI();}
+ /** this PC's own player (a 2-player run has a second human at the table) */
+ static boolean mine(forge.game.player.Player pl){
+  if(pl==null||pl.isAI())return false;var rp=pl.getRegisteredPlayer();return rp==null||rp.getPlayer()==forge.player.GamePlayerUtil.getGuiPlayer();
+ }
+ static boolean mineView(forge.game.player.PlayerView pv){
+  if(pv==null||pv.isAI())return false;
+  try{var ui=forge.screens.match.MatchController.instance;if(ui!=null&&ui.getLocalPlayers()!=null&&!ui.getLocalPlayers().isEmpty()){for(var lp:ui.getLocalPlayers())if(lp.getId()==pv.getId())return true;return false;}}catch(Throwable ignored){}
+  return true;
+ }
  /** the bosses on floors 10 and 15 are played as best of 3 (user 2026-10-18); Forge runs the games, setWinner sees the match */
  static boolean bestOfThree(Run r){return r!=null&&!r.extraFight&&!r.duo&&(r.round==10||r.round==15);}   // 2v2: one game (team results over three games are unclear)
  /** for the match result screen (ModernWinLose): label while a Rogue duel runs, else null */
@@ -4645,6 +4715,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  @Override public void setWinner(boolean winner,boolean isArena){
   restoreGuiName();
   Run r=profile().run;if(r==null||!"fight".equals(r.phase))return;
+  if(RogueCoop.friendInFight()){boolean draw=!winner&&lastGameDraw(),over=!winner&&!draw||winner&&!r.extraFight&&r.wins+1>=runLimit(r);coopAfter(r,winner&&!over,over);}
   if(!winner&&lastGameDraw()){   // CR 104.4b draw (endless loop guard / Forge loop rule): replay this fight, no loss (user 2026-12-09)
    if(r.duelStart>0){profile().activeMs+=Math.min(45*60_000L,Math.max(0,System.currentTimeMillis()-r.duelStart));r.duelStart=0;}
    toast("Draw - the fight starts again.");save();startRound();return;}
@@ -4686,7 +4757,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  /** life of the human player in the finished game (-1 if unknown) */
  static int humanLife(){
   try{var gv=forge.screens.match.MatchController.instance.getGameView();if(gv==null)return -1;
-   for(var pv:gv.getPlayers())if(!pv.isAI())return pv.getLife();}catch(Throwable t){log(t);}
+   for(var pv:gv.getPlayers())if(mineView(pv))return pv.getLife();}catch(Throwable t){log(t);}
   return -1;
  }
  static String lifeTag(Run r){return r!=null&&r.trueRogue?"   ·   Life "+(r.life>0?r.life:LIFE)+" / "+LIFE:"";}
@@ -4701,7 +4772,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   for(String n:deck){CardStat cs=cardStat(p,n);cs.games++;if(winner)cs.wins++;if(r.statCards.add(n))cs.runs++;}
   Map<String,String> byFace=new HashMap<>();for(String n:deck){byFace.put(n,n);int sl=n.indexOf(" // ");if(sl>0)byFace.put(n.substring(0,sl),n);}
   var gv=forge.screens.match.MatchController.instance.getGameView();forge.game.Game game=gv==null?null:gv.getGame();if(game==null)return;
-  forge.game.player.Player me=null;for(forge.game.player.Player pl:game.getRegisteredPlayers())if(!pl.isAI())me=pl;if(me==null)return;
+  forge.game.player.Player me=null;for(forge.game.player.Player pl:game.getRegisteredPlayers())if(mine(pl))me=pl;if(me==null)return;
   String cast=" "+forge.util.Localizer.getInstance().getMessage("lblCast")+" ";
   for(forge.game.GameLogEntry e:game.getGameLog().getLogEntries(null)){
    if(e==null||e.sourceCard()==null)continue;
@@ -4715,8 +4786,8 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   var gv=forge.screens.match.MatchController.instance.getGameView();if(gv==null)return;
   forge.game.Game game=gv.getGame();
   forge.game.player.Player me=null,opp=null;
-  if(game!=null)for(forge.game.player.Player pl:game.getRegisteredPlayers()){if(foe(pl)){if(opp==null)opp=pl;}else if(!pl.isAI())me=pl;}
-  int life=-1;for(var pv:gv.getPlayers())if(!pv.isAI())life=pv.getLife();
+  if(game!=null)for(forge.game.player.Player pl:game.getRegisteredPlayers()){if(foe(pl)){if(opp==null)opp=pl;}else if(mine(pl))me=pl;}
+  int life=-1;for(var pv:gv.getPlayers())if(mineView(pv))life=pv.getLife();
   if(life>=LIFE)r.perfect++;else if(life>0&&life<=5)r.close++;
   if(life>=50)r.lifeSource++;
   int turns=gv.getTurn();
@@ -5322,6 +5393,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  static double unlockCredit(double carry,int glory,double pace,Run r){return carry+glory*pace*UNLOCK_PERCENT/100.0*completionRewardMultiplier(r);}
  private void endRun(){
   Profile p=profile();Run r=p.run;if(r==null)return;
+  if(RogueCoop.hosting())RogueCoop.stop();   // 2-player run over: the friend gets "the run is over"
   Cmd c=cmd(r.commander);Result res=new Result();res.commander=r.commander;res.wins=r.wins;res.ruhm=r.ruhm;
   double hours=p.activeMs/3_600_000.0,target=TARGET_SHARE*Math.pow(Math.min(1,hours/TARGET_HOURS),1.4),actual=generalShare();
   double pace=hours<.5?1:Math.max(.75,Math.min(1.33,(target+.03)/(actual+.03)));

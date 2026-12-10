@@ -957,7 +957,7 @@ def patch_arena_motion():
                       ['forge/screens/match/views/VPlayerPanel.class','forge/screens/match/views/VPrompt.class',
                        'forge/screens/match/views/VZoneDisplay.class','forge/screens/match/views/VPrompt$MessageLabel.class',
                        'forge/menu/FMenuBar.class','forge/screens/match/MatchScreen.class',
-                       'forge/screens/match/MatchScreen$FieldScroller.class','forge/screens/match/views/VAvatar.class']], extra_sources=['RogueCommandersScene.java','RogueForgeAchievements.java','FantasyButtonArt.java','BattleUiSettings.java','RogueLan.java', 'CardUpscaler.java'])
+                       'forge/screens/match/MatchScreen$FieldScroller.class','forge/screens/match/views/VAvatar.class']], extra_sources=['RogueCommandersScene.java','RogueForgeAchievements.java','FantasyButtonArt.java','BattleUiSettings.java','RogueLan.java','RogueCoop.java', 'CardUpscaler.java'])
     install_java_mod('remove dangerous attack engines before attackers', 'AttackTriggerRemovalMod.java', [],
                      [('forge/ai/ComputerUtilCard.class', 'PatchAttackTriggerRemoval.java')])
     # user 2026-11-16: in 1v1 vs AI / LAN with 3-4 players the AI attacks and removes by threat (lethal, no blockers,
@@ -1128,12 +1128,12 @@ def patch_rogue_commanders():
                       ('forge/game/mulligan/MulliganService.class', 'PatchRogueLanNet.java'),
                       ('forge/game/GameRules.class', 'PatchRogueLanNet.java'),
                       ('forge/card/CardZoom.class', 'PatchRogueLanNet.java'),
-                      ('forge/adventure/scene/DuelScene.class', 'PatchRogueDuo.java')], extra_sources=['RogueForgeAchievements.java','FantasyButtonArt.java','BattleUiSettings.java','RogueLan.java','CardUpscaler.java'])   # 2v2 hooks (2026-12-10)
+                      ('forge/adventure/scene/DuelScene.class', 'PatchRogueDuo.java')], extra_sources=['RogueForgeAchievements.java','FantasyButtonArt.java','BattleUiSettings.java','RogueLan.java','RogueCoop.java','CardUpscaler.java'])   # 2v2 hooks (2026-12-10)
     # user 2026-11-16: closing the window ends the game process (LAN netty threads kept invisible games alive)
     install_java_mod('game process ends with its window', 'ExitMod.java', [],
                      [('forge/app/Main.class', 'PatchExitMod.java')])
     install_java_mod('Rogue commander achievement life-loss observer', 'RogueCommandersScene.java', [],
-                     [('forge/game/player/Player.class', 'PatchRogueLifeLoss.java')], extra_sources=['RogueForgeAchievements.java','FantasyButtonArt.java','BattleUiSettings.java','RogueLan.java','CardUpscaler.java'])
+                     [('forge/game/player/Player.class', 'PatchRogueLifeLoss.java')], extra_sources=['RogueForgeAchievements.java','FantasyButtonArt.java','BattleUiSettings.java','RogueLan.java','RogueCoop.java','CardUpscaler.java'])
 
 
 def patch_commander_rating():
