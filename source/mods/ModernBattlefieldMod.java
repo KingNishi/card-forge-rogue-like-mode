@@ -25,11 +25,23 @@ public final class ModernBattlefieldMod {
  private static final Map<String,Color> MOTES=Map.of("PLAINS",new Color(1,.86f,.45f,1),"ISLAND",new Color(.43f,.76f,1,1),"SWAMP",new Color(.65f,1,.4f,1),
   "MOUNTAIN",new Color(1,.5f,.15f,1),"FOREST",new Color(.62f,1,.5f,1),"WASTE",new Color(.95f,.82f,.6f,1),"CAVE",new Color(1,.6f,.25f,1),"COMMON",new Color(.9f,.9f,1,1));
  private static final Map<String,Integer> MODES=Map.of("PLAINS",0,"ISLAND",1,"SWAMP",2,"MOUNTAIN",3,"FOREST",4,"WASTE",5,"CAVE",6,"COMMON",7);
- private static String biome="COMMON",boardFile;private static Object boardGame;
+ private static String[] boardRoom;private static String biome="COMMON",boardFile;private static Object boardGame;
+ private static final String ROGUE_BG="D:/forge/_mods/rogue-commanders/backgrounds/";private static List<String> rogueBgs;
+ /** every commander background (default.jpg included), read once */
+ private static List<String> rogueBackgrounds(){
+  if(rogueBgs==null){rogueBgs=new ArrayList<>();
+   java.io.File[] fs=new java.io.File(ROGUE_BG).listFiles((d,n)->n.endsWith(".jpg"));
+   if(fs!=null){Arrays.sort(fs);for(java.io.File f:fs)rogueBgs.add(f.getAbsolutePath().replace('\\','/'));}}
+  return rogueBgs;
+ }
  /** one board per battle: a random pick from the biome's pool, kept until the next game */
  private static void board(String textureName){
   String b=textureName.startsWith("ADV_BG_")?textureName.substring(7):"COMMON";
   String pick=BattleUiSettings.lanBoard;boolean picked=pick!=null&&!pick.isEmpty();   // 1v1 LAN battlefield chooser (user 2026-11-14)
+  String[] room=BattleUiSettings.roomBoards;   // Rogue: a map that fits the opponent (user 2026-12-11)
+  if(!picked&&room!=null&&room.length>0){
+   if(room==boardRoom&&board!=null)return;   // same fight (new game view after the coin toss / mulligan, next game of a best-of-3): keep the map
+   boardRoom=room;pick=room[new Random().nextInt(room.length)];picked=true;}
   if(picked)for(var e:POOLS.entrySet())if(Arrays.asList(e.getValue()).contains(pick)){b=e.getKey();break;}
   var controller=forge.screens.match.MatchController.instance;Object game=controller==null?null:controller.getGameView();
   if(board!=null&&game==boardGame&&b.equals(biome))return;
@@ -38,7 +50,12 @@ public final class ModernBattlefieldMod {
   List<String> present=new ArrayList<>();for(String n:picked?List.of(pick):Arrays.asList(POOLS.get(biome))){String hd=BOARDS.replace("/boards/","/boards-hd/")+n+".jpg";
    if(Gdx.files.absolute(hd).exists())present.add(hd);else if(Gdx.files.absolute(BOARDS+n+".jpg").exists())present.add(BOARDS+n+".jpg");
    else if(Gdx.files.absolute(SOGNI_BOARDS+n+".jpg").exists())present.add(SOGNI_BOARDS+n+".jpg");}   // own Sogni boards (2026-11-15)
-  String file=present.isEmpty()?FALLBACK_BOARD:present.get(new Random().nextInt(present.size()));
+  // the Rogue commander backgrounds (rogue-commanders/backgrounds) are in the rotation too (user 2026-12-11 "add die maps mit in die
+  // map rotation"): half of the battles take one of them, the other half the biome's animated board. LAN chooser: "BG_<slug>".
+  List<String> stills=rogueBackgrounds();Random rnd=new Random();
+  if(picked&&pick.startsWith("BG_")&&Gdx.files.absolute(ROGUE_BG+pick.substring(3)+".jpg").exists()){present.clear();present.add(ROGUE_BG+pick.substring(3)+".jpg");}
+  else if(!picked&&!stills.isEmpty()&&(present.isEmpty()||rnd.nextBoolean())){present.clear();present.add(stills.get(rnd.nextInt(stills.size())));}
+  String file=present.isEmpty()?FALLBACK_BOARD:present.get(rnd.nextInt(present.size()));
   if(file.equals(boardFile)&&board!=null)return;
   if(board!=null)board.dispose();
   board=new Texture(Gdx.files.absolute(file),true);board.setFilter(Texture.TextureFilter.MipMapLinearLinear,Texture.TextureFilter.Linear);boardFile=file;

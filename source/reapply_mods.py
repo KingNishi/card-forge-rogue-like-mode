@@ -1199,6 +1199,13 @@ def patch_stack_clearance():
                      [('forge/screens/match/views/VStack.class', 'PatchStackClearance.java')])
 
 
+def patch_stack_size():
+    print('44b) Battle settings: stack list size (card pictures, text, width) follows the "Stack" size (user 2026-12-11)')
+    install_java_mod('stack size', 'StackSizeMod.java', [],
+                     [('forge/screens/match/views/VStack.class', 'PatchStackSize.java'),
+                      ('forge/screens/match/views/VStack$StackInstanceDisplay.class', 'PatchStackSize.java')], extra_sources=['BattleUiSettings.java'])
+
+
 def patch_mana_pool_layout():
     print('43) Battle HUD: mana pool symbols in one centred row when the pool area is wide (no clipped, untappable cells)')
     install_java_mod('mana pool layout', 'ManaPoolLayoutMod.java', [],
@@ -1601,7 +1608,7 @@ if __name__ == '__main__':
     if running:
         print('\nForge is running: JARs and preferences are skipped (Forge has them open/would overwrite them).')
         print('Data files are patched now and take effect after the next Forge start.\n')
-    for step in (patch_jars, patch_enemies, patch_config, patch_prefs, patch_quest_reputation, patch_shops, patch_rotation, patch_arenas, patch_avatars, patch_autowin, patch_shop_hour, patch_portraits, patch_art_avatars, patch_world_sprites, patch_highres_downloads, patch_token_images, patch_map_zoom, patch_shop_signs, patch_upscaled_shop_signs, patch_witcher_music, patch_modern_hud, patch_draft_rating, patch_floating_mage, patch_achievement_rewards, patch_enemy_sprite_detail, patch_librarium_enemies, patch_combat_style, patch_modern_atmosphere, patch_combat_preferences, patch_arena_motion, patch_map_style, patch_map_light, patch_dungeon_run, patch_world_content, patch_starter_decks, patch_commander_rating, patch_rogue_commanders, patch_dev_mode, patch_modern_skin, patch_modern_results, patch_stack_clearance, patch_mana_pool_layout, patch_zone_tabs, patch_match_menu, patch_transition_style, patch_card_art_pref, patch_digital_sets, patch_card_scripts, patch_upstream_fixes, patch_loop_guard, patch_ai_aggression, patch_rogue_sounds):
+    for step in (patch_jars, patch_enemies, patch_config, patch_prefs, patch_quest_reputation, patch_shops, patch_rotation, patch_arenas, patch_avatars, patch_autowin, patch_shop_hour, patch_portraits, patch_art_avatars, patch_world_sprites, patch_highres_downloads, patch_token_images, patch_map_zoom, patch_shop_signs, patch_upscaled_shop_signs, patch_witcher_music, patch_modern_hud, patch_draft_rating, patch_floating_mage, patch_achievement_rewards, patch_enemy_sprite_detail, patch_librarium_enemies, patch_combat_style, patch_modern_atmosphere, patch_combat_preferences, patch_arena_motion, patch_map_style, patch_map_light, patch_dungeon_run, patch_world_content, patch_starter_decks, patch_commander_rating, patch_rogue_commanders, patch_dev_mode, patch_modern_skin, patch_modern_results, patch_stack_clearance, patch_mana_pool_layout, patch_zone_tabs, patch_stack_size, patch_match_menu, patch_transition_style, patch_card_art_pref, patch_digital_sets, patch_card_scripts, patch_upstream_fixes, patch_loop_guard, patch_ai_aggression, patch_rogue_sounds):
         if running and step in (patch_jars, patch_prefs, patch_rotation, patch_card_art_pref, patch_card_scripts):
             print(f'{step.__name__}: skipped - close Forge and run again to apply'); continue
         try:

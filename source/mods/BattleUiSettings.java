@@ -8,13 +8,18 @@ import java.util.*;
 public final class BattleUiSettings {
  private BattleUiSettings(){}
  /** size groups: turn panel + Skip, OK / End Turn bar, small side buttons (log, deck, hand, zoom, menu) */
- public static final String[] SIZE_IDS={"turnPanel","prompt","side","trigger"};
- public static final String[] SIZE_LABELS={"Turn panel + Skip button","OK / End Turn / Keep / Mulligan buttons","Side buttons (Log, Deck, Hand, Zoom, Menu)","Trigger / choice text"};   // trigger text: user 2026-10-18
+ public static final String[] SIZE_IDS={"turnPanel","prompt","side","trigger","stack","zones","hand","lands","creatures","permanents"};
+ /** size groups added 2026-12-11 (user "stack size graveyard size hand size land size creature size etc") */
+ public static final int STACK=4,ZONES=5,HAND=6,LANDS=7,CREATURES=8,PERMANENTS=9;
+ public static final String[] SIZE_LABELS={"Turn panel + Skip button","OK / End Turn / Keep / Mulligan buttons","Side buttons (Log, Deck, Hand, Zoom, Menu)","Trigger / choice text","Stack (spells waiting)","Graveyard / exile / library row","Hand cards","Lands","Creatures","Artifacts / enchantments / others"};   // trigger text: user 2026-10-18
  public static final float MIN=.6f,MAX=1.6f;
  public static final String[] ACTIONS={"ok","cancel","skip","log","deck","hand","zoomIn","zoomOut","zoomReset"};
  public static final String[] ACTION_LABELS={"OK / Confirm","End Turn / Cancel","Skip to my next turn","Game log","View deck","Show / hide hand","Zoom board in","Zoom board out","Reset board zoom"};
  private static final int[] DEFAULT_KEYS={Input.Keys.SPACE,Input.Keys.E,Input.Keys.S,Input.Keys.L,Input.Keys.D,Input.Keys.H,Input.Keys.PAGE_UP,Input.Keys.PAGE_DOWN,Input.Keys.HOME};   // page keys: "+" sits on different keys per keyboard layout
- private static final float[] sizes={1,1,1,1};
+ private static final float[] sizes={1,1,1,1,1,1,1,1,1,1};
+ private static final Set<String> stored=new HashSet<>();
+ /** the size was in the saved file (false = still the default; the hand size moves over from its old file) */
+ public static boolean stored(int group){ensure();return stored.contains(SIZE_IDS[group]);}
  private static final int[] keys=DEFAULT_KEYS.clone();
  private static boolean loaded;
  /** turn panel look: 0 = auto (compact on Android, detailed on PC), 1 = compact, 2 = detailed (user 2026-11-05) */
@@ -33,7 +38,7 @@ public final class BattleUiSettings {
    Path f=file();if(!Files.isRegularFile(f))return;
    JsonObject root=JsonParser.parseString(Files.readString(f)).getAsJsonObject();
    JsonObject s=root.has("sizes")?root.getAsJsonObject("sizes"):new JsonObject();
-   for(int i=0;i<SIZE_IDS.length;i++)if(s.has(SIZE_IDS[i]))sizes[i]=clamp(s.get(SIZE_IDS[i]).getAsFloat());
+   for(int i=0;i<SIZE_IDS.length;i++)if(s.has(SIZE_IDS[i])){sizes[i]=clamp(s.get(SIZE_IDS[i]).getAsFloat());stored.add(SIZE_IDS[i]);}
    JsonObject k=root.has("keys")?root.getAsJsonObject("keys"):new JsonObject();
    for(int i=0;i<ACTIONS.length;i++)if(k.has(ACTIONS[i])){
     String name=k.get(ACTIONS[i]).getAsString();keys[i]=name.isEmpty()?-1:Input.Keys.valueOf(name);
@@ -42,6 +47,7 @@ public final class BattleUiSettings {
     if(t.has("style"))turnStyle=Math.max(0,Math.min(2,t.get("style").getAsInt()));
     if(t.has("dx"))turnDx=frac(t.get("dx").getAsFloat());if(t.has("dy"))turnDy=frac(t.get("dy").getAsFloat());if(t.has("mdx"))multiDx=frac(t.get("mdx").getAsFloat());if(t.has("mdy"))multiDy=frac(t.get("mdy").getAsFloat());}
    if(root.has("confirmCombat"))confirmCombat=root.get("confirmCombat").getAsBoolean();
+   if(root.has("basicArt"))for(var e:root.getAsJsonObject("basicArt").entrySet())basicArt.put(e.getKey(),e.getValue().getAsString());
    if(root.has("board")){JsonObject bd=root.getAsJsonObject("board");
     if(bd.has("lands"))landStyle=Math.max(0,Math.min(2,bd.get("lands").getAsInt()));
     if(bd.has("zone"))zoneStyle=Math.max(0,Math.min(2,bd.get("zone").getAsInt()));}
@@ -55,6 +61,7 @@ public final class BattleUiSettings {
    root.add("sizes",s);root.add("keys",k);
    JsonObject t=new JsonObject();t.addProperty("style",turnStyle);t.addProperty("dx",turnDx);t.addProperty("dy",turnDy);t.addProperty("mdx",multiDx);t.addProperty("mdy",multiDy);root.add("turnPanel",t);
    JsonObject bd=new JsonObject();bd.addProperty("lands",landStyle);bd.addProperty("zone",zoneStyle);root.add("board",bd);root.addProperty("confirmCombat",confirmCombat);
+   JsonObject ba=new JsonObject();for(var e:basicArt.entrySet())ba.addProperty(e.getKey(),e.getValue());root.add("basicArt",ba);
    Path f=file();Files.createDirectories(f.getParent());Path tmp=f.resolveSibling(f.getFileName()+".tmp");
    Files.writeString(tmp,new GsonBuilder().setPrettyPrinting().create().toJson(root));
    try{Files.move(tmp,f,StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);}catch(AtomicMoveNotSupportedException e){Files.move(tmp,f,StandardCopyOption.REPLACE_EXISTING);}
@@ -63,7 +70,7 @@ public final class BattleUiSettings {
  static float clamp(float v){return Float.isFinite(v)?Math.max(MIN,Math.min(MAX,v)):1;}
  /** size factor of a group (0 = turn panel, 1 = OK / End Turn, 2 = side buttons) */
  public static float size(int group){ensure();return sizes[group];}
- public static void setSize(int group,float value){ensure();sizes[group]=clamp(Math.round(value*20)/20f);}
+ public static void setSize(int group,float value){ensure();sizes[group]=clamp(Math.round(value*20)/20f);stored.add(SIZE_IDS[group]);}
  public static int key(int action){ensure();return keys[action];}
  public static String keyName(int action){int k=key(action);return k<0?"-":Input.Keys.toString(k);}
  /** binds a key; another action that used the same key loses it, so one key never does two things */
@@ -92,6 +99,32 @@ public final class BattleUiSettings {
  public static float multiDx(){ensure();return multiDx;}
  public static float multiDy(){ensure();return multiDy;}
  public static void setMultiOffset(float dx,float dy){ensure();multiDx=frac(dx);multiDy=frac(dy);}
+ /** hover tooltips (user 2026-12-11 "wenn man diese buttons 1 sekunde mouse over haelt sollen die ein tooltip anzeigen"):
+  *  battle HUD buttons register their text here, MatchMenuMod's tip layer draws it after one second of hovering */
+ public static final Map<Object,java.util.function.Supplier<String>> TIPS=Collections.synchronizedMap(new WeakHashMap<>());
+ public static void tip(Object o,java.util.function.Supplier<String> text){if(o!=null&&text!=null)TIPS.put(o,text);}
+ /** " (key S)" on a PC, "" on a phone or when the action has no key */
+ public static String keyHint(int action){if(touch())return "";int k=key(action);return k<0?"":"  -  key "+keyName(action);}
+ /** chosen printing per basic land type, "SET|collector number" (user 2026-12-11 "free choice of basic lands", "Pick the land art"):
+  *  Rogue runs, Online Mode and Singleplayer decks use it instead of the default printing */
+ public static final String[] BASIC_TYPES={"Plains","Island","Swamp","Mountain","Forest","Wastes"};
+ private static final Map<String,String> basicArt=new HashMap<>();
+ public static String basicArt(String land){ensure();return basicArt.get(land);}
+ public static void setBasicArt(String land,String setAndNumber){ensure();if(setAndNumber==null||setAndNumber.isEmpty())basicArt.remove(land);else basicArt.put(land,setAndNumber);}
+ /** the chosen printing of a basic land, null = no choice (or the printing is unknown to this Forge) */
+ public static forge.item.PaperCard basicPick(String land){
+  String v=basicArt(land);if(v==null)return null;int i=v.indexOf('|');if(i<0)return null;
+  try{return forge.StaticData.instance().getCommonCards().getCard(land,v.substring(0,i),v.substring(i+1));}catch(Throwable t){return null;}
+ }
+ /** a deck's basic lands in the chosen printings (other cards untouched) */
+ public static void applyBasicArt(forge.deck.Deck d){
+  if(d==null)return;
+  for(var sec:new forge.deck.DeckSection[]{forge.deck.DeckSection.Main,forge.deck.DeckSection.Sideboard}){
+   if(!d.has(sec))continue;var pool=d.get(sec);
+   for(var e:new ArrayList<>(pool.toFlatList())){forge.item.PaperCard pick=basicPick(e.getName());
+    if(pick!=null&&!pick.equals(e)){pool.remove(e,1);pool.add(pick,1);}}
+  }
+ }
  /** index of the action bound to this key, -1 if none */
  public static int actionFor(int key){ensure();if(key<0)return -1;for(int i=0;i<keys.length;i++)if(keys[i]==key)return i;return -1;}
     /** Android decision panel (PromptStyleMod) drawn in the last 250 ms: the turn panel steps aside for it (user 2026-11-06) */
@@ -105,6 +138,9 @@ public final class BattleUiSettings {
  public static volatile boolean german;
  /** battlefield picked on the 1v1 LAN screen (board name like KHM_Mobile), "" = random; only set while the LAN mode runs */
  public static volatile String lanBoard="";
+ /** Rogue fight: battle maps that fit the opponent's room ("SG_..." animated boards, "BG_<slug>" commander maps); null outside Rogue
+  *  (user 2026-12-11 "fuer den rogue like mode benutz die battle maps fuer die passenden gegner") */
+ public static volatile String[] roomBoards;
  /** last time the big hover preview of a card was drawn: badges and the turn panel keep out of it (user 2026-11-14) */
  public static volatile long previewAt;
  public static boolean previewShowing(){return System.currentTimeMillis()-previewAt<120;}

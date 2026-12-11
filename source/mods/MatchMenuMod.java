@@ -117,6 +117,11 @@ public final class MatchMenuMod {
         for (FDisplayObject child : screen.getChildren()) if (child instanceof TaxBadges x) tax = x;
         if (tax == null) tax = screen.add(new TaxBadges(screen));
         tax.setBounds(0, 0, screen.getWidth(), screen.getHeight());
+        TipLayer tips = null;   // hover tooltips: always the last child, so they lie over the turn panel and every button
+        for (FDisplayObject child : screen.getChildren()) if (child instanceof TipLayer x) tips = x;
+        if (tips == null) tips = screen.add(new TipLayer());
+        else { FDisplayObject last = null; for (FDisplayObject child : screen.getChildren()) last = child; if (last != tips) { screen.remove(tips); screen.add(tips); } }
+        tips.setBounds(0, 0, screen.getWidth(), screen.getHeight());
         float w = screen.getWidth(), h = screen.getHeight();
         float bw = Math.max(Utils.scale(150f), w * .17f), bh = Math.max(Utils.scale(30f), h * .052f);
         c.setBounds((w - bw) / 2f, h * .625f - bh, bw, bh);
@@ -142,10 +147,12 @@ public final class MatchMenuMod {
                         Rectangle r = cp.screenPos;
                         if (r.width < 20f || r.height < 20f) continue;
                         int tax = 2 * pv.getCommanderCast(cp.getCard());
+                        if (tax <= 0) continue;   // nothing to pay: no badge (user 2026-12-11)
                         String label = "TAX +" + tax;
-                        float h = Math.max(Utils.scale(18f), Math.min(r.height * .17f, Utils.scale(32f)));
-                        FSkinFont f = FSkinFont.forHeight(h * .66f);
+                        float h = Math.max(Utils.scale(16f), Math.min(r.height * .15f, Utils.scale(28f)));
+                        FSkinFont f = FSkinFont.forHeight(h * .62f);
                         float w = Math.min(r.width, f.getBounds(label).width + h * 1.2f);
+                        for (float fh = h * .62f; fh > h * .3f && f.getBounds(label).width > w - h * .7f; ) { fh *= .9f; f = FSkinFont.forHeight(fh); }   // text always inside the badge (user 2026-12-11)
                         boolean topPlayer = p == screen.getTopPlayerPanel() && screen.getPlayerPanelsList().size() <= 2;   // 3-4 players: above the card too (below it lies the next strip)
                         float x = r.x - screenPos.x + (r.width - w) / 2f, y = topPlayer ? r.y - screenPos.y + r.height + Utils.scale(2f)   // opponent: below the card (above it sits the menu button)
                                 : Math.max(0f, r.y - screenPos.y - h - Utils.scale(2f));   // you: just above the card, title stays readable
@@ -153,6 +160,42 @@ public final class MatchMenuMod {
                         g.drawText(label, f, tax > 0 ? GOLD : new Color(0xb8c2d1ff), x, y, w, h, false, 1, true);
                     }
                 }
+            } catch (Throwable ignored) { }
+        }
+    }
+
+    // ---------------------------------------------------------------- hover tooltips (user 2026-12-11)
+    /** a HUD button hovered for one second shows its text (BattleUiSettings.TIPS) in a small dark box below or above it */
+    private static final class TipLayer extends FDisplayObject {
+        private Object current; private long since;
+        @Override public void buildTouchListeners(float x, float y, java.util.List<FDisplayObject> listeners) { }   // display only
+        @Override public void draw(Graphics g) {
+            try {
+                if (BattleUiSettings.touch()) return;   // no mouse on a phone
+                FDisplayObject hovered = null; java.util.function.Supplier<String> text = null;
+                synchronized (BattleUiSettings.TIPS) {
+                    for (var e : BattleUiSettings.TIPS.entrySet())
+                        if (e.getKey() instanceof FDisplayObject o && o.isHovered() && o.isVisible() && o.screenPos.width > 0) { hovered = o; text = e.getValue(); break; }
+                }
+                long now = System.currentTimeMillis();
+                if (hovered != current) { current = hovered; since = now; }
+                if (hovered == null) return;
+                if (now - since < 1000) { Gdx.graphics.requestRendering(); return; }   // keep frames coming until the second is up
+                FOverlay top = FOverlay.getTopOverlay();
+                if (top != null && top.isVisible()) return;
+                String label = text.get();
+                if (label == null || label.isEmpty()) return;
+                FSkinFont f = FSkinFont.get(11);
+                float pad = Utils.scale(5f), maxW = Math.min(Utils.scale(300f), getWidth() * .3f);
+                float tw = Math.min(maxW, f.getBounds(label).width + 2), th = f.getWrappedBounds(label, tw).height;
+                float bw = tw + 2 * pad, bh = th + 2 * pad;
+                Rectangle r = hovered.screenPos;
+                float x = r.x - screenPos.x + (r.width - bw) / 2f, y = r.y - screenPos.y + r.height + Utils.scale(6f);
+                if (y + bh > getHeight()) y = r.y - screenPos.y - bh - Utils.scale(6f);   // no room below: above the button
+                x = Math.max(Utils.scale(4f), Math.min(x, getWidth() - bw - Utils.scale(4f)));
+                y = Math.max(Utils.scale(4f), y);
+                rimBox(g, GOLD, new Color(0x0b0f17f2), x, y, bw, bh, Utils.scale(6f), Math.max(1f, Utils.scale(1.2f)));
+                g.drawText(label, f, TEXT, x + pad, y + pad, tw, th, true, com.badlogic.gdx.utils.Align.left, true);
             } catch (Throwable ignored) { }
         }
     }
@@ -253,14 +296,14 @@ public final class MatchMenuMod {
         }
 
         private void step(int group, float d) { BattleUiSettings.setSize(group, BattleUiSettings.size(group) + d); applied(); }
-        private void applied() { screen.revalidate(); requestRendering(); }
+        private void applied() { screen.revalidate(); try { var st = screen.getStack(); if (st != null && st.isVisible()) st.update(); } catch (Throwable ignored) {} requestRendering(); }
         private void close() { BattleUiSettings.save(); hide(); screen.revalidate(); }
 
         @Override protected void doLayout(float w, float h) {
             scale = Math.max(.65f, Math.min(2.5f, Math.min(w / 1600f, h / 900f)));
             pad = 22f * scale; row = 34f * scale;
             float gap = 7f * scale;
-            int rows = touch ? TOUCH_HELP.length + 1 : BattleUiSettings.ACTIONS.length + 2;   // heading + keys + reset / touch help
+            int rows = Math.max(touch ? TOUCH_HELP.length + 1 : BattleUiSettings.ACTIONS.length + 2, BattleUiSettings.SIZE_IDS.length + 3);   // heading + keys + reset / touch help; left: sizes + reset + turn panel
             if (touch) row = 40f * scale;   // bigger tap targets on a phone
             pw = Math.min(w - 2 * pad, 1180f * scale);
             ph = pad + 46f * scale + 30f * scale + rows * (row + gap) + row * 1.3f + pad * 1.6f;
@@ -401,6 +444,7 @@ public final class MatchMenuMod {
             this.screen = screen;
             this.popup = new MenuPopup(this);
             popup.setDropDownContainer(screen);
+            BattleUiSettings.tip(this, () -> popup.isVisible() ? null : "Battle menu: settings, zoom, concede and more");   // hover tooltip (user 2026-12-11), not while the menu is open
         }
 
         private void syncScreenPosition() {

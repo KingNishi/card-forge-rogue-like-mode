@@ -22,7 +22,17 @@ public final class ArenaBattleHudMod {
  public static final float AVATAR=84,BAND=46,LIFE=24,BIG=2.5f;   // BIG: portrait size factor (user 2026-10-16)
  /** the layout scale of the last plan() (labels, plaque, buttons); the portrait itself may be smaller */
  static float uiScale=1;
- public static Layout plan(float w,float h,boolean bottom,boolean selected){
+ /** a hovered or targetable portrait grows by 1/16 of its width (VAvatar.draw), downwards: the life number below it sat
+  *  half under the frame (user 2026-12-11 "hier stimmt auch etwas nicht"). The number starts below the grown portrait. */
+ static float lifeDrop(Layout l){return l.avatarSize()/16f;}
+ public static Layout plan(float w,float h,boolean bottom,boolean selected){return plan(w,h,bottom,selected?handScale():0);}
+ /** size factor of the open tab row: the hand has its own size, graveyard / exile / library rows another (Battle settings); 0 = no tab open */
+ static float tabScale(VPlayerPanel p){
+  var t=p.getSelectedTab();if(t==null)return 0;
+  try{if(t.getDisplayArea() instanceof VZoneDisplay z&&z.getZoneType()!=ZoneType.Hand)return BattleUiSettings.size(BattleUiSettings.ZONES);}catch(Throwable ignored){}
+  return handScale();
+ }
+ public static Layout plan(float w,float h,boolean bottom,float tab){
   float sh=forge.Forge.getScreenHeight();
   // smaller screens (1080p): zone tabs and portraits down to 80 % so the board keeps room; 1440+ unchanged (user 2026-10-16)
   float res=Math.max(.8f,Math.min(1,.8f+.2f*(sh-1080)/360));
@@ -35,10 +45,10 @@ public final class ArenaBattleHudMod {
    if(!bottom)avatar=Math.max(16*scale,Math.min(avatar,h-life-10*scale-(h>band+120*scale?34*scale:0)));}   // quadrants: portrait + life (+ log) fit in
   float gap=bottom?promptGap():0;   // the transparent prompt bar lies over the bottom of the board
   // The hand gets the room of the old menu bar and phase strips: about a quarter of the screen height, bigger cards.
-  float display=selected?Math.min(h*(multi()?.46f:.5f),Math.max(70,(multi()?Math.max(w,forge.Forge.getScreenWidth()*.6f):w)*.123f*handScale())):0;
+  float display=tab>0?Math.min(h*(multi()?.46f:.5f),Math.max(70,(multi()?Math.max(w,forge.Forge.getScreenWidth()*.6f):w)*.123f*tab)):0;
   float bandY=bottom?h-gap-display-band:0,fieldY=bottom?0:band+display,fieldH=Math.max(40,h-gap-band-display);
   // portrait + life in the right-hand column: standing on the bottom player's slim strip, hanging below the opponent's
-  float avatarY=bottom?bandY+band-avatar-life-4*scale:bandY+4*scale;
+  float avatarY=bottom?bandY+band-avatar-life-4*scale-avatar/16f:bandY+4*scale;   // avatar/16: room for the life number below a grown (hovered) portrait
   return new Layout(w-avatar-22*scale,avatarY,avatar,avatarY+avatar+2*scale,fieldY,fieldH,bottom?h-gap-display:band,display,bandY,band);
  }
  /** width kept free on both sides of the battlefield rows: command zone on the left, portrait column on the right */
@@ -46,7 +56,7 @@ public final class ArenaBattleHudMod {
  public static void layout(VPlayerPanel p,float w,float h){
   if(!enabled(p,w,h))return;
   boolean bottom=(Boolean)member(p,"isBottomPlayer");boolean selected=p.getSelectedTab()!=null;
-  Layout l=plan(w,h,bottom,selected);float scale=uiScale;
+  Layout l=plan(w,h,bottom,tabScale(p));float scale=uiScale;
   if(!bottom&&multi()&&LOW.contains(p)){float pg=promptGap();l=new Layout(l.avatarX(),l.avatarY(),l.avatarSize(),l.lifeY(),l.fieldY(),Math.max(40,l.fieldHeight()-pg),l.displayY(),l.displayHeight(),l.bandY(),l.bandHeight());}
   // 3-4 players (user 2026-11-15 "die Leben mit den Commander Icons immer jeweils in der Mitte statt am Rand"): portrait + life
   // face the middle of the table - right-hand quadrants on their left side, the top row at its lower edge
@@ -61,7 +71,7 @@ public final class ArenaBattleHudMod {
   boolean avBand=l.avatarY()<l.bandY()+l.bandHeight()&&l.avatarY()+l.avatarSize()+LIFE*scale>l.bandY();
   float avOff=mirror&&avBand?l.avatarSize()+24*scale:0;   // the zone row / hand buttons start right of a left-hand portrait
   p.getAvatar().setBounds(l.avatarX(),l.avatarY(),l.avatarSize(),l.avatarSize());
-  ((FDisplayObject)member(p,"lblLife")).setBounds(l.avatarX()+l.avatarSize()/2-50*scale,l.lifeY(),100*scale,LIFE*scale-2*scale);
+  ((FDisplayObject)member(p,"lblLife")).setBounds(l.avatarX()+l.avatarSize()/2-50*scale,l.lifeY()+lifeDrop(l),100*scale,LIFE*scale-2*scale);
   ZoneScroll zs=zoneScrolls.get(p);if(zs==null){zs=p.add(new ZoneScroll(p));zoneScrolls.put(p,zs);}zs.place();   // scroll bar under an open graveyard / exile row (user 2026-12-07)
   CmdDamage cd=cmdDamage.get(p);if(cd==null){cd=p.add(new CmdDamage(p));cmdDamage.put(p,cd);}   // commander damage on top of the portrait (user 2026-11-14)
   cd.setBounds(l.avatarX()+l.avatarSize()*.05f,l.avatarY()+4*scale,l.avatarSize()*.9f,Math.max(18*scale,l.avatarSize()*.16f));
@@ -100,7 +110,7 @@ public final class ArenaBattleHudMod {
   if(!bottom){   // game log behind a scroll icon right under the opponent's portrait + life (user 2026-10-16)
    LogButton lb=logButtons.get(p);if(lb==null){lb=p.add(new LogButton());logButtons.put(p,lb);}lb.setVisible(true);
    float lbw=Math.min(l.avatarSize()*.62f,120*scale)*side,lbh=30*scale*side;
-   lb.setBounds(l.avatarX()+(l.avatarSize()-lbw)/2,l.lifeY()+LIFE*scale+4*scale,lbw,lbh);
+   lb.setBounds(l.avatarX()+(l.avatarSize()-lbw)/2,l.lifeY()+lifeDrop(l)+LIFE*scale+4*scale,lbw,lbh);
   }
   if(bottom){   // Arena-style: fold the (big) hand away to see the whole battlefield, and back
    HandToggle t=toggles.get(p);if(t==null){t=p.add(new HandToggle(p));toggles.put(p,t);}t.setVisible(true);
@@ -197,6 +207,7 @@ public final class ArenaBattleHudMod {
  private static final Map<VPlayerPanel,FoldToggle> folds=new WeakHashMap<>();
  /** round button next to the board zoom: gold = artifacts / enchantments are folded into one fan per player, dark = laid out */
  static final class FoldToggle extends FDisplayObject{
+  {BattleUiSettings.tip(this,()->"Fold artifacts and enchantments into one fan, or lay them out again");}   // hover tooltip (user 2026-12-11)
   @Override public boolean tap(float x,float y,int count){
    BattleUiSettings.setZoneStyle(BattleUiSettings.collapsibleZone()?2:1);BattleUiSettings.save();
    try{var view=forge.screens.match.MatchController.getView();if(view!=null)view.revalidate();}catch(Exception ignored){}
@@ -213,6 +224,7 @@ public final class ArenaBattleHudMod {
  }
  /** board zoom (user 2026-10-16): battlefield cards + commander; - / + at the ends, tap the middle to reset */
  static final class BoardZoom extends FDisplayObject{
+  {BattleUiSettings.tip(this,()->"Board zoom: - smaller, + bigger, middle resets"+BattleUiSettings.keyHint(6));}   // hover tooltip (user 2026-12-11)
   @Override public boolean tap(float x,float y,int count){
    float w=getWidth(),sc=forge.adventure.util.BattleZoomMod.scale();
    if(x<w*.28f)forge.adventure.util.BattleZoomMod.setScale(sc/1.1f);else if(x>w*.72f)forge.adventure.util.BattleZoomMod.setScale(sc*1.1f);else forge.adventure.util.BattleZoomMod.reset();
@@ -242,6 +254,7 @@ public final class ArenaBattleHudMod {
   }catch(Throwable ignored){}
  }
  static final class HandZoom extends FDisplayObject{
+  {BattleUiSettings.tip(this,()->"Hand size: - smaller, + bigger, magnifier resets to 100%");}   // hover tooltip (user 2026-12-11)
   @Override public boolean tap(float x,float y,int count){
    float w=getWidth();scaleHand(x<w*.28f?1/1.1f:x>w*.72f?1.1f:0f);return true;
   }
@@ -262,15 +275,13 @@ public final class ArenaBattleHudMod {
  private static final java.nio.file.Path HAND_FILE=java.nio.file.Paths.get("D:/forge/_mods/modern-hud/hand-zoom.txt");
  private static float handScale=-1;
  public static float handScale(){
-  if(handScale<0){handScale=1f;
-   try{if(java.nio.file.Files.exists(HAND_FILE))handScale=Float.parseFloat(java.nio.file.Files.readString(HAND_FILE).trim());}catch(Exception ignored){}
-   handScale=Math.max(.5f,Math.min(1.5f,handScale));}
-  return handScale;
+  if(handScale<0){handScale=1f;   // since 2026-12-11 a Battle settings size; the old file is read once
+   if(!BattleUiSettings.stored(BattleUiSettings.HAND))try{if(java.nio.file.Files.exists(HAND_FILE)){BattleUiSettings.setSize(BattleUiSettings.HAND,Float.parseFloat(java.nio.file.Files.readString(HAND_FILE).trim()));BattleUiSettings.save();}}catch(Exception ignored){}}
+  return BattleUiSettings.size(BattleUiSettings.HAND);
  }
  /** MatchMenuMod: "Hand larger" (factor > 1) / "Hand smaller" (factor < 1); remembered in _mods/modern-hud/hand-size.txt */
  public static void scaleHand(float factor){
-  handScale=factor<=0?1f:Math.max(.5f,Math.min(1.5f,Math.round(handScale()*factor*10)/10f));   // factor 0: back to 100 %
-  try{java.nio.file.Files.createDirectories(HAND_FILE.getParent());java.nio.file.Files.writeString(HAND_FILE,String.valueOf(handScale));}catch(Exception ignored){}
+  BattleUiSettings.setSize(BattleUiSettings.HAND,factor<=0?1f:Math.round(handScale()*factor*10)/10f);BattleUiSettings.save();   // factor 0: back to 100 %
   try{var view=forge.screens.match.MatchController.getView();if(view!=null)view.revalidate();}catch(Exception ignored){}
  }
  // ------------------------------------------------------------------ portrait: the commander instead of the profile picture
@@ -315,6 +326,7 @@ public final class ArenaBattleHudMod {
  }
  /** round button next to the hand tabs: chevron down = fold the hand away (battlefield gets the room), up = show it again */
  static final class HandToggle extends FDisplayObject{
+  {BattleUiSettings.tip(this,()->"Show or hide your hand"+BattleUiSettings.keyHint(5));}   // hover tooltip (user 2026-12-11)
   private final VPlayerPanel panel;
   HandToggle(VPlayerPanel panel){this.panel=panel;}
   boolean handOpen(){var t=panel.getSelectedTab();return t!=null&&t.getDisplayArea() instanceof VZoneDisplay z&&z.getZoneType()==ZoneType.Hand;}
@@ -376,7 +388,7 @@ public final class ArenaBattleHudMod {
   if(sideField(field))return Math.max(56,Math.min(h*.22f,w*.50f));   // side seat: two upright columns
   float base=Math.min(h*.42f,Math.max(72,Math.min(140*s,w*.09f)));
   if(!BattleZoomMod.manual())return base;
-  float rear=landScale();for(var p:field.getRow2().getCardPanels())if(!isLand(p.getCard())){rear=1;break;}
+  float rear=landScale()*BattleUiSettings.size(BattleUiSettings.LANDS);for(var p:field.getRow2().getCardPanels())if(!isLand(p.getCard())){rear=Math.max(rear,typeScale(p.getCard()));}
   return zoomTarget(base,h,rear);
  }
  private static float zoomTarget(float base,float height,float rear){
@@ -384,6 +396,12 @@ public final class ArenaBattleHudMod {
   // Two margins per row plus the gap between rows. Without the front margins,
   // a card at the zoom limit extends below its row despite fitting mathematically.
   return Math.min(target,Math.max(24,(height-5*gap)/(1+rear)));
+ }
+ /** Battle settings: own sizes for lands, creatures and the other permanents (user 2026-12-11) */
+ static float typeScale(CardView card){
+  if(card==null||card.getCurrentState()==null||card.getCurrentState().getType()==null)return BattleUiSettings.size(BattleUiSettings.PERMANENTS);
+  var type=card.getCurrentState().getType();
+  return BattleUiSettings.size(type.isCreature()?BattleUiSettings.CREATURES:type.isLand()?BattleUiSettings.LANDS:BattleUiSettings.PERMANENTS);
  }
  private static boolean isLand(CardView card){
   if(card==null||card.getCurrentState()==null||card.getCurrentState().getType()==null)return false;
@@ -408,8 +426,8 @@ public final class ArenaBattleHudMod {
    VCardDisplayArea.CardAreaPanel root=panel;
    Set<VCardDisplayArea.CardAreaPanel> seen=new HashSet<>();
    while(root.getAttachedToPanel()!=null&&seen.add(root))root=root.getAttachedToPanel();
-   float target=cardHeight*(isLand(root.getCard())?landScale:1);
-   float scale=Math.min(1,target/c.getHeight());
+   float target=cardHeight*(isLand(root.getCard())?landScale:1)*typeScale(root.getCard());
+   float scale=Math.min(Math.max(1,(area.getHeight()-2*gap)/c.getHeight()),target/c.getHeight());   // bigger than Forge's slot only up to the row height
    float left=first?c.getLeft():prevNew+(c.getLeft()-prevOld)*prevScale-prevDelta;
    // Native stacks have very narrow edges. Give the small land fans a 32% step
    // (at least 14 layout units) so each card is exposed and can still be selected.
@@ -527,6 +545,7 @@ public final class ArenaBattleHudMod {
    steps.add(new Step(de?"Kommandozone":"Command zone",de?"Hier wartet dein Commander. Tippe ihn an, um ihn zu wirken - auch wieder, nachdem er gestorben ist.":"Your commander waits here. Tap it to cast it - also again after it died.",()->rectOf(me.getCommandZone())));
    steps.add(new Step(de?"Dein Gegner":"The enemy",de?"Sein Porträt und seine Lebenspunkte. Log (die Schriftrolle) zeigt alles, was passiert ist."+(touch?"":" Taste: L."):"Their portrait and life. Log (the scroll) lists everything that happened."+(touch?"":" Key: L."),()->union(rectOf(foe.getAvatar()),rectOf(logButtons.get(foe)))));
    steps.add(new Step(de?"Der Stapel":"The stack",de?"Zauber und Fähigkeiten, die noch auf ihre Auflösung warten, erscheinen als Liste in der Mitte des Spielfelds. Solange sie offen ist, kannst du noch mit Spontanzaubern antworten.":"Spells and abilities waiting to resolve show up in a list in the middle of the board. While it is open you can still answer with instants before they resolve.",()->rectOf(view.getStack())));
+   steps.add(new Step(de?"Stapel ausblenden":"Hide the stack",de?"Der runde Knopf mit den drei Karten neben Skip blendet die Stapel-Liste aus, damit sie keine Karten verdeckt - auch wenn neue Zauber dazukommen. Die Zahl zeigt, wie viel auf dem Stapel wartet. Nochmal tippen zeigt sie wieder.":"The round button with three cards next to Skip hides the stack list so it does not cover cards - also when new spells arrive. The number shows how many items wait on the stack. Tap again to show it.",()->{TurnPanel t=TurnPanel.byView.get(view);return t==null?null:rectOf(t.stack);}));
    steps.add(new Step(de?"Kampfmenü":"Battle menu",de?"Oben links: aufgeben, Zoom, Handgröße und mehr.":"Top left: concede, zoom, hand size and more.",()->{for(FDisplayObject c:view.getChildren())if(c.getClass().getSimpleName().equals("MenuButton"))return rectOf(c);return null;}));
    steps.add(new Step(de?"Mach es dir passend":"Make it yours",de?"Knopfgrößen und Tasten: Rogue Commanders > Settings > Battle UI. Viel Spaß beim Spiel!":touch?"Button sizes and the turn panel: battle menu > Battle settings, or Rogue Commanders > Settings > Battle UI. Good luck!":"Button sizes and keyboard shortcuts: Rogue Commanders > Settings > Battle UI / Keys. Good luck!",()->null));
   }
@@ -610,7 +629,7 @@ public final class ArenaBattleHudMod {
   if(top==null||bottom==null||!enabled(bottom,w,h/2))return;
   float th=h/2,field=0;
   for(int i=0;i<4;i++){   // hand/band sizes depend on the panel height: settle in a few steps
-   Layout lt=plan(w,th,false,top.getSelectedTab()!=null),lb=plan(w,h-th,true,bottom.getSelectedTab()!=null);
+   Layout lt=plan(w,th,false,tabScale(top)),lb=plan(w,h-th,true,tabScale(bottom));
    field=(h-lt.bandHeight()-lt.displayHeight()-lb.bandHeight()-lb.displayHeight())/2;
    th=lt.bandHeight()+lt.displayHeight()+field;
   }
@@ -652,7 +671,7 @@ public final class ArenaBattleHudMod {
   int[] mc=cell[n-1];
   float myColMin=.36f;fx=mc[0]==0?Math.max(fx,myColMin):Math.min(fx,1-myColMin);   // your hand needs some width ...
   float myW=mc[0]==0?w*fx:w*(1-fx);
-  Layout lm=plan(myW,h*.5f,true,me.getSelectedTab()!=null);
+  Layout lm=plan(myW,h*.5f,true,tabScale(me));
   float sc=uiScale,myMin=lm.bandHeight()+lm.displayHeight()+promptGap()+70*sc;   // ... and the hand + a field row some height
   fy=Math.min(fy,1-myMin/h);fy=Math.max(fy,.2f);
   float X=Math.round(w*fx),Y=Math.round(h*fy);
@@ -740,7 +759,7 @@ public final class ArenaBattleHudMod {
   float pw=COMPACT_W*s,ph=COMPACT_H*s;Color accent=mine?MINE:ENEMY;
   g.fillRoundRect(new Color(0,0,0,.30f),x+2*s,y+3*s,pw,ph,9*s);
   frame(g,accent,BG,x,y,pw,ph,9*s,Math.max(1,1.6f*s));
-  float pad=10*s,info=pw-(COMPACT_SKIP+12)*s,th=24*s,ty=y+5*s;
+  float pad=10*s,info=pw-(COMPACT_SKIP+12)*s-2*(COMPACT_H-10)*s,th=24*s,ty=y+5*s;   // room for the two round toggles (combat ask, hide stack)
   String title=BattleUiSettings.tr(mine?"YOUR TURN":"ENEMY TURN"),sub=BattleUiSettings.tr("Turn")+" "+Math.max(1,turn)+" - "+phaseName(phase);
   FSkinFont tf=fit(title,info*.42f,th);float tw=Math.min(info*.42f,tf.getBounds(title).width+2);
   g.drawText(title,tf,accent,x+pad,ty,tw,th,false,com.badlogic.gdx.utils.Align.left,true);
@@ -762,6 +781,7 @@ public final class ArenaBattleHudMod {
   static final Map<Object,TurnPanel> byView=new WeakHashMap<>();
   final SkipButton skip=add(new SkipButton());
   final CombatAskToggle ask=add(new CombatAskToggle());
+  final StackToggle stack=add(new StackToggle());
   boolean compact,mine,dragging;int turn;PhaseType phase;float ps,defX,defY,viewW,viewH,dragX,dragY;long placedAt,lastPan;
   static float pointer(float ps){return 10*ps;}
   static TurnPanel place(VPlayerPanel p,float plaqueX,float ps,boolean mine,GameView game){
@@ -778,8 +798,8 @@ public final class ArenaBattleHudMod {
    if(t.dragging){t.setSize(w,h);}
    else if(multi()){if(!t.compact)t.defY=py+4*ps-pointer(ps);float x=t.defX+BattleUiSettings.multiDx()*t.viewW,y=t.defY+BattleUiSettings.multiDy()*t.viewH;t.setBounds(clamp(x,0,t.viewW-w),clamp(y,0,t.viewH-h),w,h);}   // 3-4 players: on your own field's top edge, not over an opponent; dragged: its own saved spot
    else{float x=t.defX+BattleUiSettings.turnDx()*t.viewW,y=t.defY+BattleUiSettings.turnDy()*t.viewH;t.setBounds(clamp(x,0,t.viewW-w),clamp(y,0,t.viewH-h),w,h);}
-   if(t.compact){t.skip.setBounds(w-(COMPACT_SKIP+7)*ps,7*ps,COMPACT_SKIP*ps,h-14*ps);float a=h-14*ps;t.ask.setBounds(w-(COMPACT_SKIP+7)*ps-a-4*ps,7*ps,a,a);}
-   else{t.skip.setBounds(w*.25f,pointer(ps)+PLAQUE_H*ps+16*ps,w*.5f,30*ps);t.ask.setBounds(w*.75f+6*ps,pointer(ps)+PLAQUE_H*ps+19*ps,24*ps,24*ps);}
+   if(t.compact){t.skip.setBounds(w-(COMPACT_SKIP+7)*ps,7*ps,COMPACT_SKIP*ps,h-14*ps);float a=h-14*ps;t.ask.setBounds(w-(COMPACT_SKIP+7)*ps-a-4*ps,7*ps,a,a);t.stack.setBounds(w-(COMPACT_SKIP+7)*ps-2*(a+4*ps),7*ps,a,a);}
+   else{t.skip.setBounds(w*.25f,pointer(ps)+PLAQUE_H*ps+16*ps,w*.5f,30*ps);t.ask.setBounds(w*.75f+6*ps,pointer(ps)+PLAQUE_H*ps+19*ps,24*ps,24*ps);t.stack.setBounds(w*.25f-30*ps,pointer(ps)+PLAQUE_H*ps+19*ps,24*ps,24*ps);}
    return t;
   }
   static float clamp(float v,float lo,float hi){return Math.max(lo,Math.min(Math.max(lo,hi),v));}
@@ -842,6 +862,7 @@ public final class ArenaBattleHudMod {
  /** "7/21" with crossed swords on top of a portrait: the most damage this player took from one enemy commander
   *  (21 loses the game); gold, red from 15 on; only when an enemy has a commander (user 2026-11-14) */
  static final class CmdDamage extends FDisplayObject{
+  {BattleUiSettings.tip(this,()->"Commander damage taken - 21 from one commander loses the game");}   // hover tooltip (user 2026-12-11)
   private final VPlayerPanel panel;
   CmdDamage(VPlayerPanel panel){this.panel=panel;}
   @Override public void buildTouchListeners(float x,float y,List<FDisplayObject> listeners){}   // display only: taps go to the portrait
@@ -877,6 +898,7 @@ public final class ArenaBattleHudMod {
   }
  }
  static final class LogButton extends FDisplayObject{
+  {BattleUiSettings.tip(this,()->"Game log: everything that happened"+BattleUiSettings.keyHint(3));}   // hover tooltip (user 2026-12-11)
   @Override public boolean tap(float x,float y,int count){
    try{var log=forge.screens.match.MatchController.getView().getLog();if(log.isVisible())log.hide();else log.show();}catch(Throwable t){}   // its own anchor: full width, not squeezed at the right edge
    return true;}
@@ -895,6 +917,7 @@ public final class ArenaBattleHudMod {
  }
  /** visible shortcut to Codex' in-match deck viewer (also in the match menu as "View deck") */
  static final class DeckButton extends FDisplayObject{
+  {BattleUiSettings.tip(this,()->"View your deck"+BattleUiSettings.keyHint(4));}   // hover tooltip (user 2026-12-11)
   @Override public boolean tap(float x,float y,int count){forge.screens.match.DeckPeekMod.showDeck();return true;}
   @Override public void draw(Graphics g){
    float w=getWidth(),h=getHeight(),r=h/2,lw=Math.max(1.5f,h*.07f);
@@ -908,8 +931,58 @@ public final class ArenaBattleHudMod {
   *  ("der ist fuer ungeduldige Leute ... man kann im Log eh sehen was passiert ist"). The player's own optional triggers
   *  are accepted automatically; real decisions (targets, choices, blockers) wait for the player and the skip continues
   *  afterwards. Tap again to cancel. */
+ /** small round toggle next to Skip: hides the stack list so it cannot cover cards by accident (user 2026-12-11
+  *  "button fuer hide stack ... neben dem skip turn button damit der stack nicht ausversehen sachen covered").
+  *  Gold = the stack stays hidden, also when new spells arrive; the number shows how many items wait on it. */
+ /** LAN host: Forge answers a client's resync request only on the next game update, so a guest stuck on her own prompt
+  *  (e.g. after a reconnect) never gets the board back. If the request is still waiting after 0.8 s, send the full state now. */
+ static final class NetResync{
+  static final java.util.Map<Object,Long> since=new java.util.WeakHashMap<>();
+  static java.lang.reflect.Field inst,clients,pending;
+  static boolean broken;
+  static void tick(){
+   if(broken)return;
+   try{
+    if(inst==null){Class<?> c=forge.gamemodes.net.server.FServerManager.class;inst=c.getDeclaredField("instance");inst.setAccessible(true);clients=c.getDeclaredField("clients");clients.setAccessible(true);
+     pending=forge.gamemodes.net.ProtocolGuiGame.class.getDeclaredField("resyncPending");pending.setAccessible(true);}
+    Object sm=inst.get(null);if(sm==null)return;
+    for(Object o:((java.util.Map<?,?>)clients.get(sm)).values()){
+     var gui=((forge.gamemodes.net.server.RemoteClient)o).getGui();if(gui==null||gui.isPaused())continue;
+     if(!pending.getBoolean(gui)){since.remove(gui);continue;}
+     long now=System.currentTimeMillis();Long t0=since.get(gui);if(t0==null){since.put(gui,now);continue;}
+     if(now-t0<800)continue;
+     pending.setBoolean(gui,false);since.remove(gui);gui.sendFullState();
+     System.err.println("[NetResync] sent full state to "+((forge.gamemodes.net.server.RemoteClient)o).getUsername());
+    }
+   }catch(Throwable t){if(!broken)System.err.println("[NetResync] off: "+t);broken=true;}
+  }
+ }
+ static final class StackToggle extends FDisplayObject{
+  {BattleUiSettings.tip(this,()->hidden?"Stack list hidden ("+size()+" waiting) - click to show it":"Hide the stack list so it does not cover cards");}   // hover tooltip (user 2026-12-11)
+  static volatile boolean hidden;
+  static forge.screens.match.views.VStack view(){try{var v=forge.screens.match.MatchController.getView();return v==null?null:v.getStack();}catch(Throwable t){return null;}}
+  static int size(){try{GameView g=game();return g==null||g.getStack()==null?0:g.getStack().size();}catch(Throwable t){return 0;}}
+  @Override public boolean tap(float x,float y,int count){
+   hidden=!hidden;var st=view();
+   try{if(st!=null){if(hidden){if(st.isVisible())st.hide();}else if(size()>0&&!st.isVisible())st.show();}}catch(Throwable t){System.err.println("[StackToggle] "+t);}
+   Gdx.graphics.requestRendering();return true;}
+  /** every frame: while hidden, close the list again when Forge opens it for a new spell */
+  static void keep(){if(!hidden)return;var st=view();try{if(st!=null&&st.isVisible())st.hide();}catch(Throwable ignored){}}
+  @Override public void draw(Graphics g){
+   float w=getWidth(),h=getHeight(),r=Math.min(w,h)/2,cx=w/2,cy=h/2;boolean on=hidden;int n=size();
+   Color gold=Color.valueOf("e0b24f"),ink=on?Color.valueOf("111722"):Color.valueOf("b9a586");
+   g.fillCircle(gold,cx,cy,r);if(!on)g.fillCircle(isHovered()?Color.valueOf("1c2738"):Color.valueOf("111722"),cx,cy,r-Math.max(1.2f,r*.1f));
+   float cw=r*.78f,ch=r*.34f,lw=Math.max(1.1f,r*.11f);   // three stacked cards
+   for(int i=0;i<3;i++){float yy=cy-r*.48f+i*r*.3f,xx=cx-cw/2+(i-1)*r*.08f;g.drawRect(lw,ink,xx,yy,cw,ch);}
+   if(on)g.drawLine(lw*1.3f,ink,cx-r*.62f,cy+r*.62f,cx+r*.62f,cy-r*.62f);   // crossed out = hidden
+   if(n>0){String t=String.valueOf(n);float br=r*.42f,bx=w-br,by=br;
+    g.fillCircle(Color.valueOf("c8473b"),bx,by,br);g.drawText(t,fit(t,br*1.6f,br*1.5f),Color.WHITE,bx-br,by-br,br*2,br*2,false,com.badlogic.gdx.utils.Align.center,true);}
+   if(on&&n>0)Gdx.graphics.requestRendering();
+  }
+ }
  /** small round toggle next to Skip: crossed swords, gold = ask before OK ends your main phase 1 (user 2026-11-14) */
  static final class CombatAskToggle extends FDisplayObject{
+  {BattleUiSettings.tip(this,()->"Ask before combat: "+(BattleUiSettings.confirmCombat()?"ON - OK in your main phase 1 asks before combat starts. Click to turn off.":"OFF - OK goes straight to combat. Click to turn on."));}   // hover tooltip (user 2026-12-11)
   @Override public boolean tap(float x,float y,int count){BattleUiSettings.setConfirmCombat(!BattleUiSettings.confirmCombat());BattleUiSettings.save();Gdx.graphics.requestRendering();return true;}
   @Override public void draw(Graphics g){
    float w=getWidth(),h=getHeight(),r=Math.min(w,h)/2,cx=w/2,cy=h/2;boolean on=BattleUiSettings.confirmCombat();
@@ -923,6 +996,14 @@ public final class ArenaBattleHudMod {
  private static final Map<forge.toolbox.FButton,Boolean> askWrapped=new WeakHashMap<>();private static Field buttonCommand;
  /** OK in your own main phase 1 (empty stack, nothing to pick): ask first whether combat should start - the same for
   *  the mouse, Space and on both PCs of a LAN game, since it sits on the prompt's OK button itself */
+ /** OK / End Turn: the tooltip names the button and its key */
+ static void promptTips(){
+  try{var view=forge.screens.match.MatchController.getView();var pr=view==null?null:view.getActivePrompt();if(pr==null)return;
+   var ok=pr.getBtnOk();var no=pr.getBtnCancel();
+   if(ok!=null&&!BattleUiSettings.TIPS.containsKey(ok))BattleUiSettings.tip(ok,()->ok.getText()+BattleUiSettings.keyHint(0));
+   if(no!=null&&!BattleUiSettings.TIPS.containsKey(no))BattleUiSettings.tip(no,()->no.getText()+BattleUiSettings.keyHint(1));
+  }catch(Throwable ignored){}
+ }
  static void wrapOk(){
   try{var view=forge.screens.match.MatchController.getView();if(view==null)return;var pr=view.getActivePrompt();if(pr==null)return;
    forge.toolbox.FButton ok=pr.getBtnOk();if(ok==null||askWrapped.containsKey(ok))return;
@@ -971,6 +1052,7 @@ public final class ArenaBattleHudMod {
  /** the big card view is open: turn panel and Skip stay out of it */
  static boolean zoomOpen(){forge.toolbox.FOverlay t=forge.toolbox.FOverlay.getTopOverlay();return t instanceof forge.card.CardZoom&&t.isVisible();}
  static final class SkipButton extends FDisplayObject{
+  {BattleUiSettings.tip(this,()->active?"Skipping to your next turn - click to stop":"Skip: pass until your next turn's main phase"+BattleUiSettings.keyHint(2));}   // hover tooltip (user 2026-12-11)
   static volatile boolean active;private static long lastPass;private static Field confirmSa;
   // Skip from inside your own main phase runs to the NEXT main phase; after arriving in a main phase the button
   // is locked for one second so a late click does not skip it right away (user 2026-10-17)
@@ -1111,7 +1193,7 @@ public final class ArenaBattleHudMod {
   var mana=p.getManaPoolTab();
   float side=BattleUiSettings.size(2),dbw=mana==null?0:mana.getWidth()*side,dbh=26*s*side;
   if(mana!=null&&mana.getWidth()>0&&mine){db.setVisible(true);db.setBounds(mana.getLeft()+(mana.getWidth()-dbw)/2,mana.getTop()-dbh-4*s,dbw,dbh);}else db.setVisible(false);
-  SkipButton.tick();wrapOk();styleStack();
+  SkipButton.tick();wrapOk();styleStack();StackToggle.keep();NetResync.tick();promptTips();
   drawTurnBanner(g,w,0,s,mine,game.getTurn(),bannerAlpha(game));
  }
  public static void background(VPlayerPanel p,Graphics g){

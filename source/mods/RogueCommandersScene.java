@@ -254,6 +254,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  static class BasicSet{String set,name;boolean own;Map<String,List<String>> cards;}
  private static Map<String,BasicSet> basicSets;private static final Map<String,PaperCard> basicPrints=new HashMap<>();
  static PaperCard basicPaper(String commander,String land,int index){
+  PaperCard chosen=forge.adventure.util.BattleUiSettings.basicPick(land);if(chosen!=null)return chosen;   // Settings > Lands (user 2026-12-11)
   Cmd c=commander==null?null:cmd(commander);if(c==null)return null;
   if(basicSets==null){
    try{basicSets=GSON.fromJson(Files.readString(java.nio.file.Path.of(DIR+"basics.json")),new com.google.gson.reflect.TypeToken<Map<String,BasicSet>>(){}.getType());}
@@ -1169,6 +1170,56 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  /** shows a screen's guide the first time it is opened */
  void maybeGuide(String id){Profile p=profile();if(tutorialSeen(p,id)||!GUIDES.containsKey(id))return;setTutorialSeen(p,id,true);String[][] g=GUIDES.get(id);
   guideOverlay(TUTORIAL_NAMES[Arrays.asList(TUTORIAL_IDS).indexOf(id)].toUpperCase(Locale.ROOT),g);}
+ // ------------------------------------------------------------------ Settings > Lands: basic land art (user 2026-12-11 "free choice of basic lands", "Pick the land art")
+ private static final Map<String,List<PaperCard>> landPrints=new HashMap<>();
+ /** every printing of a basic land, newest set first */
+ static List<PaperCard> landPrintings(String land){
+  return landPrints.computeIfAbsent(land,l->{List<PaperCard> out=new ArrayList<>();
+   try{out.addAll(FModel.getMagicDb().getCommonCards().getAllCards(l));
+    var eds=FModel.getMagicDb().getEditions();
+    out.sort(Comparator.comparing((PaperCard c)->{var e=eds.get(c.getEdition());return e==null||e.getDate()==null?new java.util.Date(0):e.getDate();}).reversed()
+     .thenComparing(PaperCard::getEdition).thenComparing(c->c.getCollectorNumber()==null?"":c.getCollectorNumber()));}
+   catch(Exception e){log(e);}
+   return out;});
+ }
+ private static void pickLand(String land,PaperCard c){forge.adventure.util.BattleUiSettings.setBasicArt(land,c==null?null:c.getEdition()+"|"+c.getCollectorNumber());forge.adventure.util.BattleUiSettings.save();}
+ private void buildLandSettings(){
+  String[] lands=forge.adventure.util.BattleUiSettings.BASIC_TYPES;int n=lands.length;
+  float gap=6,colW=(W()-24-(n-1)*gap)/n,top=H()-54,bh=15,rows=4;
+  float cardH=Math.min(colW*1.396f,top-30-rows*(bh+3)-12),cardW=cardH/1.396f;
+  for(int i=0;i<n;i++){
+   final String land=lands[i];float x=12+i*(colW+gap);
+   List<PaperCard> all=landPrintings(land);PaperCard chosen=forge.adventure.util.BattleUiSettings.basicPick(land);
+   int idx=chosen==null?-1:all.indexOf(chosen);
+   PaperCard shown=chosen!=null?chosen:basicPaper(activeCommander(),land,0);
+   final PaperCard show=shown!=null?shown:all.isEmpty()?null:FModel.getMagicDb().getCommonCards().getCard(land);
+   float cx=x+(colW-cardW)/2,cy=top-cardH;
+   String info=chosen==null?"Default":chosen.getEdition()+" #"+chosen.getCollectorNumber()+"  ("+(idx+1)+"/"+all.size()+")";
+   root.addActor(new Painter((b,a)->{
+    text(b,land,x,top+9,6.5f,GOLD,a,colW,Align.center,false);
+    Texture t=show==null?null:cardTexture(show);
+    if(t!=null){Color o=b.getColor().cpy();b.setColor(1,1,1,a);b.draw(t,cx,cy,cardW,cardH);b.setColor(o);}
+    else{rect(b,cx,cy,cardW,cardH,Color.valueOf("1c1a22"),a);text(b,"loading...",cx,cy+cardH/2,5,DIM,a,cardW,Align.center,false);}
+    text(b,info,x,cy-3,5,chosen==null?DIM:TEXT,a,colW,Align.center,false);}));
+   if(all.isEmpty())continue;
+   float by=cy-12-bh,hw=(colW-3)/2;
+   button("<",x,by,hw,14,()->{pickLand(land,all.get(idx<=0?all.size()-1:idx-1));rebuild();});
+   button(">",x+hw+3,by,hw,14,()->{pickLand(land,all.get((idx+1)%all.size()));rebuild();});
+   by-=bh+3;
+   button("< set",x,by,hw,14,()->{int j=Math.max(idx,0);String ed=all.get(j).getEdition();
+    for(int k=1;k<=all.size();k++){PaperCard c=all.get(Math.floorMod(j-k,all.size()));if(!c.getEdition().equals(ed)){pickLand(land,c);break;}}rebuild();});
+   button("set >",x+hw+3,by,hw,14,()->{int j=Math.max(idx,0);String ed=all.get(j).getEdition();
+    for(int k=1;k<=all.size();k++){PaperCard c=all.get((j+k)%all.size());if(!c.getEdition().equals(ed)){pickLand(land,c);break;}}rebuild();});
+   by-=bh+3;
+   Btn all1=button("This set for all",x,by,colW,bh,()->{if(chosen==null)return;String ed=chosen.getEdition();int hits=0;
+    for(String other:lands){for(PaperCard c:landPrintings(other))if(c.getEdition().equals(ed)){pickLand(other,c);hits++;break;}}
+    toast(hits+" basic land types set to "+ed+".");rebuild();});
+   all1.gold=false;
+   by-=bh+3;
+   button("Default",x,by,colW,bh,()->{pickLand(land,null);rebuild();});
+  }
+  root.addActor(new Painter((b,a)->text(b,"Your basic lands in Rogue runs, Online Mode and against the AI. Default = the commander's own lands (Rogue) or the deck's printing.",12,23,5.5f,DIM,a,W()-24,Align.center,false)));
+ }
  private void buildTutorialSettings(){
   Profile p=profile();float width=Math.min(360,W()-24),x=(W()-width)/2,rowH=21,top=H()-66;
   for(int i=0;i<TUTORIAL_IDS.length;i++){final String id=TUTORIAL_IDS[i];final String name=TUTORIAL_NAMES[i];float y=top-i*rowH;boolean seen=tutorialSeen(p,id);
@@ -1961,7 +2012,31 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   // all slots taken: keep the character for this session only, never overwrite a save
  }
 
- @Override public void enter(){
+ /** battle maps per opponent room (user 2026-12-11): SG_ = animated Sogni boards, BG_ = commander maps (rogue-commanders/backgrounds) */
+ static final Map<String,String[]> ROOM_BOARDS=Map.ofEntries(
+  Map.entry("fire-temple",new String[]{"BG_kaalia-of-the-vast","BG_fire-lord-azula","SG_Hoard"}),
+  Map.entry("library",new String[]{"SG_Library","BG_jace-multiverse-architect"}),
+  Map.entry("void",new String[]{"BG_hearthhull-the-worldseed","BG_atraxa-praetors-voice","BG_ureni-of-the-unwritten"}),
+  Map.entry("mystic-forest",new String[]{"SG_Forest","BG_lathril-blade-of-the-elves","BG_yshtola-nights-blessed","BG_aragorn-the-uniter"}),
+  Map.entry("cathedral",new String[]{"BG_atraxa-praetors-voice","BG_kaalia-of-the-vast","SG_Shrine"}),
+  Map.entry("castle",new String[]{"BG_aragorn-the-uniter","BG_fire-lord-azula","BG_default"}),
+  Map.entry("jungle",new String[]{"BG_pantlaza-sun-favored","SG_Forest"}),
+  Map.entry("graveyard",new String[]{"SG_Necropolis","BG_muldrotha-the-gravetide","BG_the-wise-mothman"}),
+  Map.entry("crypt",new String[]{"SG_Necropolis","BG_sephiroth-fabled-soldier","BG_muldrotha-the-gravetide"}),
+  Map.entry("workshop",new String[]{"BG_cloud-ex-soldier","BG_terra-magical-adept"}),
+  Map.entry("grotto",new String[]{"SG_Deepsea","BG_teval-the-balanced-scale"}),
+  Map.entry("warren",new String[]{"SG_Hoard","BG_terra-magical-adept"}),
+  Map.entry("ruins",new String[]{"BG_sephiroth-fabled-soldier","BG_aragorn-the-uniter","BG_kaalia-of-the-vast"}),
+  Map.entry("dragon-lair",new String[]{"SG_Hoard","BG_ureni-of-the-unwritten"}),
+  Map.entry("aerie",new String[]{"BG_ureni-of-the-unwritten","BG_shang-chi-master-of-kung-fu","SG_Ice"}),
+  Map.entry("den",new String[]{"BG_the-wise-mothman","BG_pantlaza-sun-favored"}),
+  Map.entry("hive",new String[]{"BG_atraxa-praetors-voice","SG_Necropolis"}),
+  Map.entry("backyard",new String[]{"BG_shang-chi-master-of-kung-fu","SG_Shrine"}),
+  Map.entry("final-gate",new String[]{"BG_default","BG_hearthhull-the-worldseed"}));
+ /** maps for a room, null = normal rotation (an unknown room) */
+ static String[] roomBoards(String room){String[] r=room==null?null:ROOM_BOARDS.get(room);return r==null?null:r.clone();}
+ @Override public void enter(){forge.adventure.util.BattleUiSettings.roomBoards=null;   // back from a Rogue fight: other duels use the normal rotation
+
   super.enter();restoreSavedDisplay();
   try{profile();content();if(editing!=null)finishEditing();if(!menuShown){menuShown=true;mainMenu=true;if("lan".equalsIgnoreCase(System.getProperty("rogue.start"))){openLan();return;}}rebuild();}catch(Throwable t){log(t);}   // rogue.start=lan: "Rogue Commanders 1v1" shortcut opens 1v1 LAN (user 2026-11-14)
  }
@@ -2118,13 +2193,13 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  }
  private void buildDisplay(){
   background(profile().selected,.8f);title("SETTINGS",null);
-  String[] tabs={"Display","Audio","Battle UI","Keys","Game","Tutorials"};   // Battle UI + Keys + Game (story) tabs (user 2026-10-17)
+  String[] tabs={"Display","Audio","Battle UI","Keys","Game","Tutorials","Lands"};   // Lands: basic land art (user 2026-12-11)   // Battle UI + Keys + Game (story) tabs (user 2026-10-17)
   boolean tch=touch();if(tch&&(settingsTab==0||settingsTab==3))settingsTab=1;   // touch: no window/monitor or key settings
   int shown=tch?tabs.length-2:tabs.length,slot=0;float tw=(W()-24-(shown-1)*6)/shown;
   for(int i=0;i<tabs.length;i++){if(tch&&(i==0||i==3))continue;final int tab=i;button(settingsTab==i?"[ "+tabs[i]+" ]":tabs[i],12+slot*(tw+6),H()-44,tw,16,()->{settingsTab=tab;bindingAction=-1;rebuild();});slot++;}
   if(settingsTab>0){
    button("Back",W()-66,H()-22,56,16,()->{displayScreen=false;bindingAction=-1;rebuild();});
-   if(settingsTab==1)buildAudioSettings();else if(settingsTab==2)buildBattleUiSettings();else if(settingsTab==3)buildKeySettings();else if(settingsTab==4)buildGameSettings();else buildTutorialSettings();
+   if(settingsTab==1)buildAudioSettings();else if(settingsTab==2)buildBattleUiSettings();else if(settingsTab==3)buildKeySettings();else if(settingsTab==4)buildGameSettings();else if(settingsTab==6)buildLandSettings();else buildTutorialSettings();
    return;
   }
   button("Back",W()-66,H()-22,56,16,()->{displayScreen=false;rebuild();});
@@ -2212,12 +2287,13 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  private void buildBattleUiSettings(){
   float width=Math.min(330,W()-24),x=(W()-width)/2;
   String[] labels=forge.adventure.util.BattleUiSettings.SIZE_LABELS;
+  int perCol=(labels.length+1)/2;float colW=Math.min(300,(W()-36)/2),step=Math.min(36,(H()-66-92)/Math.max(1,perCol-1));   // ten groups since 2026-12-11: two columns
   for(int i=0;i<labels.length;i++){
-   final int group=i;float y=H()-66-i*36;   // four groups since the trigger text size (2026-10-18); tighter for the board row (2026-11-13)
-   root.addActor(new Painter((b,a)->{text(b,labels[group],x,y,7,TEXT,a,width-58,Align.left,false);text(b,sizePercent(group)+"%",x+width-55,y,7,GOLD,a,55,Align.right,false);}));
-   button("-",x,y-27,24,20,()->setSizePercent(group,sizePercent(group)-5,true));
-   root.addActor(new SizeSlider(group,x+34,y-28,width-68));
-   button("+",x+width-24,y-27,24,20,()->setSizePercent(group,sizePercent(group)+5,true));
+   final int group=i;float y=H()-66-(i%perCol)*step,cx=i<perCol?(W()-2*colW-12)/2:(W()-2*colW-12)/2+colW+12,cw=colW;
+   root.addActor(new Painter((b,a)->{text(b,labels[group],cx,y,7,TEXT,a,cw-58,Align.left,false);text(b,sizePercent(group)+"%",cx+cw-55,y,7,GOLD,a,55,Align.right,false);}));
+   button("-",cx,y-27,24,20,()->setSizePercent(group,sizePercent(group)-5,true));
+   root.addActor(new SizeSlider(group,cx+34,y-28,cw-68));
+   button("+",cx+cw-24,y-27,24,20,()->setSizePercent(group,sizePercent(group)+5,true));
   }
   float bw=(width-12)/3;   // turn panel look + its dragged spot (user 2026-11-05: compact on Android, detailed as an option)
   Btn style=button("Turn panel: "+forge.adventure.util.BattleUiSettings.TURN_STYLES[forge.adventure.util.BattleUiSettings.turnStyle()],x,26,bw,16,()->{
@@ -2444,7 +2520,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  private static boolean menuShown;private boolean mainMenu,naming,namingNew;
  static boolean hasProgress(Profile p){return p.runs>0||p.run!=null||!p.general.isEmpty()||!p.achievements.isEmpty()||p.goldBalance>0;}
  /** shown in the main menu; bump with every release and add an entry to _mods/release/PATCH-NOTES.md */
- static final String GAME_VERSION="0.2.12.21";
+ static final String GAME_VERSION="0.2.12.22";
  static final String ITCH_PAGE="https://kingnishi.itch.io/card-force-rogue-lite-mode";
  private static volatile String latestVersion;private static boolean updateAsked;
  /** once per game start: ask itch.io (public build API, no account) which version the windows channel has; silent offline */
@@ -4561,6 +4637,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   if(r.savedBlessing==null)r.savedBlessing=Current.player().getBlessing();   // the Adventure blessing is kept for the overworld
   Current.player().clearBlessing();
   r.duelStart=System.currentTimeMillis();save();
+  {OpponentSpec os=opponentSpec(r);forge.adventure.util.BattleUiSettings.roomBoards=roomBoards(r.round==15?"final-gate":os==null?null:os.room);}   // a new array per fight: the board keeps one map for the whole fight
   DuelScene duel=DuelScene.instance();
   showVersus(r,enemy,r.round%5==0,()->{
    TransitionScreen t=new TransitionScreen(()->{useRogueName();duel.initDuels(null,enemy,false,event);Forge.switchScene(duel);},ScreenUtil.getInstance().takeScreenshot(),false,false);

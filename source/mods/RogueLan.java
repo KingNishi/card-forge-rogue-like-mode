@@ -181,7 +181,7 @@ public final class RogueLan {
    if(!saved.isFile())throw new IllegalArgumentException(t("Gespeichertes Deck nicht gefunden: ","Saved deck not found: ")+saved.getName());
    Deck d=forge.deck.io.DeckSerializer.fromFile(saved);
    if(d==null||!d.has(DeckSection.Commander)||d.get(DeckSection.Commander).isEmpty())throw new IllegalArgumentException(t("Das gespeicherte Deck hat keinen Commander.","The saved deck has no commander."));
-   return d;}
+   BattleUiSettings.applyBasicArt(d);return d;}
   String text=input==null?"":input.trim();
   if(text.isEmpty())throw new IllegalArgumentException(forge.adventure.util.RogueLan.t("Füge zuerst einen Moxfield-Link oder eine Deckliste ein.","Paste a Moxfield link or a deck list first."));
   List<Entry> cmd=new ArrayList<>(),main=new ArrayList<>();String deckName="LAN deck";
@@ -198,6 +198,7 @@ public final class RogueLan {
   if(!d.has(DeckSection.Commander)||d.get(DeckSection.Commander).isEmpty())
    throw new IllegalArgumentException(forge.adventure.util.RogueLan.t("Kein Commander gefunden. Schreib eine Zeile \"Commander\" über deinen Commander in der Liste.","No commander found. Put a line \"Commander\" above your commander in the list."));
   if(d.getMain().countAll()<20)throw new IllegalArgumentException(forge.adventure.util.RogueLan.t("Nur ","Only ")+d.getMain().countAll()+forge.adventure.util.RogueLan.t(" Karten erkannt - ist das das ganze Deck?"," cards recognised - is that the whole deck?"));
+  BattleUiSettings.applyBasicArt(d);   // basic lands in the printings chosen in Settings > Lands (user 2026-12-11)
   if(!unknown.isEmpty())warning=unknown.size()+forge.adventure.util.RogueLan.t(" Karte(n) nicht gefunden und weggelassen: "," card(s) not found and left out: ")+String.join(", ",unknown.subList(0,Math.min(4,unknown.size())))+(unknown.size()>4?" ...":"");
   return d;
  }
