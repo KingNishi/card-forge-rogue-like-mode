@@ -336,7 +336,16 @@ public final class MatchMenuMod {
         }
         private boolean shown(float y, float h) { return y >= viewTop - 1 && y + h <= viewBottom + 1; }
         private void scrollBy(float d) { if (maxScroll <= 0) return; scroll = Math.max(0, Math.min(maxScroll, scroll + d)); revalidate(); requestRendering(); }
-        @Override public boolean pan(float x, float y, float dx, float dy, boolean moreVertical) { scrollBy(-dy); return true; }
+        @Override public boolean pan(float x, float y, float dx, float dy, boolean moreVertical) {
+            if (onBar(x, y)) { dragBar(y); return true; }   // drag the scroll bar knob (user 2026-12-12)
+            scrollBy(-dy); return true; }
+        @Override public boolean tap(float x, float y, int count) { if (onBar(x, y)) { dragBar(y); return true; } return super.tap(x, y, count); }
+        private float barX() { return px + pw - pad * .75f; }
+        private boolean onBar(float x, float y) { float tw = Math.max(7f, 10f * scale); return x >= barX() - 3 * tw && x <= barX() + 4 * tw && y >= viewTop && y <= viewBottom; }
+        private void dragBar(float y) {
+            if (maxScroll <= 0) return;
+            float th = viewBottom - viewTop, kh = Math.max(row, th * th / (th + maxScroll));
+            scroll = Math.max(0, Math.min(maxScroll, (y - viewTop - kh / 2) / Math.max(1, th - kh) * maxScroll)); revalidate(); requestRendering(); }
         @Override public boolean panStop(float x, float y) { return true; }
         /** BattleZoomMod.wheel: the mouse wheel scrolls this window while it is open (it zoomed the board behind it) */
         public static boolean wheel(float amountY) { BattleSettings s = open; if (s == null || !s.isVisible()) return false; s.scrollBy(amountY * s.row * 1.5f); return true; }
@@ -358,11 +367,11 @@ public final class MatchMenuMod {
             }
             if (touch) for (int i = 0; i < TOUCH_HELP.length; i++)
                 if (shown(top + (i + 1) * row * 1.05f, row)) g.drawText(TOUCH_HELP[i], font(15), TEXT, rx, top + (i + 1) * row * 1.05f, colW, row, false, 8, true);
-            if (maxScroll > 0) {   // scroll bar: drag the window or use the mouse wheel
-                float tx = px + pw - pad * .55f, tw = Math.max(4f, 6f * scale), th = viewBottom - viewTop;
-                float kh = Math.max(row, th * th / (th + maxScroll)), ky = viewTop + (th - kh) * scroll / maxScroll;
-                g.fillRoundRect(new Color(0x0a0d14ff), tx, viewTop, tw, th, tw / 2);
-                g.fillRoundRect(GOLD, tx, ky, tw, kh, tw / 2);
+            {   // scroll bar, always shown (user 2026-12-12 "immer noch keine scrollbar"): drag/click it, drag the window or use the mouse wheel
+                float tx = barX(), tw = Math.max(7f, 10f * scale), th = viewBottom - viewTop;
+                float kh = maxScroll > 0 ? Math.max(row, th * th / (th + maxScroll)) : th, ky = maxScroll > 0 ? viewTop + (th - kh) * scroll / maxScroll : viewTop;
+                g.fillRoundRect(new Color(0x232a3cff), tx, viewTop, tw, th, tw / 2);
+                g.fillRoundRect(maxScroll > 0 ? GOLD : new Color(0x9c8448ff), tx, ky, tw, kh, tw / 2);   // dim knob: everything fits
             }
             for (int i = 0; i < minus.size(); i++) {
                 Cell m = minus.get(i), p = plus.get(i);

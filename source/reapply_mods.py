@@ -1132,6 +1132,9 @@ def patch_rogue_commanders():
     # user 2026-11-16: closing the window ends the game process (LAN netty threads kept invisible games alive)
     install_java_mod('game process ends with its window', 'ExitMod.java', [],
                      [('forge/app/Main.class', 'PatchExitMod.java')])
+    # 2026-12-12: no upstream Forge "Update Now" dialog at startup (it would replace the modded game; the mod has its own updater)
+    install_java_mod('no upstream Forge update check', 'NoUpstreamUpdate.java', [],
+                     [('forge/assets/AssetsDownloader.class', 'PatchNoUpstreamUpdate.java')])
     install_java_mod('Rogue commander achievement life-loss observer', 'RogueCommandersScene.java', [],
                      [('forge/game/player/Player.class', 'PatchRogueLifeLoss.java')], extra_sources=['RogueForgeAchievements.java','FantasyButtonArt.java','BattleUiSettings.java','RogueLan.java','RogueCoop.java','CardUpscaler.java'])
 

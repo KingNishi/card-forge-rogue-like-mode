@@ -1746,7 +1746,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
    case "Farbe"->"Color";
    case "Neu"->"New";
    case "Stufe"->"Tier";
-   case "Letztes Paket"->"Newest package";
+   case "Letztes Paket"->"Package";   // newest package first; shorter so the sort row is not squeezed (audit 2026-12-12)
    case "Neueste"->"Newest unlock";
    case "Gespielt"->"Most played";
    case "groß"->"major";
@@ -2290,7 +2290,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   int perCol=(labels.length+1)/2;float colW=Math.min(300,(W()-36)/2),step=Math.min(36,(H()-66-92)/Math.max(1,perCol-1));   // ten groups since 2026-12-11: two columns
   for(int i=0;i<labels.length;i++){
    final int group=i;float y=H()-66-(i%perCol)*step,cx=i<perCol?(W()-2*colW-12)/2:(W()-2*colW-12)/2+colW+12,cw=colW;
-   root.addActor(new Painter((b,a)->{text(b,labels[group],cx,y,7,TEXT,a,cw-58,Align.left,false);text(b,sizePercent(group)+"%",cx+cw-55,y,7,GOLD,a,55,Align.right,false);}));
+   root.addActor(new Painter((b,a)->{text(b,labels[group],cx,y,fitSingleLine(labels[group],7,cw-58,false),TEXT,a,cw-58,Align.left,false);/* one line, shrinks (audit 2026-12-12: long label ran into the - button) */text(b,sizePercent(group)+"%",cx+cw-55,y,7,GOLD,a,55,Align.right,false);}));
    button("-",cx,y-27,24,20,()->setSizePercent(group,sizePercent(group)-5,true));
    root.addActor(new SizeSlider(group,cx+34,y-28,cw-68));
    button("+",cx+cw-24,y-27,24,20,()->setSizePercent(group,sizePercent(group)+5,true));
@@ -2520,7 +2520,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
  private static boolean menuShown;private boolean mainMenu,naming,namingNew;
  static boolean hasProgress(Profile p){return p.runs>0||p.run!=null||!p.general.isEmpty()||!p.achievements.isEmpty()||p.goldBalance>0;}
  /** shown in the main menu; bump with every release and add an entry to _mods/release/PATCH-NOTES.md */
- static final String GAME_VERSION="0.2.12.22";
+ static final String GAME_VERSION="0.2.12.23";
  static final String ITCH_PAGE="https://kingnishi.itch.io/card-force-rogue-lite-mode";
  private static volatile String latestVersion;private static boolean updateAsked;
  /** once per game start: ask itch.io (public build API, no account) which version the windows channel has; silent offline */
@@ -5176,7 +5176,7 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
   int nb=nextRewardTier(r),carry=Math.min(tierCap(r.wins+1),nextSkipTier(r));
   String skipText=r.wins>=14?"Skip - final battle next (no further package reward)":r.wins+1==11?"Skip - next: 1 Epic + "+(REWARD_OPTIONS-1)+" Rare options"
    :carry>nb?"Skip - next reward: "+skipPreview(nextUpgradeCount(r),carry,nb):"Skip - next reward: "+rewardContents(nb)+(nextSkipTier(r)>Math.max(nb,carry)?" - Epic bonus from floor "+EPIC_FROM:"");
-  float sw=Math.min(W-24,300);button(skipText,(W-sw)/2,12,sw,19,this::skipReward);
+  float sw=Math.min(W-24,Math.max(300,chipWidth(skipText,6.4f)*1.6f+30));button(skipText,(W-sw)/2,12,sw,19,this::skipReward);   // wide enough for the whole reward preview (audit: squeezed at 54%)
  }
  /** "2 Epic options + 1 Rare option" */
  static String skipPreview(int up,int carry,int nb){
@@ -5757,10 +5757,10 @@ public class RogueCommandersScene extends UIScene implements IAfterMatch {
     if(k>0&&filterGroup(f)!=filterGroup(keys.get(k-1))){float dx=x+3*shrink;content.addActor(new Painter((b,a)->rect(b,dx,H-49,.8f,9,DIM,a*.8f)));x+=8*shrink;}
     Btn c=new Btn(labels.get(k),x,H-50,w,12,()->{if(f==null)active.clear();else if(!active.remove(f))active.add(f);page[0]=0;refresh[0].run();});
     c.gold=f==null?active.isEmpty():active.contains(f);c.accent=filterAccent(f);content.addActor(c);x+=w+2*shrink;}
-   x=50;float sortSum=0;for(String s:sorts)sortSum+=Math.max(26,displayText(s).length()*3.4f+10)+2;
+   x=50;float sortSum=0;for(String s:sorts)sortSum+=Math.max(26,chipWidth(displayText(s),5.2f)+12)+2;   // measured like the filter chips ('Color' was squeezed)
    float sortShrink=Math.min(1,(W-12-50-6-54-10-100)/Math.max(1,sortSum));   // the search field keeps 100+ (user 2026-10-19: an 8th sort chip made it wrap)
    for(String s:sorts){
-    float w=Math.max(26,displayText(s).length()*3.4f+10)*sortShrink;
+    float w=Math.max(26,chipWidth(displayText(s),5.2f)+12)*sortShrink;
     Btn c=new Btn(displayText(s),x,H-67,w,12,()->{if(sort[0].equals(s))reverse[0]=!reverse[0];else{sort[0]=s;reverse[0]=false;}refresh[0].run();});c.gold=s.equals(sort[0]);content.addActor(c);x+=w+2;
    }
    float rx=x+6;content.addActor(new Painter((b,a)->rect(b,rx-3,H-66,.8f,9,DIM,a*.8f)));
